@@ -1,0 +1,102 @@
+(define
+    (problem insert_flower_into_vase_0)
+    (:domain mujoco)
+
+    (:objects
+        low_wooden_table.n.01_1 - low_wooden_table.n.01
+        glass_vase.n.01_1 - glass_vase.n.01
+        ceramic_vase.n.01_1 - ceramic_vase.n.01
+        brown_vase.n.01_1 - brown_vase.n.01
+        flower_red_gerbera.n.01_1 - flower_red_gerbera.n.01
+        flower_yellow_gerbera.n.01_1 - flower_yellow_gerbera.n.01
+        flower_pink_lily.n.01_1 - flower_pink_lily.n.01
+        flower_yellow_daisy.n.01_1 - flower_yellow_daisy.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (nextto (front) agent.n.01_1 low_wooden_table.n.01_1)
+        (toward agent.n.01_1 west)
+        (onfloor agent.n.01_1 floor.n.01_1)
+
+        (or
+            (and
+                (ontop (front) glass_vase.n.01_1 low_wooden_table.n.01_1)
+                (toward glass_vase.n.01_1 random)
+                (absent ceramic_vase.n.01_1)
+                (absent brown_vase.n.01_1)
+            )
+            (and
+                (ontop (front) ceramic_vase.n.01_1 low_wooden_table.n.01_1)
+                (toward ceramic_vase.n.01_1 random)
+                (absent glass_vase.n.01_1)
+                (absent brown_vase.n.01_1)
+            )
+            (and
+                (ontop (front) brown_vase.n.01_1 low_wooden_table.n.01_1)
+                (toward brown_vase.n.01_1 random)
+                (absent glass_vase.n.01_1)
+                (absent ceramic_vase.n.01_1)
+            )
+        )
+
+        (or
+            (and
+                (toward flower_red_gerbera.n.01_1 east)
+                (ontop (front) flower_red_gerbera.n.01_1 low_wooden_table.n.01_1)
+                (absent flower_yellow_gerbera.n.01_1)
+                (absent flower_pink_lily.n.01_1)
+                (absent flower_yellow_daisy.n.01_1)
+            )
+            (and
+                (toward flower_yellow_gerbera.n.01_1 east)
+                (ontop (front) flower_yellow_gerbera.n.01_1 low_wooden_table.n.01_1)
+                (absent flower_red_gerbera.n.01_1)
+                (absent flower_pink_lily.n.01_1)
+                (absent flower_yellow_daisy.n.01_1)
+            )
+            (and
+                (toward flower_pink_lily.n.01_1 east)
+                (ontop (front) flower_pink_lily.n.01_1 low_wooden_table.n.01_1)
+                (absent flower_red_gerbera.n.01_1)
+                (absent flower_yellow_gerbera.n.01_1)
+                (absent flower_yellow_daisy.n.01_1)
+            )
+            (and
+                (toward flower_yellow_daisy.n.01_1 east)
+                (ontop (front) flower_yellow_daisy.n.01_1 low_wooden_table.n.01_1)
+                (absent flower_red_gerbera.n.01_1)
+                (absent flower_yellow_gerbera.n.01_1)
+                (absent flower_pink_lily.n.01_1)
+            )
+        )
+
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (or
+                (pickupfrom flower_red_gerbera.n.01_1 low_wooden_table.n.01_1)
+                (pickupfrom flower_yellow_gerbera.n.01_1 low_wooden_table.n.01_1)
+                (pickupfrom flower_pink_lily.n.01_1 low_wooden_table.n.01_1)
+                (pickupfrom flower_yellow_daisy.n.01_1 low_wooden_table.n.01_1)
+            )
+            (or
+                (and (inside flower_red_gerbera.n.01_1 glass_vase.n.01_1) (release agent.n.01_1 flower_red_gerbera.n.01_1) (upright glass_vase.n.01_1))
+                (and (inside flower_red_gerbera.n.01_1 ceramic_vase.n.01_1) (release agent.n.01_1 flower_red_gerbera.n.01_1) (upright ceramic_vase.n.01_1))
+                (and (inside flower_red_gerbera.n.01_1 brown_vase.n.01_1) (release agent.n.01_1 flower_red_gerbera.n.01_1) (upright brown_vase.n.01_1))
+                (and (inside flower_yellow_gerbera.n.01_1 glass_vase.n.01_1) (release agent.n.01_1 flower_yellow_gerbera.n.01_1) (upright glass_vase.n.01_1))
+                (and (inside flower_yellow_gerbera.n.01_1 ceramic_vase.n.01_1) (release agent.n.01_1 flower_yellow_gerbera.n.01_1) (upright ceramic_vase.n.01_1))
+                (and (inside flower_yellow_gerbera.n.01_1 brown_vase.n.01_1) (release agent.n.01_1 flower_yellow_gerbera.n.01_1) (upright brown_vase.n.01_1))
+                (and (inside flower_pink_lily.n.01_1 glass_vase.n.01_1) (release agent.n.01_1 flower_pink_lily.n.01_1) (upright glass_vase.n.01_1))
+                (and (inside flower_pink_lily.n.01_1 ceramic_vase.n.01_1) (release agent.n.01_1 flower_pink_lily.n.01_1) (upright ceramic_vase.n.01_1))
+                (and (inside flower_pink_lily.n.01_1 brown_vase.n.01_1) (release agent.n.01_1 flower_pink_lily.n.01_1) (upright brown_vase.n.01_1))
+                (and (inside flower_yellow_daisy.n.01_1 glass_vase.n.01_1) (release agent.n.01_1 flower_yellow_daisy.n.01_1) (upright glass_vase.n.01_1))
+                (and (inside flower_yellow_daisy.n.01_1 ceramic_vase.n.01_1) (release agent.n.01_1 flower_yellow_daisy.n.01_1) (upright ceramic_vase.n.01_1))
+                (and (inside flower_yellow_daisy.n.01_1 brown_vase.n.01_1) (release agent.n.01_1 flower_yellow_daisy.n.01_1) (upright brown_vase.n.01_1))
+            )
+        )
+    )
+)

@@ -1,0 +1,27 @@
+# Parameters of the `conveyor` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "conveyor").
+
+checkout_counter.n.01:
+  axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  speed_mps: 0.25
+  grip_accel_mps2: 2.5
+  max_accel_mps2: 8.0
+  surface_friction: 0.2
+  support_tolerance_m: 0.01
+  sites:
+  - ontop_1
+conveyor.n.01:
+  axis:
+  - -1.0
+  - 0.0
+  - 0.0
+  speed_mps: 0.25
+  grip_accel_mps2: 2.5
+  max_accel_mps2: 100.0
+  surface_friction: 0.2
+  support_tolerance_m: 0.01
+  sites:
+  - conveyor_1

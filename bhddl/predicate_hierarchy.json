@@ -1,0 +1,277 @@
+{
+ "name": "predicate",
+ "children": [
+  {
+   "name": "spatial_predicate",
+   "children": [
+    {
+     "name": "inside",
+     "predicate_type": "binary",
+     "children": [
+      {
+       "name": "articulated"
+      },
+      {
+       "name": "front"
+      },
+      {
+       "name": "rear"
+      },
+      {
+       "name": "left"
+      },
+      {
+       "name": "right"
+      },
+      {
+       "name": "level_1"
+      },
+      {
+       "name": "level_2"
+      },
+      {
+       "name": "level_3"
+      },
+      {
+       "name": "level_4"
+      },
+      {
+       "name": "level_5"
+      },
+      {
+       "name": "level_6"
+      },
+      {
+       "name": "top"
+      },
+      {
+       "name": "bottom"
+      }
+     ]
+    },
+    {
+     "name": "nextto",
+     "predicate_type": "binary",
+     "children": [
+      {
+       "name": "front"
+      },
+      {
+       "name": "rear"
+      },
+      {
+       "name": "left"
+      },
+      {
+       "name": "right"
+      }
+     ]
+    },
+    {
+     "name": "ontop",
+     "predicate_type": "binary",
+     "children": [
+      {
+       "name": "level_1"
+      },
+      {
+       "name": "level_2"
+      },
+      {
+       "name": "level_3"
+      },
+      {
+       "name": "level_4"
+      },
+      {
+       "name": "level_5"
+      },
+      {
+       "name": "level_6"
+      },
+      {
+       "name": "top"
+      },
+      {
+       "name": "bottom"
+      },
+      {
+       "name": "front"
+      },
+      {
+       "name": "rear"
+      },
+      {
+       "name": "left"
+      },
+      {
+       "name": "right"
+      }
+     ]
+    },
+    {
+     "name": "under",
+     "predicate_type": "binary"
+    },
+    {
+     "name": "onfloor",
+     "predicate_type": "binary",
+     "children": [
+      {
+       "name": "invert"
+      },
+      {
+       "name": "level_1"
+      },
+      {
+       "name": "level_2"
+      },
+      {
+       "name": "level_3"
+      },
+      {
+       "name": "level_4"
+      },
+      {
+       "name": "level_5"
+      },
+      {
+       "name": "level_6"
+      }
+     ]
+    },
+    {
+     "name": "toward",
+     "predicate_type": "binary"
+    },
+    {
+     "name": "infront",
+     "predicate_type": "binary"
+    },
+    {
+     "name": "behind",
+     "predicate_type": "binary"
+    },
+    {
+     "name": "onleft",
+     "predicate_type": "binary"
+    },
+    {
+     "name": "onright",
+     "predicate_type": "binary"
+    },
+    {
+     "name": "attached",
+     "predicate_type": "binary"
+    }
+   ]
+  },
+  {
+   "name": "state_predicate",
+   "children": [
+    {
+     "name": "open",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "closed",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "dusty",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "cooked",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "sliced",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "shaken",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "squeezed",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "flipped",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "upright",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "toggled_on",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "taped",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "filled",
+     "predicate_type": "binary"
+    },
+    {
+     "name": "vacuumed",
+     "predicate_type": "binary"
+    },
+    {
+     "name": "scanned",
+     "predicate_type": "binary",
+     "sites": [
+      "scan"
+     ]
+    }
+    
+   ]
+  },
+  {
+   "name": "task_predicate",
+   "children": [
+    {
+     "name": "pickupfrom",
+     "predicate_type": "binary",
+     "children": [
+      {
+       "name": "arm"
+      },
+      {
+       "name": "lift"
+      }
+     ]
+    },
+    {
+     "name": "release",
+     "predicate_type": "binary",
+     "children": [
+      {
+       "name": "articulated"
+      }
+     ]
+    },
+    {
+     "name": "grasped",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "sampled",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "absent",
+     "predicate_type": "unary"
+    },
+    {
+     "name": "alike",
+     "predicate_type": "binary"
+    }
+   ]
+  }
+ ]
+}

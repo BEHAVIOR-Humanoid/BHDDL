@@ -1,0 +1,36 @@
+(define
+    (problem flip_patty_0)
+    (:domain mujoco)
+
+    (:objects
+        griddle_range_line.n.01_1 - griddle_range_line.n.01
+        burger_meat.n.01_1 - burger_meat.n.01
+        spatula.n.01_1 - spatula.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (ontop (right) burger_meat.n.01_1 griddle_range_line.n.01_1)
+        (ontop (right) spatula.n.01_1 griddle_range_line.n.01_1)
+        (toward spatula.n.01_1 east)
+        (nextto (left) spatula.n.01_1 burger_meat.n.01_1)
+
+        (nextto agent.n.01_1 burger_meat.n.01_1)
+        (toward agent.n.01_1 burger_meat.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (open griddle_range_line.n.01_1)
+            (pickupfrom spatula.n.01_1 griddle_range_line.n.01_1)
+            (and
+                (flipped burger_meat.n.01_1)
+                (ontop burger_meat.n.01_1 griddle_range_line.n.01_1)
+            )
+            (cooked burger_meat.n.01_1)
+        )
+    )
+)

@@ -1,0 +1,115 @@
+(define 
+    (problem flatten_carton_into_bin_0)
+    (:domain mujoco)
+
+    (:objects
+        steel_table.n.01_1 steel_table.n.01_2 steel_table.n.01_3 steel_table.n.01_4 steel_table.n.01_5 - steel_table.n.01
+        blue_recycling_bin.n.01_6 blue_recycling_bin.n.01_7 blue_recycling_bin.n.01_8 blue_recycling_bin.n.01_9 blue_recycling_bin.n.01_10 - blue_recycling_bin.n.01
+        cardboard_box.n.01_1 - cardboard_box.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init 
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (or
+            (or
+                (and
+                    (ontop (level_2) cardboard_box.n.01_1 steel_table.n.01_1)
+                    (closed cardboard_box.n.01_1)
+                    (nextto (front) agent.n.01_1 steel_table.n.01_1)
+                    (toward agent.n.01_1 steel_table.n.01_1)
+                )
+                (and
+                    (ontop (level_2) cardboard_box.n.01_1 steel_table.n.01_2)
+                    (closed cardboard_box.n.01_1)
+                    (nextto (front) agent.n.01_1 steel_table.n.01_2)
+                    (toward agent.n.01_1 steel_table.n.01_2)
+                )
+                (and
+                    (ontop (level_2) cardboard_box.n.01_1 steel_table.n.01_3)
+                    (closed cardboard_box.n.01_1)
+                    (nextto (front) agent.n.01_1 steel_table.n.01_3)
+                    (toward agent.n.01_1 steel_table.n.01_3)
+                )
+                (and
+                    (ontop (level_2) cardboard_box.n.01_1 steel_table.n.01_4)
+                    (closed cardboard_box.n.01_1)
+                    (nextto (front) agent.n.01_1 steel_table.n.01_4)
+                    (toward agent.n.01_1 steel_table.n.01_4)
+                )
+                (and
+                    (ontop (level_2) cardboard_box.n.01_1 steel_table.n.01_5)
+                    (closed cardboard_box.n.01_1)
+                    (nextto (front) agent.n.01_1 steel_table.n.01_5)
+                    (toward agent.n.01_1 steel_table.n.01_5)
+                )
+            )
+            (or
+                (and
+                    (ontop (level_2) cardboard_box.n.01_1 steel_table.n.01_1)
+                    (closed cardboard_box.n.01_1)
+                    (nextto (rear) agent.n.01_1 steel_table.n.01_1)
+                    (toward agent.n.01_1 steel_table.n.01_1)
+                )
+                (and
+                    (ontop (level_2) cardboard_box.n.01_1 steel_table.n.01_2)
+                    (closed cardboard_box.n.01_1)
+                    (nextto (rear) agent.n.01_1 steel_table.n.01_2)
+                    (toward agent.n.01_1 steel_table.n.01_2)
+                )
+                (and
+                    (ontop (level_2) cardboard_box.n.01_1 steel_table.n.01_3)
+                    (closed cardboard_box.n.01_1)
+                    (nextto (rear) agent.n.01_1 steel_table.n.01_3)
+                    (toward agent.n.01_1 steel_table.n.01_3)
+                )
+                (and
+                    (ontop (level_2) cardboard_box.n.01_1 steel_table.n.01_4)
+                    (closed cardboard_box.n.01_1)
+                    (nextto (rear) agent.n.01_1 steel_table.n.01_4)
+                    (toward agent.n.01_1 steel_table.n.01_4)
+                )
+                (and
+                    (ontop (level_2) cardboard_box.n.01_1 steel_table.n.01_5)
+                    (closed cardboard_box.n.01_1)
+                    (nextto (rear) agent.n.01_1 steel_table.n.01_5)
+                    (toward agent.n.01_1 steel_table.n.01_5)
+                )
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal 
+        (seq
+
+            (or
+                (and (sampled steel_table.n.01_1) (pickupfrom cardboard_box.n.01_1 steel_table.n.01_1))
+                (and (sampled steel_table.n.01_2) (pickupfrom cardboard_box.n.01_1 steel_table.n.01_2))
+                (and (sampled steel_table.n.01_3) (pickupfrom cardboard_box.n.01_1 steel_table.n.01_3))
+                (and (sampled steel_table.n.01_4) (pickupfrom cardboard_box.n.01_1 steel_table.n.01_4))
+                (and (sampled steel_table.n.01_5) (pickupfrom cardboard_box.n.01_1 steel_table.n.01_5))
+            )
+
+            (or
+                (and (sampled steel_table.n.01_1) (nextto agent.n.01_1 blue_recycling_bin.n.01_6))
+                (and (sampled steel_table.n.01_2) (nextto agent.n.01_1 blue_recycling_bin.n.01_7))
+                (and (sampled steel_table.n.01_3) (nextto agent.n.01_1 blue_recycling_bin.n.01_8))
+                (and (sampled steel_table.n.01_4) (nextto agent.n.01_1 blue_recycling_bin.n.01_9))
+                (and (sampled steel_table.n.01_5) (nextto agent.n.01_1 blue_recycling_bin.n.01_10))
+            )
+
+            (and
+                (or
+                    (and (sampled steel_table.n.01_1) (inside cardboard_box.n.01_1 blue_recycling_bin.n.01_6))
+                    (and (sampled steel_table.n.01_2) (inside cardboard_box.n.01_1 blue_recycling_bin.n.01_7))
+                    (and (sampled steel_table.n.01_3) (inside cardboard_box.n.01_1 blue_recycling_bin.n.01_8))
+                    (and (sampled steel_table.n.01_4) (inside cardboard_box.n.01_1 blue_recycling_bin.n.01_9))
+                    (and (sampled steel_table.n.01_5) (inside cardboard_box.n.01_1 blue_recycling_bin.n.01_10))
+                )
+                (release agent.n.01_1 cardboard_box.n.01_1)
+            )
+        )
+    )
+)

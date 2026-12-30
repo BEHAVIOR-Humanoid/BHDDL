@@ -1,0 +1,1624 @@
+# path: directory under assets/ holding <category>.xml (MJCF) and <category>.usd.
+# usd:  repo-relative USD path for the Isaac renderer (absent = not drawn).
+# architecture: true marks a body the scene layout places as part of the room (walls, lawn,
+# decor): it is drawn and may be named by a task, but it is never injected as a task object.
+paper_bag:
+  path: objects/paper_bag
+  usd: assets/objects/paper_bag/paper_bag.usd
+carton:
+  path: objects/carton
+  usd: assets/objects/carton/carton.usd
+shopping_basket:
+  path: objects/shopping_basket
+  usd: assets/objects/shopping_basket/shopping_basket.usd
+shopping_cart:
+  path: objects/shopping_cart
+  usd: assets/objects/shopping_cart/shopping_cart.usd
+platform_cart:
+  path: objects/platform_cart
+  usd: assets/objects/platform_cart/platform_cart.usd
+green_trash_bin:
+  path: objects/green_trash_bin
+  usd: assets/objects/green_trash_bin/green_trash_bin.usd
+carton_cube:
+  path: objects/carton_cube
+  usd: assets/objects/carton_cube/carton_cube.usd
+carton_half:
+  path: objects/carton_half
+  usd: assets/objects/carton_half/carton_half.usd
+carton_wide:
+  path: objects/carton_wide
+  usd: assets/objects/carton_wide/carton_wide.usd
+blue_mug:
+  path: objects/blue_mug
+  usd: assets/objects/blue_mug/blue_mug.usd
+green_mug:
+  path: objects/green_mug
+  usd: assets/objects/green_mug/green_mug.usd
+black_mug:
+  path: objects/black_mug
+  usd: assets/objects/black_mug/black_mug.usd
+meal_box:
+  path: objects/meal_box
+  usd: assets/objects/meal_box/meal_box.usd
+janitor_cart:
+  path: objects/janitor_cart
+  usd: assets/objects/janitor_cart/janitor_cart.usd
+pedal_trash_bin:
+  path: objects/pedal_trash_bin
+  usd: assets/objects/pedal_trash_bin/pedal_trash_bin.usd
+mesh_waste_basket:
+  path: objects/mesh_waste_basket
+  usd: assets/objects/mesh_waste_basket/mesh_waste_basket.usd
+water_jug:
+  path: objects/water_jug
+  usd: assets/objects/water_jug/water_jug.usd
+mesh_pen_holder:
+  path: objects/mesh_pen_holder
+  usd: assets/objects/mesh_pen_holder/mesh_pen_holder.usd
+service_trolley:
+  path: objects/service_trolley
+  usd: assets/objects/service_trolley/service_trolley.usd
+leach_bin:
+  path: objects/leach_bin
+  usd: assets/objects/leach_bin/leach_bin.usd
+hand_truck:
+  path: objects/hand_truck
+  usd: assets/objects/hand_truck/hand_truck.usd
+pallet_jack:
+  path: objects/pallet_jack
+  usd: assets/objects/pallet_jack/pallet_jack.usd
+handcart:
+  path: objects/handcart
+  usd: assets/objects/handcart/handcart.usd
+blue_recycling_bin:
+  path: objects/blue_recycling_bin
+  usd: assets/objects/blue_recycling_bin/blue_recycling_bin.usd
+truck:
+  path: objects/truck
+  usd: assets/objects/truck/truck.usd
+cardboard_box:
+  path: objects/cardboard_box
+  usd: assets/objects/cardboard_box/cardboard_box.usd
+courier_bag:
+  path: objects/courier_bag
+  usd: assets/objects/courier_bag/courier_bag.usd
+sealed_carton_cube:
+  path: objects/sealed_carton_cube
+  usd: assets/objects/sealed_carton_cube/sealed_carton_cube.usd
+sealed_carton_half:
+  path: objects/sealed_carton_half
+  usd: assets/objects/sealed_carton_half/sealed_carton_half.usd
+sealed_carton_small:
+  path: objects/sealed_carton_small
+  usd: assets/objects/sealed_carton_small/sealed_carton_small.usd
+sealed_carton_wide:
+  path: objects/sealed_carton_wide
+  usd: assets/objects/sealed_carton_wide/sealed_carton_wide.usd
+tool_box:
+  path: objects/tool_box
+  usd: assets/objects/tool_box/tool_box.usd
+black_storage_case:
+  path: objects/black_storage_case
+  usd: assets/objects/black_storage_case/black_storage_case.usd
+gray_plastic_bin:
+  path: objects/gray_plastic_bin
+  usd: assets/objects/gray_plastic_bin/gray_plastic_bin.usd
+yellow_plastic_bin:
+  path: objects/yellow_plastic_bin
+  usd: assets/objects/yellow_plastic_bin/yellow_plastic_bin.usd
+red_plastic_bin:
+  path: objects/red_plastic_bin
+  usd: assets/objects/red_plastic_bin/red_plastic_bin.usd
+blue_plastic_bin:
+  path: objects/blue_plastic_bin
+  usd: assets/objects/blue_plastic_bin/blue_plastic_bin.usd
+canvas_grocery_bag:
+  path: objects/canvas_grocery_bag
+  usd: assets/objects/canvas_grocery_bag/canvas_grocery_bag.usd
+black_grocery_bag:
+  path: objects/black_grocery_bag
+  usd: assets/objects/black_grocery_bag/black_grocery_bag.usd
+orange_bucket:
+  path: objects/orange_bucket
+  usd: assets/objects/orange_bucket/orange_bucket.usd
+laundry_basket:
+  path: objects/laundry_basket
+  usd: assets/objects/laundry_basket/laundry_basket.usd
+toy_bin:
+  path: objects/toy_bin
+  usd: assets/objects/toy_bin/toy_bin.usd
+outdoor_trash_can:
+  path: objects/outdoor_trash_can
+  usd: assets/objects/outdoor_trash_can/outdoor_trash_can.usd
+car:
+  path: objects/car
+  usd: assets/objects/car/car.usd
+mailbox:
+  path: objects/mailbox
+  usd: assets/objects/mailbox/mailbox.usd
+flower_vase:
+  path: objects/flower_vase
+  usd: assets/objects/flower_vase/flower_vase.usd
+glass_vase:
+  path: objects/glass_vase
+  usd: assets/objects/glass_vase/glass_vase.usd
+ceramic_vase:
+  path: objects/ceramic_vase
+  usd: assets/objects/ceramic_vase/ceramic_vase.usd
+brown_vase:
+  path: objects/brown_vase
+  usd: assets/objects/brown_vase/brown_vase.usd
+shutter:
+  path: objects/shutter
+  usd: assets/objects/shutter/shutter.usd
+double_door:
+  path: objects/double_door
+  usd: assets/objects/double_door/double_door.usd
+swing_door:
+  path: objects/swing_door
+  usd: assets/objects/swing_door/swing_door.usd
+light_wooden_door:
+  path: objects/light_wooden_door
+  usd: assets/objects/light_wooden_door/light_wooden_door.usd
+dark_wooden_door:
+  path: objects/dark_wooden_door
+  usd: assets/objects/dark_wooden_door/dark_wooden_door.usd
+wooden_french_door:
+  path: objects/wooden_french_door
+  usd: assets/objects/wooden_french_door/wooden_french_door.usd
+gate:
+  path: objects/gate
+  usd: assets/objects/gate/gate.usd
+wide_wooden_door:
+  path: objects/wide_wooden_door
+  usd: assets/objects/wide_wooden_door/wide_wooden_door.usd
+black_metal_door:
+  path: objects/black_metal_door
+  usd: assets/objects/black_metal_door/black_metal_door.usd
+garage_door:
+  path: objects/garage_door
+  usd: assets/objects/garage_door/garage_door.usd
+avocado:
+  path: objects/avocado
+  usd: assets/objects/avocado/avocado.usd
+tomato:
+  path: objects/tomato
+  usd: assets/objects/tomato/tomato.usd
+potato:
+  path: objects/potato
+  usd: assets/objects/potato/potato.usd
+pineapple:
+  path: objects/pineapple
+  usd: assets/objects/pineapple/pineapple.usd
+apple:
+  path: objects/apple
+  usd: assets/objects/apple/apple.usd
+orange:
+  path: objects/orange
+  usd: assets/objects/orange/orange.usd
+banana:
+  path: objects/banana
+  usd: assets/objects/banana/banana.usd
+bag_of_romaine_lettuce:
+  path: objects/bag_of_romaine_lettuce
+  usd: assets/objects/bag_of_romaine_lettuce/bag_of_romaine_lettuce.usd
+bag_of_ground_coffee:
+  path: objects/bag_of_ground_coffee
+  usd: assets/objects/bag_of_ground_coffee/bag_of_ground_coffee.usd
+pack_of_chocolate_chip_cookies:
+  path: objects/pack_of_chocolate_chip_cookies
+  usd: assets/objects/pack_of_chocolate_chip_cookies/pack_of_chocolate_chip_cookies.usd
+carton_of_cheese_crackers:
+  path: objects/carton_of_cheese_crackers
+  usd: assets/objects/carton_of_cheese_crackers/carton_of_cheese_crackers.usd
+box_of_honey_oat_cereal:
+  path: objects/box_of_honey_oat_cereal
+  usd: assets/objects/box_of_honey_oat_cereal/box_of_honey_oat_cereal.usd
+box_of_penne_pasta:
+  path: objects/box_of_penne_pasta
+  usd: assets/objects/box_of_penne_pasta/box_of_penne_pasta.usd
+box_of_crackers:
+  path: objects/box_of_crackers
+  usd: assets/objects/box_of_crackers/box_of_crackers.usd
+box_of_instant_oatmeal:
+  path: objects/box_of_instant_oatmeal
+  usd: assets/objects/box_of_instant_oatmeal/box_of_instant_oatmeal.usd
+box_of_fruit_ring_cereal:
+  path: objects/box_of_fruit_ring_cereal
+  usd: assets/objects/box_of_fruit_ring_cereal/box_of_fruit_ring_cereal.usd
+bottle_of_lemonade:
+  path: objects/bottle_of_lemonade
+  usd: assets/objects/bottle_of_lemonade/bottle_of_lemonade.usd
+bottle_of_iced_tea:
+  path: objects/bottle_of_iced_tea
+  usd: assets/objects/bottle_of_iced_tea/bottle_of_iced_tea.usd
+bottle_of_water:
+  path: objects/bottle_of_water
+  usd: assets/objects/bottle_of_water/bottle_of_water.usd
+bottle_of_iced_coffee:
+  path: objects/bottle_of_iced_coffee
+  usd: assets/objects/bottle_of_iced_coffee/bottle_of_iced_coffee.usd
+can_of_lemon_lime_soda:
+  path: objects/can_of_lemon_lime_soda
+  usd: assets/objects/can_of_lemon_lime_soda/can_of_lemon_lime_soda.usd
+can_of_cola:
+  path: objects/can_of_cola
+  usd: assets/objects/can_of_cola/can_of_cola.usd
+boxed_drink:
+  path: objects/boxed_drink
+  usd: assets/objects/boxed_drink/boxed_drink.usd
+checkout_counter:
+  path: objects/checkout_counter
+  usd: assets/objects/checkout_counter/checkout_counter.usd
+self_checkout_counter:
+  path: objects/self_checkout_counter
+  usd: assets/objects/self_checkout_counter/self_checkout_counter.usd
+box_of_chicken_broth:
+  path: objects/box_of_chicken_broth
+  usd: assets/objects/box_of_chicken_broth/box_of_chicken_broth.usd
+box_of_beef_broth:
+  path: objects/box_of_beef_broth
+  usd: assets/objects/box_of_beef_broth/box_of_beef_broth.usd
+burger_meat:
+  path: objects/burger_meat
+  usd: assets/objects/burger_meat/burger_meat.usd
+ice_cube:
+  path: objects/ice_cube
+  usd: assets/objects/ice_cube/ice_cube.usd
+cucumber:
+  path: objects/cucumber
+  usd: assets/objects/cucumber/cucumber.usd
+eggplant:
+  path: objects/eggplant
+  usd: assets/objects/eggplant/eggplant.usd
+onion:
+  path: objects/onion
+  usd: assets/objects/onion/onion.usd
+cuttable_tomato:
+  path: objects/cuttable_tomato
+  usd: assets/objects/cuttable_tomato/cuttable_tomato.usd
+onion_a:
+  path: objects/onion_a
+  usd: assets/objects/onion_a/onion_a.usd
+onion_b:
+  path: objects/onion_b
+  usd: assets/objects/onion_b/onion_b.usd
+cuttable_tomato_a:
+  path: objects/cuttable_tomato_a
+  usd: assets/objects/cuttable_tomato_a/cuttable_tomato_a.usd
+cuttable_tomato_b:
+  path: objects/cuttable_tomato_b
+  usd: assets/objects/cuttable_tomato_b/cuttable_tomato_b.usd
+cucumber_a:
+  path: objects/cucumber_a
+  usd: assets/objects/cucumber_a/cucumber_a.usd
+cucumber_b:
+  path: objects/cucumber_b
+  usd: assets/objects/cucumber_b/cucumber_b.usd
+eggplant_a:
+  path: objects/eggplant_a
+  usd: assets/objects/eggplant_a/eggplant_a.usd
+eggplant_b:
+  path: objects/eggplant_b
+  usd: assets/objects/eggplant_b/eggplant_b.usd
+cucumber_aa:
+  path: objects/cucumber_aa
+  usd: assets/objects/cucumber_aa/cucumber_aa.usd
+eggplant_aa:
+  path: objects/eggplant_aa
+  usd: assets/objects/eggplant_aa/eggplant_aa.usd
+onion_aa:
+  path: objects/onion_aa
+  usd: assets/objects/onion_aa/onion_aa.usd
+cuttable_tomato_aa:
+  path: objects/cuttable_tomato_aa
+  usd: assets/objects/cuttable_tomato_aa/cuttable_tomato_aa.usd
+cucumber_ab:
+  path: objects/cucumber_ab
+  usd: assets/objects/cucumber_ab/cucumber_ab.usd
+eggplant_ab:
+  path: objects/eggplant_ab
+  usd: assets/objects/eggplant_ab/eggplant_ab.usd
+onion_ab:
+  path: objects/onion_ab
+  usd: assets/objects/onion_ab/onion_ab.usd
+cuttable_tomato_ab:
+  path: objects/cuttable_tomato_ab
+  usd: assets/objects/cuttable_tomato_ab/cuttable_tomato_ab.usd
+cucumber_ba:
+  path: objects/cucumber_ba
+  usd: assets/objects/cucumber_ba/cucumber_ba.usd
+eggplant_ba:
+  path: objects/eggplant_ba
+  usd: assets/objects/eggplant_ba/eggplant_ba.usd
+onion_ba:
+  path: objects/onion_ba
+  usd: assets/objects/onion_ba/onion_ba.usd
+cuttable_tomato_ba:
+  path: objects/cuttable_tomato_ba
+  usd: assets/objects/cuttable_tomato_ba/cuttable_tomato_ba.usd
+cucumber_bb:
+  path: objects/cucumber_bb
+  usd: assets/objects/cucumber_bb/cucumber_bb.usd
+eggplant_bb:
+  path: objects/eggplant_bb
+  usd: assets/objects/eggplant_bb/eggplant_bb.usd
+onion_bb:
+  path: objects/onion_bb
+  usd: assets/objects/onion_bb/onion_bb.usd
+cuttable_tomato_bb:
+  path: objects/cuttable_tomato_bb
+  usd: assets/objects/cuttable_tomato_bb/cuttable_tomato_bb.usd
+bottle_of_vodka:
+  path: objects/bottle_of_vodka
+  usd: assets/objects/bottle_of_vodka/bottle_of_vodka.usd
+bottle_of_gin:
+  path: objects/bottle_of_gin
+  usd: assets/objects/bottle_of_gin/bottle_of_gin.usd
+bottle_of_bourbon:
+  path: objects/bottle_of_bourbon
+  usd: assets/objects/bottle_of_bourbon/bottle_of_bourbon.usd
+bottle_of_rum:
+  path: objects/bottle_of_rum
+  usd: assets/objects/bottle_of_rum/bottle_of_rum.usd
+bottle_of_red_wine:
+  path: objects/bottle_of_red_wine
+  usd: assets/objects/bottle_of_red_wine/bottle_of_red_wine.usd
+plate_dust:
+  path: objects/plate_dust
+  usd: assets/objects/plate_dust/plate_dust.usd
+black_folder:
+  path: objects/black_folder
+  usd: assets/objects/black_folder/black_folder.usd
+red_folder:
+  path: objects/red_folder
+  usd: assets/objects/red_folder/red_folder.usd
+blue_folder:
+  path: objects/blue_folder
+  usd: assets/objects/blue_folder/blue_folder.usd
+green_folder:
+  path: objects/green_folder
+  usd: assets/objects/green_folder/green_folder.usd
+yellow_folder:
+  path: objects/yellow_folder
+  usd: assets/objects/yellow_folder/yellow_folder.usd
+white_pen:
+  path: objects/white_pen
+  usd: assets/objects/white_pen/white_pen.usd
+red_pen:
+  path: objects/red_pen
+  usd: assets/objects/red_pen/red_pen.usd
+navy_pen:
+  path: objects/navy_pen
+  usd: assets/objects/navy_pen/navy_pen.usd
+paper:
+  path: objects/paper
+  usd: assets/objects/paper/paper.usd
+stapler:
+  path: objects/stapler
+  usd: assets/objects/stapler/stapler.usd
+laptop:
+  path: objects/laptop
+  usd: assets/objects/laptop/laptop.usd
+lawn:
+  path: scenes/house/architecture/lawn
+  architecture: true
+  usd: assets/scenes/house/architecture/lawn/lawn.usd
+coffee_machine:
+  path: objects/coffee_machine
+  usd: assets/objects/coffee_machine/coffee_machine.usd
+coffee_table:
+  path: objects/coffee_table
+  usd: assets/objects/coffee_table/coffee_table.usd
+dishwasher:
+  path: objects/dishwasher
+  usd: assets/objects/dishwasher/dishwasher.usd
+kitchen_dishwasher:
+  path: objects/kitchen_dishwasher
+  usd: assets/objects/kitchen_dishwasher/kitchen_dishwasher.usd
+kitchen_island:
+  path: objects/kitchen_island
+  usd: assets/objects/kitchen_island/kitchen_island.usd
+microwave:
+  path: objects/microwave
+  usd: assets/objects/microwave/microwave.usd
+office_cabinet:
+  path: objects/office_cabinet
+  usd: assets/objects/office_cabinet/office_cabinet.usd
+mesh_office_chair:
+  path: objects/mesh_office_chair
+  usd: assets/objects/mesh_office_chair/mesh_office_chair.usd
+high_back_office_chair:
+  path: objects/high_back_office_chair
+  usd: assets/objects/high_back_office_chair/high_back_office_chair.usd
+leather_office_chair:
+  path: objects/leather_office_chair
+  usd: assets/objects/leather_office_chair/leather_office_chair.usd
+reception_counter:
+  path: objects/reception_counter
+  usd: assets/objects/reception_counter/reception_counter.usd
+french_door_refrigerator:
+  path: objects/french_door_refrigerator
+  usd: assets/objects/french_door_refrigerator/french_door_refrigerator.usd
+ladder_shelf:
+  path: objects/ladder_shelf
+  usd: assets/objects/ladder_shelf/ladder_shelf.usd
+black_metal_shelving:
+  path: objects/black_metal_shelving
+  usd: assets/objects/black_metal_shelving/black_metal_shelving.usd
+overhead_pipe_rack:
+  path: objects/overhead_pipe_rack
+  usd: assets/objects/overhead_pipe_rack/overhead_pipe_rack.usd
+stool:
+  path: objects/stool
+  usd: assets/objects/stool/stool.usd
+wooden_desk:
+  path: objects/wooden_desk
+  usd: assets/objects/wooden_desk/wooden_desk.usd
+conference_table:
+  path: objects/conference_table
+  usd: assets/objects/conference_table/conference_table.usd
+square_white_table:
+  path: objects/square_white_table
+  usd: assets/objects/square_white_table/square_white_table.usd
+long_white_table:
+  path: objects/long_white_table
+  usd: assets/objects/long_white_table/long_white_table.usd
+printer:
+  path: objects/printer
+  usd: assets/objects/printer/printer.usd
+reception_desk:
+  path: objects/reception_desk
+  usd: assets/objects/reception_desk/reception_desk.usd
+bar_ice_bin:
+  path: objects/bar_ice_bin
+  usd: assets/objects/bar_ice_bin/bar_ice_bin.usd
+bar_sink:
+  path: objects/bar_sink
+  usd: assets/objects/bar_sink/bar_sink.usd
+beer_tower:
+  path: objects/beer_tower
+  usd: assets/objects/beer_tower/beer_tower.usd
+booth_partition:
+  path: objects/booth_partition
+  usd: assets/objects/booth_partition/booth_partition.usd
+beige_round_chair:
+  path: objects/beige_round_chair
+  usd: assets/objects/beige_round_chair/beige_round_chair.usd
+red_round_chair:
+  path: objects/red_round_chair
+navy_round_chair:
+  path: objects/navy_round_chair
+wooden_bar_stool:
+  path: objects/wooden_bar_stool
+  usd: assets/objects/wooden_bar_stool/wooden_bar_stool.usd
+metal_bar_stool:
+  path: objects/metal_bar_stool
+  usd: assets/objects/metal_bar_stool/metal_bar_stool.usd
+bar_counter:
+  path: objects/bar_counter
+  usd: assets/objects/bar_counter/bar_counter.usd
+soap_dispenser:
+  path: objects/soap_dispenser
+  usd: assets/objects/soap_dispenser/soap_dispenser.usd
+oven:
+  path: objects/oven
+  usd: assets/objects/oven/oven.usd
+overhead_shelf:
+  path: objects/overhead_shelf
+  usd: assets/objects/overhead_shelf/overhead_shelf.usd
+paper_towel_holder:
+  path: objects/paper_towel_holder
+  usd: assets/objects/paper_towel_holder/paper_towel_holder.usd
+commercial_refrigerator:
+  path: objects/commercial_refrigerator
+  usd: assets/objects/commercial_refrigerator/commercial_refrigerator.usd
+stainless_kitchen_shelf:
+  path: objects/stainless_kitchen_shelf
+  usd: assets/objects/stainless_kitchen_shelf/stainless_kitchen_shelf.usd
+kitchen_wall_shelf:
+  path: objects/kitchen_wall_shelf
+  usd: assets/objects/kitchen_wall_shelf/kitchen_wall_shelf.usd
+narrow_steel_shelf:
+  path: objects/narrow_steel_shelf
+  usd: assets/objects/narrow_steel_shelf/narrow_steel_shelf.usd
+double_basin_kitchen_sink:
+  path: objects/double_basin_kitchen_sink
+  usd: assets/objects/double_basin_kitchen_sink/double_basin_kitchen_sink.usd
+trough_sink:
+  path: objects/trough_sink
+  usd: assets/objects/trough_sink/trough_sink.usd
+booth_bench:
+  path: objects/booth_bench
+  usd: assets/objects/booth_bench/booth_bench.usd
+griddle_range_line:
+  path: objects/griddle_range_line
+  usd: assets/objects/griddle_range_line/griddle_range_line.usd
+gas_cooking_range:
+  path: objects/gas_cooking_range
+  usd: assets/objects/gas_cooking_range/gas_cooking_range.usd
+square_dining_table:
+  path: objects/square_dining_table
+  usd: assets/objects/square_dining_table/square_dining_table.usd
+long_dining_table:
+  path: objects/long_dining_table
+  usd: assets/objects/long_dining_table/long_dining_table.usd
+rectangular_dining_table:
+  path: objects/rectangular_dining_table
+  usd: assets/objects/rectangular_dining_table/rectangular_dining_table.usd
+one_piece_toilet:
+  path: objects/one_piece_toilet
+  usd: assets/objects/one_piece_toilet/one_piece_toilet.usd
+urinal:
+  path: objects/urinal
+  usd: assets/objects/urinal/urinal.usd
+wine_wall:
+  path: objects/wine_wall
+  usd: assets/objects/wine_wall/wine_wall.usd
+aisle_shelf:
+  path: objects/aisle_shelf
+  usd: assets/objects/aisle_shelf/aisle_shelf.usd
+chest_freezer:
+  path: objects/chest_freezer
+  usd: assets/objects/chest_freezer/chest_freezer.usd
+cold_case:
+  path: objects/cold_case
+  usd: assets/objects/cold_case/cold_case.usd
+end_shelf:
+  path: objects/end_shelf
+  usd: assets/objects/end_shelf/end_shelf.usd
+freezer_wall:
+  path: objects/freezer_wall
+  usd: assets/objects/freezer_wall/freezer_wall.usd
+produce_island:
+  path: objects/produce_island
+  usd: assets/objects/produce_island/produce_island.usd
+glass_door_display_fridge:
+  path: objects/glass_door_display_fridge
+  usd: assets/objects/glass_door_display_fridge/glass_door_display_fridge.usd
+short_shelf:
+  path: objects/short_shelf
+  usd: assets/objects/short_shelf/short_shelf.usd
+wall_shelf:
+  path: objects/wall_shelf
+  usd: assets/objects/wall_shelf/wall_shelf.usd
+wide_shelf:
+  path: objects/wide_shelf
+  usd: assets/objects/wide_shelf/wide_shelf.usd
+kitchen_sink:
+  path: objects/kitchen_sink
+  usd: assets/objects/kitchen_sink/kitchen_sink.usd
+tufted_sofa:
+  path: objects/tufted_sofa
+  usd: assets/objects/tufted_sofa/tufted_sofa.usd
+round_sofa:
+  path: objects/round_sofa
+  usd: assets/objects/round_sofa/round_sofa.usd
+round_ottoman:
+  path: objects/round_ottoman
+  usd: assets/objects/round_ottoman/round_ottoman.usd
+water_dispenser:
+  path: objects/water_dispenser
+  usd: assets/objects/water_dispenser/water_dispenser.usd
+wooden_pallet:
+  path: objects/wooden_pallet
+  usd: assets/objects/wooden_pallet/wooden_pallet.usd
+small_cabinet:
+  path: objects/small_cabinet
+  usd: assets/objects/small_cabinet/small_cabinet.usd
+storage_cabinet:
+  path: objects/storage_cabinet
+  usd: assets/objects/storage_cabinet/storage_cabinet.usd
+tall_storage_cabinet:
+  path: objects/tall_storage_cabinet
+  usd: assets/objects/tall_storage_cabinet/tall_storage_cabinet.usd
+file_cabinet:
+  path: objects/file_cabinet
+  usd: assets/objects/file_cabinet/file_cabinet.usd
+conveyor:
+  path: objects/conveyor
+  usd: assets/objects/conveyor/conveyor.usd
+pallet_of_boxes:
+  path: objects/pallet_of_boxes
+  usd: assets/objects/pallet_of_boxes/pallet_of_boxes.usd
+strapped_pallet_stack:
+  path: objects/strapped_pallet_stack
+  usd: assets/objects/strapped_pallet_stack/strapped_pallet_stack.usd
+crate_pile:
+  path: objects/crate_pile
+  usd: assets/objects/crate_pile/crate_pile.usd
+forklift:
+  path: objects/forklift
+  usd: assets/objects/forklift/forklift.usd
+tall_pallet_rack:
+  path: objects/tall_pallet_rack
+  usd: assets/objects/tall_pallet_rack/tall_pallet_rack.usd
+steel_shelving_unit:
+  path: objects/steel_shelving_unit
+  usd: assets/objects/steel_shelving_unit/steel_shelving_unit.usd
+platform_scale:
+  path: objects/platform_scale
+  usd: assets/objects/platform_scale/platform_scale.usd
+steel_table:
+  path: objects/steel_table
+  usd: assets/objects/steel_table/steel_table.usd
+water_cooler:
+  path: objects/water_cooler
+  usd: assets/objects/water_cooler/water_cooler.usd
+workbench:
+  path: objects/workbench
+  usd: assets/objects/workbench/workbench.usd
+electric_range:
+  path: objects/electric_range
+  usd: assets/objects/electric_range/electric_range.usd
+white_kitchen_island:
+  path: objects/white_kitchen_island
+  usd: assets/objects/white_kitchen_island/white_kitchen_island.usd
+toaster:
+  path: objects/toaster
+  usd: assets/objects/toaster/toaster.usd
+single_bathroom_vanity:
+  path: objects/single_bathroom_vanity
+  usd: assets/objects/single_bathroom_vanity/single_bathroom_vanity.usd
+double_bathroom_vanity:
+  path: objects/double_bathroom_vanity
+  usd: assets/objects/double_bathroom_vanity/double_bathroom_vanity.usd
+washer:
+  path: objects/washer
+  usd: assets/objects/washer/washer.usd
+dryer:
+  path: objects/dryer
+  usd: assets/objects/dryer/dryer.usd
+two_piece_toilet:
+  path: objects/two_piece_toilet
+  usd: assets/objects/two_piece_toilet/two_piece_toilet.usd
+bathtub:
+  path: objects/bathtub
+  usd: assets/objects/bathtub/bathtub.usd
+shower_head:
+  path: objects/shower_head
+  usd: assets/objects/shower_head/shower_head.usd
+kitchen_cabinet_column:
+  path: objects/kitchen_cabinet_column
+  usd: assets/objects/kitchen_cabinet_column/kitchen_cabinet_column.usd
+wooden_drum_table:
+  path: objects/wooden_drum_table
+  usd: assets/objects/wooden_drum_table/wooden_drum_table.usd
+kitchen_cabinet_run:
+  path: objects/kitchen_cabinet_run
+  usd: assets/objects/kitchen_cabinet_run/kitchen_cabinet_run.usd
+shoe_cabinet:
+  path: objects/shoe_cabinet
+  usd: assets/objects/shoe_cabinet/shoe_cabinet.usd
+storage_shelf:
+  path: objects/storage_shelf
+  usd: assets/objects/storage_shelf/storage_shelf.usd
+wavy_wall_shelf:
+  path: objects/wavy_wall_shelf
+  usd: assets/objects/wavy_wall_shelf/wavy_wall_shelf.usd
+tall_ladder_shelf:
+  path: objects/tall_ladder_shelf
+  usd: assets/objects/tall_ladder_shelf/tall_ladder_shelf.usd
+wire_shelving_unit:
+  path: objects/wire_shelving_unit
+  usd: assets/objects/wire_shelving_unit/wire_shelving_unit.usd
+tv_stand:
+  path: objects/tv_stand
+  usd: assets/objects/tv_stand/tv_stand.usd
+woven_armchair:
+  path: objects/woven_armchair
+  usd: assets/objects/woven_armchair/woven_armchair.usd
+plywood_dining_chair:
+  path: objects/plywood_dining_chair
+  usd: assets/objects/plywood_dining_chair/plywood_dining_chair.usd
+simple_chair:
+  path: objects/simple_chair
+  usd: assets/objects/simple_chair/simple_chair.usd
+beige_sofa:
+  path: objects/beige_sofa
+  usd: assets/objects/beige_sofa/beige_sofa.usd
+beige_armchair:
+  path: objects/beige_armchair
+  usd: assets/objects/beige_armchair/beige_armchair.usd
+bed:
+  path: objects/bed
+  usd: assets/objects/bed/bed.usd
+baby_bed:
+  path: objects/baby_bed
+  usd: assets/objects/baby_bed/baby_bed.usd
+mattress:
+  path: objects/mattress
+  usd: assets/objects/mattress/mattress.usd
+round_wooden_table:
+  path: objects/round_wooden_table
+  usd: assets/objects/round_wooden_table/round_wooden_table.usd
+walnut_dining_table:
+  path: objects/walnut_dining_table
+  usd: assets/objects/walnut_dining_table/walnut_dining_table.usd
+low_wooden_table:
+  path: objects/low_wooden_table
+  usd: assets/objects/low_wooden_table/low_wooden_table.usd
+ironing_board:
+  path: objects/ironing_board
+  usd: assets/objects/ironing_board/ironing_board.usd
+bbq_stove:
+  path: objects/bbq_stove
+  usd: assets/objects/bbq_stove/bbq_stove.usd
+wooden_shoe_rack:
+  path: objects/wooden_shoe_rack
+  usd: assets/objects/wooden_shoe_rack/wooden_shoe_rack.usd
+black_floor_lamp:
+  path: objects/black_floor_lamp
+  usd: assets/objects/black_floor_lamp/black_floor_lamp.usd
+plated_salmon:
+  path: objects/plated_salmon
+  usd: assets/objects/plated_salmon/plated_salmon.usd
+bowl_of_stew:
+  path: objects/bowl_of_stew
+  usd: assets/objects/bowl_of_stew/bowl_of_stew.usd
+plate_of_salad:
+  path: objects/plate_of_salad
+  usd: assets/objects/plate_of_salad/plate_of_salad.usd
+deep_blue_plate:
+  path: objects/deep_blue_plate
+  usd: assets/objects/deep_blue_plate/deep_blue_plate.usd
+toast_plate:
+  path: objects/toast_plate
+  usd: assets/objects/toast_plate/toast_plate.usd
+black_dinner_plate:
+  path: objects/black_dinner_plate
+  usd: assets/objects/black_dinner_plate/black_dinner_plate.usd
+white_dinner_plate:
+  path: objects/white_dinner_plate
+  usd: assets/objects/white_dinner_plate/white_dinner_plate.usd
+small_wooden_tray:
+  path: objects/small_wooden_tray
+  usd: assets/objects/small_wooden_tray/small_wooden_tray.usd
+wooden_serving_tray:
+  path: objects/wooden_serving_tray
+  usd: assets/objects/wooden_serving_tray/wooden_serving_tray.usd
+long_wooden_tray:
+  path: objects/long_wooden_tray
+  usd: assets/objects/long_wooden_tray/long_wooden_tray.usd
+white_serving_tray:
+  path: objects/white_serving_tray
+  usd: assets/objects/white_serving_tray/white_serving_tray.usd
+black_rectangular_tray:
+  path: objects/black_rectangular_tray
+  usd: assets/objects/black_rectangular_tray/black_rectangular_tray.usd
+black_round_tray:
+  path: objects/black_round_tray
+  usd: assets/objects/black_round_tray/black_round_tray.usd
+beer_mug:
+  path: objects/beer_mug
+  usd: assets/objects/beer_mug/beer_mug.usd
+highball_glass:
+  path: objects/highball_glass
+  usd: assets/objects/highball_glass/highball_glass.usd
+pint_glass:
+  path: objects/pint_glass
+  usd: assets/objects/pint_glass/pint_glass.usd
+glass_tumbler:
+  path: objects/glass_tumbler
+  usd: assets/objects/glass_tumbler/glass_tumbler.usd
+water_glass:
+  path: objects/water_glass
+  usd: assets/objects/water_glass/water_glass.usd
+short_rocks_glass:
+  path: objects/short_rocks_glass
+  usd: assets/objects/short_rocks_glass/short_rocks_glass.usd
+red_wine_glass:
+  path: objects/red_wine_glass
+  usd: assets/objects/red_wine_glass/red_wine_glass.usd
+champagne_flute:
+  path: objects/champagne_flute
+  usd: assets/objects/champagne_flute/champagne_flute.usd
+wine_goblet:
+  path: objects/wine_goblet
+  usd: assets/objects/wine_goblet/wine_goblet.usd
+martini_glass:
+  path: objects/martini_glass
+  usd: assets/objects/martini_glass/martini_glass.usd
+white_wine_glass:
+  path: objects/white_wine_glass
+  usd: assets/objects/white_wine_glass/white_wine_glass.usd
+cocktail_shaker:
+  path: objects/cocktail_shaker
+  usd: assets/objects/cocktail_shaker/cocktail_shaker.usd
+cocktail_shaker_lid:
+  path: objects/cocktail_shaker_lid
+  usd: assets/objects/cocktail_shaker_lid/cocktail_shaker_lid.usd
+double_jigger:
+  path: objects/double_jigger
+  usd: assets/objects/double_jigger/double_jigger.usd
+bar_spoon:
+  path: objects/bar_spoon
+  usd: assets/objects/bar_spoon/bar_spoon.usd
+soup_spoon:
+  path: objects/soup_spoon
+  usd: assets/objects/soup_spoon/soup_spoon.usd
+salt_shaker:
+  path: objects/salt_shaker
+  usd: assets/objects/salt_shaker/salt_shaker.usd
+pepper_shaker:
+  path: objects/pepper_shaker
+  usd: assets/objects/pepper_shaker/pepper_shaker.usd
+beef_broth_fill:
+  path: objects/beef_broth_fill
+  usd: assets/objects/beef_broth_fill/beef_broth_fill.usd
+beef_broth_stream:
+  path: objects/beef_broth_stream
+  usd: assets/objects/beef_broth_stream/beef_broth_stream.usd
+beer_fill:
+  path: objects/beer_fill
+  usd: assets/objects/beer_fill/beer_fill.usd
+beer_stream:
+  path: objects/beer_stream
+  usd: assets/objects/beer_stream/beer_stream.usd
+bourbon_fill:
+  path: objects/bourbon_fill
+  usd: assets/objects/bourbon_fill/bourbon_fill.usd
+bourbon_stream:
+  path: objects/bourbon_stream
+  usd: assets/objects/bourbon_stream/bourbon_stream.usd
+chicken_broth_fill:
+  path: objects/chicken_broth_fill
+  usd: assets/objects/chicken_broth_fill/chicken_broth_fill.usd
+chicken_broth_stream:
+  path: objects/chicken_broth_stream
+  usd: assets/objects/chicken_broth_stream/chicken_broth_stream.usd
+cocktail_fill:
+  path: objects/cocktail_fill
+  usd: assets/objects/cocktail_fill/cocktail_fill.usd
+cocktail_stream:
+  path: objects/cocktail_stream
+  usd: assets/objects/cocktail_stream/cocktail_stream.usd
+coffee_fill:
+  path: objects/coffee_fill
+  usd: assets/objects/coffee_fill/coffee_fill.usd
+coffee_stream:
+  path: objects/coffee_stream
+  usd: assets/objects/coffee_stream/coffee_stream.usd
+pot:
+  path: objects/pot
+  usd: assets/objects/pot/pot.usd
+pot_lid:
+  path: objects/pot_lid
+  usd: assets/objects/pot_lid/pot_lid.usd
+wooden_cutting_board:
+  path: objects/wooden_cutting_board
+  usd: assets/objects/wooden_cutting_board/wooden_cutting_board.usd
+white_cutting_board:
+  path: objects/white_cutting_board
+  usd: assets/objects/white_cutting_board/white_cutting_board.usd
+chocolate_syrup_drip:
+  path: objects/chocolate_syrup_drip
+  usd: assets/objects/chocolate_syrup_drip/chocolate_syrup_drip.usd
+dust:
+  path: objects/dust
+  usd: assets/objects/dust/dust.usd
+mop:
+  path: objects/mop
+  usd: assets/objects/mop/mop.usd
+portafilter:
+  path: objects/portafilter
+  usd: assets/objects/portafilter/portafilter.usd
+bottle_opener:
+  path: objects/bottle_opener
+  usd: assets/objects/bottle_opener/bottle_opener.usd
+dish_brush:
+  path: objects/dish_brush
+  usd: assets/objects/dish_brush/dish_brush.usd
+ice_scoop:
+  path: objects/ice_scoop
+  usd: assets/objects/ice_scoop/ice_scoop.usd
+knife:
+  path: objects/knife
+  usd: assets/objects/knife/knife.usd
+spatula:
+  path: objects/spatula
+  usd: assets/objects/spatula/spatula.usd
+toilet_dirt:
+  path: objects/toilet_dirt
+  usd: assets/objects/toilet_dirt/toilet_dirt.usd
+table_dust:
+  path: objects/table_dust
+  usd: assets/objects/table_dust/table_dust.usd
+towel:
+  path: objects/towel
+  usd: assets/objects/towel/towel.usd
+spirit_fill:
+  path: objects/spirit_fill
+  usd: assets/objects/spirit_fill/spirit_fill.usd
+spirit_stream:
+  path: objects/spirit_stream
+  usd: assets/objects/spirit_stream/spirit_stream.usd
+tamper:
+  path: objects/tamper
+  usd: assets/objects/tamper/tamper.usd
+wine_fill:
+  path: objects/wine_fill
+  usd: assets/objects/wine_fill/wine_fill.usd
+wine_stream:
+  path: objects/wine_stream
+  usd: assets/objects/wine_stream/wine_stream.usd
+claw_hammer:
+  path: objects/claw_hammer
+  usd: assets/objects/claw_hammer/claw_hammer.usd
+ball_peen_hammer:
+  path: objects/ball_peen_hammer
+  usd: assets/objects/ball_peen_hammer/ball_peen_hammer.usd
+angle_grinder:
+  path: objects/angle_grinder
+  usd: assets/objects/angle_grinder/angle_grinder.usd
+drill_green:
+  path: objects/drill_green
+  usd: assets/objects/drill_green/drill_green.usd
+drill_yellow:
+  path: objects/drill_yellow
+  usd: assets/objects/drill_yellow/drill_yellow.usd
+flashlight:
+  path: objects/flashlight
+  usd: assets/objects/flashlight/flashlight.usd
+wooden_hammer:
+  path: objects/wooden_hammer
+  usd: assets/objects/wooden_hammer/wooden_hammer.usd
+monkey_wrench:
+  path: objects/monkey_wrench
+  usd: assets/objects/monkey_wrench/monkey_wrench.usd
+oil_can:
+  path: objects/oil_can
+  usd: assets/objects/oil_can/oil_can.usd
+tape_gun:
+  path: objects/tape_gun
+  usd: assets/objects/tape_gun/tape_gun.usd
+crushed_water_bottle:
+  path: objects/crushed_water_bottle
+  usd: assets/objects/crushed_water_bottle/crushed_water_bottle.usd
+fast_food_cup:
+  path: objects/fast_food_cup
+  usd: assets/objects/fast_food_cup/fast_food_cup.usd
+paper_ball:
+  path: objects/paper_ball
+  usd: assets/objects/paper_ball/paper_ball.usd
+bubble_wrap:
+  path: objects/bubble_wrap
+  usd: assets/objects/bubble_wrap/bubble_wrap.usd
+zone_marking:
+  path: objects/zone_marking
+  usd: assets/objects/zone_marking/zone_marking.usd
+black_stock_pot:
+  path: objects/black_stock_pot
+  usd: assets/objects/black_stock_pot/black_stock_pot.usd
+black_pot_lid:
+  path: objects/black_pot_lid
+  usd: assets/objects/black_pot_lid/black_pot_lid.usd
+frying_pan:
+  path: objects/frying_pan
+  usd: assets/objects/frying_pan/frying_pan.usd
+pizza_pan:
+  path: objects/pizza_pan
+  usd: assets/objects/pizza_pan/pizza_pan.usd
+gray_soup_plate:
+  path: objects/gray_soup_plate
+  usd: assets/objects/gray_soup_plate/gray_soup_plate.usd
+small_rimmed_plate:
+  path: objects/small_rimmed_plate
+  usd: assets/objects/small_rimmed_plate/small_rimmed_plate.usd
+white_bowl:
+  path: objects/white_bowl
+  usd: assets/objects/white_bowl/white_bowl.usd
+plate_stand:
+  path: objects/plate_stand
+  usd: assets/objects/plate_stand/plate_stand.usd
+rocks_glass:
+  path: objects/rocks_glass
+  usd: assets/objects/rocks_glass/rocks_glass.usd
+tall_glass:
+  path: objects/tall_glass
+  usd: assets/objects/tall_glass/tall_glass.usd
+coupe_glass:
+  path: objects/coupe_glass
+  usd: assets/objects/coupe_glass/coupe_glass.usd
+slotted_spatula:
+  path: objects/slotted_spatula
+  usd: assets/objects/slotted_spatula/slotted_spatula.usd
+oil_bottle:
+  path: objects/oil_bottle
+  usd: assets/objects/oil_bottle/oil_bottle.usd
+garlic_powder_jar:
+  path: objects/garlic_powder_jar
+  usd: assets/objects/garlic_powder_jar/garlic_powder_jar.usd
+black_pepper_jar:
+  path: objects/black_pepper_jar
+  usd: assets/objects/black_pepper_jar/black_pepper_jar.usd
+smoked_paprika_jar:
+  path: objects/smoked_paprika_jar
+  usd: assets/objects/smoked_paprika_jar/smoked_paprika_jar.usd
+onion_powder_jar:
+  path: objects/onion_powder_jar
+  usd: assets/objects/onion_powder_jar/onion_powder_jar.usd
+cinnamon_jar:
+  path: objects/cinnamon_jar
+  usd: assets/objects/cinnamon_jar/cinnamon_jar.usd
+all_purpose_seasoning_jar:
+  path: objects/all_purpose_seasoning_jar
+  usd: assets/objects/all_purpose_seasoning_jar/all_purpose_seasoning_jar.usd
+cheese_slice:
+  path: objects/cheese_slice
+  usd: assets/objects/cheese_slice/cheese_slice.usd
+mango:
+  path: objects/mango
+  usd: assets/objects/mango/mango.usd
+pizza:
+  path: objects/pizza
+  usd: assets/objects/pizza/pizza.usd
+steak:
+  path: objects/steak
+  usd: assets/objects/steak/steak.usd
+bread:
+  path: objects/bread
+  usd: assets/objects/bread/bread.usd
+toast_bread:
+  path: objects/toast_bread
+  usd: assets/objects/toast_bread/toast_bread.usd
+chocolate_syrup:
+  path: objects/chocolate_syrup
+  usd: assets/objects/chocolate_syrup/chocolate_syrup.usd
+long_bottle_brush:
+  path: objects/long_bottle_brush
+  usd: assets/objects/long_bottle_brush/long_bottle_brush.usd
+cup_brush:
+  path: objects/cup_brush
+  usd: assets/objects/cup_brush/cup_brush.usd
+toilet_brush:
+  path: objects/toilet_brush
+  usd: assets/objects/toilet_brush/toilet_brush.usd
+table_wiper:
+  path: objects/table_wiper
+  usd: assets/objects/table_wiper/table_wiper.usd
+window_wiper:
+  path: objects/window_wiper
+  usd: assets/objects/window_wiper/window_wiper.usd
+spray:
+  path: objects/spray
+  usd: assets/objects/spray/spray.usd
+cheese_stain_trail:
+  path: objects/cheese_stain_trail
+  usd: assets/objects/cheese_stain_trail/cheese_stain_trail.usd
+dustpan:
+  path: objects/dustpan
+  usd: assets/objects/dustpan/dustpan.usd
+broom:
+  path: objects/broom
+  usd: assets/objects/broom/broom.usd
+hand_brush:
+  path: objects/hand_brush
+  usd: assets/objects/hand_brush/hand_brush.usd
+robot_vacuum:
+  path: objects/robot_vacuum
+  usd: assets/objects/robot_vacuum/robot_vacuum.usd
+vacuum:
+  path: objects/vacuum
+  usd: assets/objects/vacuum/vacuum.usd
+detergent:
+  path: objects/detergent
+  usd: assets/objects/detergent/detergent.usd
+hanger:
+  path: objects/hanger
+  usd: assets/objects/hanger/hanger.usd
+iron:
+  path: objects/iron
+  usd: assets/objects/iron/iron.usd
+leaf_rake:
+  path: objects/leaf_rake
+  usd: assets/objects/leaf_rake/leaf_rake.usd
+snow_shovel:
+  path: objects/snow_shovel
+  usd: assets/objects/snow_shovel/snow_shovel.usd
+poop_picker:
+  path: objects/poop_picker
+  usd: assets/objects/poop_picker/poop_picker.usd
+lawnmower:
+  path: objects/lawnmower
+  usd: assets/objects/lawnmower/lawnmower.usd
+car_jack:
+  path: objects/car_jack
+  usd: assets/objects/car_jack/car_jack.usd
+tire:
+  path: objects/tire
+  usd: assets/objects/tire/tire.usd
+lug_nut:
+  path: objects/lug_nut
+  usd: assets/objects/lug_nut/lug_nut.usd
+screwdriver:
+  path: objects/screwdriver
+  usd: assets/objects/screwdriver/screwdriver.usd
+light_bulbs:
+  path: objects/light_bulbs
+  usd: assets/objects/light_bulbs/light_bulbs.usd
+crumpled_paper_bag:
+  path: objects/crumpled_paper_bag
+  usd: assets/objects/crumpled_paper_bag/crumpled_paper_bag.usd
+egg_carton:
+  path: objects/egg_carton
+  usd: assets/objects/egg_carton/egg_carton.usd
+wrapped_candy:
+  path: objects/wrapped_candy
+  usd: assets/objects/wrapped_candy/wrapped_candy.usd
+can_of_tomato_soup:
+  path: objects/can_of_tomato_soup
+  usd: assets/objects/can_of_tomato_soup/can_of_tomato_soup.usd
+banana_peel:
+  path: objects/banana_peel
+  usd: assets/objects/banana_peel/banana_peel.usd
+orange_peel:
+  path: objects/orange_peel
+  usd: assets/objects/orange_peel/orange_peel.usd
+dog_poop:
+  path: objects/dog_poop
+  usd: assets/objects/dog_poop/dog_poop.usd
+leaf:
+  path: objects/leaf
+  usd: assets/objects/leaf/leaf.usd
+yellow_taxi_toy_car:
+  path: objects/yellow_taxi_toy_car
+  usd: assets/objects/yellow_taxi_toy_car/yellow_taxi_toy_car.usd
+teddy_bear:
+  path: objects/teddy_bear
+  usd: assets/objects/teddy_bear/teddy_bear.usd
+building_block:
+  path: objects/building_block
+  usd: assets/objects/building_block/building_block.usd
+toy_airplane:
+  path: objects/toy_airplane
+  usd: assets/objects/toy_airplane/toy_airplane.usd
+toy_rocket:
+  path: objects/toy_rocket
+  usd: assets/objects/toy_rocket/toy_rocket.usd
+toy_lion:
+  path: objects/toy_lion
+  usd: assets/objects/toy_lion/toy_lion.usd
+toy_giraffe:
+  path: objects/toy_giraffe
+  usd: assets/objects/toy_giraffe/toy_giraffe.usd
+toy_train:
+  path: objects/toy_train
+  usd: assets/objects/toy_train/toy_train.usd
+advertisement_envelope:
+  path: objects/advertisement_envelope
+  usd: assets/objects/advertisement_envelope/advertisement_envelope.usd
+plain_envelope:
+  path: objects/plain_envelope
+  usd: assets/objects/plain_envelope/plain_envelope.usd
+loan_offer_envelope:
+  path: objects/loan_offer_envelope
+  usd: assets/objects/loan_offer_envelope/loan_offer_envelope.usd
+potted_plant:
+  path: objects/potted_plant
+  usd: assets/objects/potted_plant/potted_plant.usd
+bouquet:
+  path: objects/bouquet
+  usd: assets/objects/bouquet/bouquet.usd
+tangled_cable:
+  path: objects/tangled_cable
+  usd: assets/objects/tangled_cable/tangled_cable.usd
+flower_red_gerbera:
+  path: objects/flower_red_gerbera
+  usd: assets/objects/flower_red_gerbera/flower_red_gerbera.usd
+flower_yellow_gerbera:
+  path: objects/flower_yellow_gerbera
+  usd: assets/objects/flower_yellow_gerbera/flower_yellow_gerbera.usd
+flower_pink_lily:
+  path: objects/flower_pink_lily
+  usd: assets/objects/flower_pink_lily/flower_pink_lily.usd
+flower_yellow_daisy:
+  path: objects/flower_yellow_daisy
+  usd: assets/objects/flower_yellow_daisy/flower_yellow_daisy.usd
+shoe_canvas_high_top_a:
+  path: objects/shoe_canvas_high_top_a
+  usd: assets/objects/shoe_canvas_high_top_a/shoe_canvas_high_top_a.usd
+shoe_canvas_high_top_b:
+  path: objects/shoe_canvas_high_top_b
+  usd: assets/objects/shoe_canvas_high_top_b/shoe_canvas_high_top_b.usd
+shoe_low_top_sneaker_a:
+  path: objects/shoe_low_top_sneaker_a
+  usd: assets/objects/shoe_low_top_sneaker_a/shoe_low_top_sneaker_a.usd
+shoe_low_top_sneaker_b:
+  path: objects/shoe_low_top_sneaker_b
+  usd: assets/objects/shoe_low_top_sneaker_b/shoe_low_top_sneaker_b.usd
+shoe_high_heel_a:
+  path: objects/shoe_high_heel_a
+  usd: assets/objects/shoe_high_heel_a/shoe_high_heel_a.usd
+shoe_high_heel_b:
+  path: objects/shoe_high_heel_b
+  usd: assets/objects/shoe_high_heel_b/shoe_high_heel_b.usd
+shoe_basketball_sneaker_a:
+  path: objects/shoe_basketball_sneaker_a
+  usd: assets/objects/shoe_basketball_sneaker_a/shoe_basketball_sneaker_a.usd
+shoe_basketball_sneaker_b:
+  path: objects/shoe_basketball_sneaker_b
+  usd: assets/objects/shoe_basketball_sneaker_b/shoe_basketball_sneaker_b.usd
+shoe_soccer_cleat_a:
+  path: objects/shoe_soccer_cleat_a
+  usd: assets/objects/shoe_soccer_cleat_a/shoe_soccer_cleat_a.usd
+shoe_soccer_cleat_b:
+  path: objects/shoe_soccer_cleat_b
+  usd: assets/objects/shoe_soccer_cleat_b/shoe_soccer_cleat_b.usd
+house_book_089:
+  path: scenes/house/architecture/house_book_089
+  architecture: true
+  usd: assets/scenes/house/architecture/house_book_089/house_book_089.usd
+house_clock:
+  path: scenes/house/architecture/house_clock
+  architecture: true
+  usd: assets/scenes/house/architecture/house_clock/house_clock.usd
+house_curtain_015:
+  path: scenes/house/architecture/house_curtain_015
+  architecture: true
+  usd: assets/scenes/house/architecture/house_curtain_015/house_curtain_015.usd
+house_curtain_016:
+  path: scenes/house/architecture/house_curtain_016
+  architecture: true
+  usd: assets/scenes/house/architecture/house_curtain_016/house_curtain_016.usd
+house_decoration_005:
+  path: scenes/house/architecture/house_decoration_005
+  architecture: true
+  usd: assets/scenes/house/architecture/house_decoration_005/house_decoration_005.usd
+house_desktop:
+  path: scenes/house/architecture/house_desktop
+  architecture: true
+  usd: assets/scenes/house/architecture/house_desktop/house_desktop.usd
+house_floor_lamp_048:
+  path: scenes/house/architecture/house_floor_lamp_048
+  architecture: true
+  usd: assets/scenes/house/architecture/house_floor_lamp_048/house_floor_lamp_048.usd
+house_keyboard:
+  path: scenes/house/architecture/house_keyboard
+  architecture: true
+  usd: assets/scenes/house/architecture/house_keyboard/house_keyboard.usd
+house_mirror_046:
+  path: scenes/house/architecture/house_mirror_046
+  architecture: true
+  usd: assets/scenes/house/architecture/house_mirror_046/house_mirror_046.usd
+house_mirror_047:
+  path: scenes/house/architecture/house_mirror_047
+  architecture: true
+  usd: assets/scenes/house/architecture/house_mirror_047/house_mirror_047.usd
+house_mouse:
+  path: scenes/house/architecture/house_mouse
+  architecture: true
+  usd: assets/scenes/house/architecture/house_mouse/house_mouse.usd
+house_pendant_light_077:
+  path: scenes/house/architecture/house_pendant_light_077
+  architecture: true
+  usd: assets/scenes/house/architecture/house_pendant_light_077/house_pendant_light_077.usd
+house_pendant_light_086:
+  path: scenes/house/architecture/house_pendant_light_086
+  architecture: true
+  usd: assets/scenes/house/architecture/house_pendant_light_086/house_pendant_light_086.usd
+house_pendant_light_087:
+  path: scenes/house/architecture/house_pendant_light_087
+  architecture: true
+  usd: assets/scenes/house/architecture/house_pendant_light_087/house_pendant_light_087.usd
+house_pendant_light_088:
+  path: scenes/house/architecture/house_pendant_light_088
+  architecture: true
+  usd: assets/scenes/house/architecture/house_pendant_light_088/house_pendant_light_088.usd
+house_pendant_light_089:
+  path: scenes/house/architecture/house_pendant_light_089
+  architecture: true
+  usd: assets/scenes/house/architecture/house_pendant_light_089/house_pendant_light_089.usd
+house_pillow_025:
+  path: scenes/house/architecture/house_pillow_025
+  architecture: true
+  usd: assets/scenes/house/architecture/house_pillow_025/house_pillow_025.usd
+house_pillow_026:
+  path: scenes/house/architecture/house_pillow_026
+  architecture: true
+  usd: assets/scenes/house/architecture/house_pillow_026/house_pillow_026.usd
+house_plant_025:
+  path: scenes/house/architecture/house_plant_025
+  architecture: true
+  usd: assets/scenes/house/architecture/house_plant_025/house_plant_025.usd
+house_plant_064:
+  path: scenes/house/architecture/house_plant_064
+  architecture: true
+  usd: assets/scenes/house/architecture/house_plant_064/house_plant_064.usd
+house_plant_149:
+  path: scenes/house/architecture/house_plant_149
+  architecture: true
+  usd: assets/scenes/house/architecture/house_plant_149/house_plant_149.usd
+house_room_bathroom_1st:
+  path: scenes/house/architecture/house_room_bathroom_1st
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_bathroom_1st/house_room_bathroom_1st.usd
+house_room_bathroom_a:
+  path: scenes/house/architecture/house_room_bathroom_a
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_bathroom_a/house_room_bathroom_a.usd
+house_room_bathroom_b:
+  path: scenes/house/architecture/house_room_bathroom_b
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_bathroom_b/house_room_bathroom_b.usd
+house_room_bathroom_c:
+  path: scenes/house/architecture/house_room_bathroom_c
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_bathroom_c/house_room_bathroom_c.usd
+house_room_bedroom_a:
+  path: scenes/house/architecture/house_room_bedroom_a
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_bedroom_a/house_room_bedroom_a.usd
+house_room_bedroom_b:
+  path: scenes/house/architecture/house_room_bedroom_b
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_bedroom_b/house_room_bedroom_b.usd
+house_room_bedroom_c:
+  path: scenes/house/architecture/house_room_bedroom_c
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_bedroom_c/house_room_bedroom_c.usd
+house_room_garage:
+  path: scenes/house/architecture/house_room_garage
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_garage/house_room_garage.usd
+house_room_laundry:
+  path: scenes/house/architecture/house_room_laundry
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_laundry/house_room_laundry.usd
+house_room_pantry:
+  path: scenes/house/architecture/house_room_pantry
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_pantry/house_room_pantry.usd
+house_room_study:
+  path: scenes/house/architecture/house_room_study
+  architecture: true
+  usd: assets/scenes/house/architecture/house_room_study/house_room_study.usd
+house_television:
+  path: scenes/house/architecture/house_television
+  architecture: true
+  usd: assets/scenes/house/architecture/house_television/house_television.usd
+house_wall_art_038:
+  path: scenes/house/architecture/house_wall_art_038
+  architecture: true
+  usd: assets/scenes/house/architecture/house_wall_art_038/house_wall_art_038.usd
+house_wall_art_039:
+  path: scenes/house/architecture/house_wall_art_039
+  architecture: true
+  usd: assets/scenes/house/architecture/house_wall_art_039/house_wall_art_039.usd
+house_wall_art_050:
+  path: scenes/house/architecture/house_wall_art_050
+  architecture: true
+  usd: assets/scenes/house/architecture/house_wall_art_050/house_wall_art_050.usd
+house_wall_art_051:
+  path: scenes/house/architecture/house_wall_art_051
+  architecture: true
+  usd: assets/scenes/house/architecture/house_wall_art_051/house_wall_art_051.usd
+house_wall_art_061:
+  path: scenes/house/architecture/house_wall_art_061
+  architecture: true
+  usd: assets/scenes/house/architecture/house_wall_art_061/house_wall_art_061.usd
+house_wall_art_062:
+  path: scenes/house/architecture/house_wall_art_062
+  architecture: true
+  usd: assets/scenes/house/architecture/house_wall_art_062/house_wall_art_062.usd
+house_wall_art_063:
+  path: scenes/house/architecture/house_wall_art_063
+  architecture: true
+  usd: assets/scenes/house/architecture/house_wall_art_063/house_wall_art_063.usd
+house_wall_lamp_003:
+  path: scenes/house/architecture/house_wall_lamp_003
+  architecture: true
+  usd: assets/scenes/house/architecture/house_wall_lamp_003/house_wall_lamp_003.usd
+office_ceiling:
+  path: scenes/office/architecture/office_ceiling
+  architecture: true
+  usd: assets/scenes/office/architecture/office_ceiling/office_ceiling.usd
+office_clock:
+  path: scenes/office/architecture/office_clock
+  architecture: true
+  usd: assets/scenes/office/architecture/office_clock/office_clock.usd
+office_desktop:
+  path: scenes/office/architecture/office_desktop
+  architecture: true
+  usd: assets/scenes/office/architecture/office_desktop/office_desktop.usd
+office_keyboard:
+  path: scenes/office/architecture/office_keyboard
+  architecture: true
+  usd: assets/scenes/office/architecture/office_keyboard/office_keyboard.usd
+office_mouse:
+  path: scenes/office/architecture/office_mouse
+  architecture: true
+  usd: assets/scenes/office/architecture/office_mouse/office_mouse.usd
+office_plant:
+  path: scenes/office/architecture/office_plant
+  architecture: true
+  usd: assets/scenes/office/architecture/office_plant/office_plant.usd
+office_television:
+  path: scenes/office/architecture/office_television
+  architecture: true
+  usd: assets/scenes/office/architecture/office_television/office_television.usd
+office_wall:
+  path: scenes/office/architecture/office_wall
+  architecture: true
+  usd: assets/scenes/office/architecture/office_wall/office_wall.usd
+office_wall_004:
+  path: scenes/office/architecture/office_wall_004
+  architecture: true
+  usd: assets/scenes/office/architecture/office_wall_004/office_wall_004.usd
+office_wall_art_062:
+  path: scenes/office/architecture/office_wall_art_062
+  architecture: true
+  usd: assets/scenes/office/architecture/office_wall_art_062/office_wall_art_062.usd
+office_wall_art_063:
+  path: scenes/office/architecture/office_wall_art_063
+  architecture: true
+  usd: assets/scenes/office/architecture/office_wall_art_063/office_wall_art_063.usd
+office_water_bucket:
+  path: scenes/office/architecture/office_water_bucket
+  architecture: true
+  usd: assets/scenes/office/architecture/office_water_bucket/office_water_bucket.usd
+restaurant_candle:
+  path: scenes/restaurant/architecture/restaurant_candle
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_candle/restaurant_candle.usd
+restaurant_ceiling:
+  path: scenes/restaurant/architecture/restaurant_ceiling
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_ceiling/restaurant_ceiling.usd
+restaurant_colder:
+  path: scenes/restaurant/architecture/restaurant_colder
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_colder/restaurant_colder.usd
+restaurant_decoration_005:
+  path: scenes/restaurant/architecture/restaurant_decoration_005
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_decoration_005/restaurant_decoration_005.usd
+restaurant_decoration_050:
+  path: scenes/restaurant/architecture/restaurant_decoration_050
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_decoration_050/restaurant_decoration_050.usd
+restaurant_mirror:
+  path: scenes/restaurant/architecture/restaurant_mirror
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_mirror/restaurant_mirror.usd
+restaurant_ornaments:
+  path: scenes/restaurant/architecture/restaurant_ornaments
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_ornaments/restaurant_ornaments.usd
+restaurant_pendant_light_077:
+  path: scenes/restaurant/architecture/restaurant_pendant_light_077
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_pendant_light_077/restaurant_pendant_light_077.usd
+restaurant_pendant_light_078:
+  path: scenes/restaurant/architecture/restaurant_pendant_light_078
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_pendant_light_078/restaurant_pendant_light_078.usd
+restaurant_pendant_light_081:
+  path: scenes/restaurant/architecture/restaurant_pendant_light_081
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_pendant_light_081/restaurant_pendant_light_081.usd
+restaurant_pendant_light_084:
+  path: scenes/restaurant/architecture/restaurant_pendant_light_084
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_pendant_light_084/restaurant_pendant_light_084.usd
+restaurant_pendant_light_085:
+  path: scenes/restaurant/architecture/restaurant_pendant_light_085
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_pendant_light_085/restaurant_pendant_light_085.usd
+restaurant_photowall:
+  path: scenes/restaurant/architecture/restaurant_photowall
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_photowall/restaurant_photowall.usd
+restaurant_plant:
+  path: scenes/restaurant/architecture/restaurant_plant
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_plant/restaurant_plant.usd
+restaurant_range_hood_033:
+  path: scenes/restaurant/architecture/restaurant_range_hood_033
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_range_hood_033/restaurant_range_hood_033.usd
+restaurant_range_hood_041:
+  path: scenes/restaurant/architecture/restaurant_range_hood_041
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_range_hood_041/restaurant_range_hood_041.usd
+restaurant_spotlight:
+  path: scenes/restaurant/architecture/restaurant_spotlight
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_spotlight/restaurant_spotlight.usd
+restaurant_wall:
+  path: scenes/restaurant/architecture/restaurant_wall
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_wall/restaurant_wall.usd
+restaurant_wall_art_001:
+  path: scenes/restaurant/architecture/restaurant_wall_art_001
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_wall_art_001/restaurant_wall_art_001.usd
+restaurant_wall_art_002:
+  path: scenes/restaurant/architecture/restaurant_wall_art_002
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_wall_art_002/restaurant_wall_art_002.usd
+restaurant_wall_art_003:
+  path: scenes/restaurant/architecture/restaurant_wall_art_003
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_wall_art_003/restaurant_wall_art_003.usd
+restaurant_wall_art_038:
+  path: scenes/restaurant/architecture/restaurant_wall_art_038
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_wall_art_038/restaurant_wall_art_038.usd
+restaurant_wall_art_039:
+  path: scenes/restaurant/architecture/restaurant_wall_art_039
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_wall_art_039/restaurant_wall_art_039.usd
+restaurant_wall_lamp_001:
+  path: scenes/restaurant/architecture/restaurant_wall_lamp_001
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_wall_lamp_001/restaurant_wall_lamp_001.usd
+restaurant_wall_lamp_003:
+  path: scenes/restaurant/architecture/restaurant_wall_lamp_003
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_wall_lamp_003/restaurant_wall_lamp_003.usd
+restaurant_wine_rack:
+  path: scenes/restaurant/architecture/restaurant_wine_rack
+  architecture: true
+  usd: assets/scenes/restaurant/architecture/restaurant_wine_rack/restaurant_wine_rack.usd
+supermarket_barrier:
+  path: scenes/supermarket/architecture/supermarket_barrier
+  architecture: true
+  usd: assets/scenes/supermarket/architecture/supermarket_barrier/supermarket_barrier.usd
+supermarket_ceiling:
+  path: scenes/supermarket/architecture/supermarket_ceiling
+  architecture: true
+  usd: assets/scenes/supermarket/architecture/supermarket_ceiling/supermarket_ceiling.usd
+supermarket_wall:
+  path: scenes/supermarket/architecture/supermarket_wall
+  architecture: true
+  usd: assets/scenes/supermarket/architecture/supermarket_wall/supermarket_wall.usd
+warehouse_clock:
+  path: scenes/warehouse/architecture/warehouse_clock
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_clock/warehouse_clock.usd
+warehouse_desktop:
+  path: scenes/warehouse/architecture/warehouse_desktop
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_desktop/warehouse_desktop.usd
+warehouse_keyboard:
+  path: scenes/warehouse/architecture/warehouse_keyboard
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_keyboard/warehouse_keyboard.usd
+warehouse_mouse:
+  path: scenes/warehouse/architecture/warehouse_mouse
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_mouse/warehouse_mouse.usd
+warehouse_pendant_light:
+  path: scenes/warehouse/architecture/warehouse_pendant_light
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_pendant_light/warehouse_pendant_light.usd
+warehouse_plant_149:
+  path: scenes/warehouse/architecture/warehouse_plant_149
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_plant_149/warehouse_plant_149.usd
+warehouse_plant_150:
+  path: scenes/warehouse/architecture/warehouse_plant_150
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_plant_150/warehouse_plant_150.usd
+warehouse_roof:
+  path: scenes/warehouse/architecture/warehouse_roof
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_roof/warehouse_roof.usd
+warehouse_wall:
+  path: scenes/warehouse/architecture/warehouse_wall
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_wall/warehouse_wall.usd
+warehouse_wall_art_001:
+  path: scenes/warehouse/architecture/warehouse_wall_art_001
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_wall_art_001/warehouse_wall_art_001.usd
+warehouse_wall_art_002:
+  path: scenes/warehouse/architecture/warehouse_wall_art_002
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_wall_art_002/warehouse_wall_art_002.usd
+warehouse_wall_art_063:
+  path: scenes/warehouse/architecture/warehouse_wall_art_063
+  architecture: true
+  usd: assets/scenes/warehouse/architecture/warehouse_wall_art_063/warehouse_wall_art_063.usd

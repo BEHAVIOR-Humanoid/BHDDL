@@ -1,0 +1,84 @@
+(define
+    (problem pick_produce_from_shelf_to_bucket_0)
+    (:domain mujoco)
+
+    (:objects
+        wide_shelf.n.01_1 wide_shelf.n.01_2 wide_shelf.n.01_3 wide_shelf.n.01_4 wide_shelf.n.01_5 - wide_shelf.n.01
+        produce_island.n.01_1 produce_island.n.01_2 produce_island.n.01_3 - produce_island.n.01
+        shopping_basket.n.01_1 - shopping_basket.n.01
+        produce.n.01_1 - produce.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (or
+            (and
+                (ontop (level_1 front) produce.n.01_1 wide_shelf.n.01_1)
+                (nextto (front) shopping_basket.n.01_1 wide_shelf.n.01_1)
+                (toward shopping_basket.n.01_1 wide_shelf.n.01_1)
+            )
+            (and
+                (ontop (level_1 front) produce.n.01_1 wide_shelf.n.01_2)
+                (nextto (front) shopping_basket.n.01_1 wide_shelf.n.01_2)
+                (toward shopping_basket.n.01_1 wide_shelf.n.01_2)
+            )
+            (and
+                (ontop (level_1 front) produce.n.01_1 wide_shelf.n.01_3)
+                (nextto (front) shopping_basket.n.01_1 wide_shelf.n.01_3)
+                (toward shopping_basket.n.01_1 wide_shelf.n.01_3)
+            )
+            (and
+                (ontop (level_1 front) produce.n.01_1 wide_shelf.n.01_4)
+                (nextto (front) shopping_basket.n.01_1 wide_shelf.n.01_4)
+                (toward shopping_basket.n.01_1 wide_shelf.n.01_4)
+            )
+            (and
+                (ontop (level_1 front) produce.n.01_1 wide_shelf.n.01_5)
+                (nextto (front) shopping_basket.n.01_1 wide_shelf.n.01_5)
+                (toward shopping_basket.n.01_1 wide_shelf.n.01_5)
+            )
+            (and
+                (ontop (level_1 front) produce.n.01_1 produce_island.n.01_1)
+                (nextto (right) shopping_basket.n.01_1 produce_island.n.01_1)
+                (toward shopping_basket.n.01_1 produce_island.n.01_1)
+            )
+            (and
+                (ontop (level_1 front) produce.n.01_1 produce_island.n.01_2)
+                (nextto (right) shopping_basket.n.01_1 produce_island.n.01_2)
+                (toward shopping_basket.n.01_1 produce_island.n.01_2)
+            )
+            (and
+                (ontop (level_1 front) produce.n.01_1 produce_island.n.01_3)
+                (nextto (right) shopping_basket.n.01_1 produce_island.n.01_3)
+                (toward shopping_basket.n.01_1 produce_island.n.01_3)
+            )
+        )
+        (closed shopping_basket.n.01_1)
+        (onfloor shopping_basket.n.01_1 floor.n.01_1)
+        (nextto (rear) agent.n.01_1 shopping_basket.n.01_1)
+        (toward agent.n.01_1 shopping_basket.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (nextto agent.n.01_1 produce.n.01_1)
+
+            (or
+                (pickupfrom produce.n.01_1 wide_shelf.n.01_1)
+                (pickupfrom produce.n.01_1 wide_shelf.n.01_2)
+                (pickupfrom produce.n.01_1 wide_shelf.n.01_3)
+                (pickupfrom produce.n.01_1 wide_shelf.n.01_4)
+                (pickupfrom produce.n.01_1 wide_shelf.n.01_5)
+                (pickupfrom produce.n.01_1 produce_island.n.01_1)
+                (pickupfrom produce.n.01_1 produce_island.n.01_2)
+                (pickupfrom produce.n.01_1 produce_island.n.01_3)
+            )
+
+            (inside produce.n.01_1 shopping_basket.n.01_1)
+        )
+    )
+)

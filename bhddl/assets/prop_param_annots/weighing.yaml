@@ -1,0 +1,6 @@
+# Parameters of the `weighing` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "weighing").
+
+platform_scale.n.01:
+  site: weigh_lamp
+  deck_site: ontop_1

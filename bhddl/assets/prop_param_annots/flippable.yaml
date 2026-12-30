@@ -1,0 +1,6 @@
+# Parameters of the `flippable` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "flippable").
+
+burger_meat.n.01:
+  upright_deg: 50.0
+  over_deg: 130.0

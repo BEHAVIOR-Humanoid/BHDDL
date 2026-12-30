@@ -1,0 +1,153 @@
+# Parameters of the `pouring` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "pouring").
+
+box_of_chicken_broth.n.01:
+  liquid: chicken_broth
+  outlet: spout_1
+  conditions:
+  - - pointing_down
+    - true
+  rest: none
+  stream: chicken_broth_stream
+  fill: chicken_broth_fill
+  flow_ml_s: 200.0
+box_of_beef_broth.n.01:
+  liquid: beef_broth
+  outlet: spout_1
+  conditions:
+  - - pointing_down
+    - true
+  rest: none
+  stream: beef_broth_stream
+  fill: beef_broth_fill
+  flow_ml_s: 200.0
+bottle_of_vodka.n.01:
+  liquid: spirit
+  outlet: spout_1
+  conditions:
+  - - pointing_down
+    - true
+  rest: none
+  stream: spirit_stream
+  fill: spirit_fill
+  flow_ml_s: 53.0
+bottle_of_gin.n.01:
+  liquid: spirit
+  outlet: spout_1
+  conditions:
+  - - pointing_down
+    - true
+  rest: none
+  stream: spirit_stream
+  fill: spirit_fill
+  flow_ml_s: 53.0
+bottle_of_bourbon.n.01:
+  liquid: bourbon
+  outlet: spout_1
+  conditions:
+  - - pointing_down
+    - true
+  rest: none
+  stream: bourbon_stream
+  fill: bourbon_fill
+  flow_ml_s: 53.0
+bottle_of_rum.n.01:
+  liquid: spirit
+  outlet: spout_1
+  conditions:
+  - - pointing_down
+    - true
+  rest: none
+  stream: spirit_stream
+  fill: spirit_fill
+  flow_ml_s: 53.0
+bottle_of_red_wine.n.01:
+  liquid: wine
+  outlet: spout_1
+  conditions:
+  - - pointing_down
+    - true
+  rest: none
+  stream: wine_stream
+  fill: wine_fill
+  flow_ml_s: 53.0
+beer_tower.n.01:
+- liquid: beer
+  outlet: spout_1
+  conditions:
+  - - open
+    - true
+  open_suffixes:
+  - _Prop001_joint
+  rest: none
+  stream: beer_stream
+  fill: beer_fill
+  flow_ml_s: 80.0
+- liquid: beer
+  outlet: spout_2
+  conditions:
+  - - open
+    - true
+  open_suffixes:
+  - _Prop002_joint
+  rest: none
+  stream: beer_stream
+  fill: beer_fill
+  flow_ml_s: 80.0
+- liquid: beer
+  outlet: spout_3
+  conditions:
+  - - open
+    - true
+  open_suffixes:
+  - _Prop003_joint
+  rest: none
+  stream: beer_stream
+  fill: beer_fill
+  flow_ml_s: 80.0
+- liquid: beer
+  outlet: spout_4
+  conditions:
+  - - open
+    - true
+  open_suffixes:
+  - _Prop004_joint
+  rest: none
+  stream: beer_stream
+  fill: beer_fill
+  flow_ml_s: 80.0
+- liquid: beer
+  outlet: spout_5
+  conditions:
+  - - open
+    - true
+  open_suffixes:
+  - _Prop005_joint
+  rest: none
+  stream: beer_stream
+  fill: beer_fill
+  flow_ml_s: 80.0
+cocktail_shaker.n.01:
+  liquid: cocktail
+  outlet: spout_1
+  conditions:
+  - - pointing_down
+    - true
+  - - covered
+    - false
+  rest: none
+  stream: cocktail_stream
+  fill: cocktail_fill
+  flow_ml_s: 53.0
+  outlet_lowest: true
+portafilter.n.01:
+  liquid: coffee
+  outlet: under_1
+  conditions:
+  - - attached
+    - true
+  rest: mount_tray
+  stream: coffee_stream
+  fill: coffee_fill
+  auto_stop: true
+  flow_ml_s: 40.0

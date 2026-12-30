@@ -1,0 +1,95 @@
+(define
+    (problem shake_cocktail_0)
+    (:domain mujoco)
+
+    (:objects
+        bar_counter.n.01_1 - bar_counter.n.01
+        liquor_bottle.n.01_1 liquor_bottle.n.01_2 - liquor_bottle.n.01
+        cocktail_shaker.n.01_1 - cocktail_shaker.n.01
+        cocktail_shaker_lid.n.01_1 - cocktail_shaker_lid.n.01
+        glassware.n.01_1 - glassware.n.01
+        spirit_stream.n.01_1 spirit_stream.n.01_2 - spirit_stream.n.01
+        spirit_fill.n.01_1 - spirit_fill.n.01
+        bourbon_stream.n.01_1 - bourbon_stream.n.01
+        bourbon_fill.n.01_1 - bourbon_fill.n.01
+        cocktail_stream.n.01_1 - cocktail_stream.n.01
+        cocktail_fill.n.01_1 - cocktail_fill.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (not (alike liquor_bottle.n.01_1 liquor_bottle.n.01_2))
+
+        (ontop (level_1 rear) cocktail_shaker.n.01_1 bar_counter.n.01_1)
+        (toward cocktail_shaker.n.01_1 west)
+
+        (ontop (level_1 rear) cocktail_shaker_lid.n.01_1 bar_counter.n.01_1)
+        (nextto (right) cocktail_shaker_lid.n.01_1 cocktail_shaker.n.01_1)
+
+        (ontop (level_1 rear) liquor_bottle.n.01_1 bar_counter.n.01_1)
+        (nextto (front) liquor_bottle.n.01_1 cocktail_shaker.n.01_1)
+
+        (ontop (level_1 rear) liquor_bottle.n.01_2 bar_counter.n.01_1)
+        (nextto (front) liquor_bottle.n.01_2 cocktail_shaker.n.01_1)
+
+        (ontop (level_1 rear) glassware.n.01_1 bar_counter.n.01_1)
+        (nextto (rear) glassware.n.01_1 cocktail_shaker.n.01_1)
+
+        (absent spirit_stream.n.01_1)
+        (absent spirit_stream.n.01_2)
+        (absent spirit_fill.n.01_1)
+        (absent bourbon_stream.n.01_1)
+        (absent bourbon_fill.n.01_1)
+        (absent cocktail_stream.n.01_1)
+        (absent cocktail_fill.n.01_1)
+
+        (nextto (right) agent.n.01_1 cocktail_shaker.n.01_1)
+        (toward agent.n.01_1 cocktail_shaker.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+
+        ; The robot starts to the shaker's right. Keep the lid on that side,
+        ; ahead of both vessels when viewed from the robot.
+        (toward cocktail_shaker_lid.n.01_1 agent.n.01_1)
+        (behind cocktail_shaker.n.01_1 cocktail_shaker_lid.n.01_1)
+        (behind glassware.n.01_1 cocktail_shaker_lid.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (or
+                (pickupfrom liquor_bottle.n.01_1 bar_counter.n.01_1)
+                (pickupfrom liquor_bottle.n.01_2 bar_counter.n.01_1)
+            )
+            (or
+                (filled cocktail_shaker.n.01_1 liquor_bottle.n.01_1)
+                (filled cocktail_shaker.n.01_1 liquor_bottle.n.01_2)
+            )
+            (or
+                (and
+                    (filled cocktail_shaker.n.01_1 liquor_bottle.n.01_1)
+                    (pickupfrom liquor_bottle.n.01_2 bar_counter.n.01_1)
+                )
+                (and
+                    (filled cocktail_shaker.n.01_1 liquor_bottle.n.01_2)
+                    (pickupfrom liquor_bottle.n.01_1 bar_counter.n.01_1)
+                )
+            )
+            (and
+                (filled cocktail_shaker.n.01_1 liquor_bottle.n.01_1)
+                (filled cocktail_shaker.n.01_1 liquor_bottle.n.01_2)
+            )
+            (pickupfrom cocktail_shaker.n.01_1 bar_counter.n.01_1)
+            (pickupfrom cocktail_shaker_lid.n.01_1 bar_counter.n.01_1)
+            (attached cocktail_shaker_lid.n.01_1 cocktail_shaker.n.01_1)
+            (shaken cocktail_shaker.n.01_1)
+            (not (attached cocktail_shaker_lid.n.01_1 cocktail_shaker.n.01_1))
+            (filled glassware.n.01_1 cocktail_shaker.n.01_1)
+            (and
+                (ontop cocktail_shaker.n.01_1 bar_counter.n.01_1)
+                (release agent.n.01_1 cocktail_shaker.n.01_1)
+            )
+        )
+    )
+)

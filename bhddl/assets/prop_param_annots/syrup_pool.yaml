@@ -1,0 +1,4 @@
+# Parameters of the `syrup_pool` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "syrup_pool").
+
+chocolate_syrup_drip.n.01: {}

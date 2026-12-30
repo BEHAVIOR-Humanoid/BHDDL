@@ -1,0 +1,63 @@
+(define
+    (problem step_on_trash_bin_and_throw_trash_0)
+    (:domain mujoco)
+
+    (:objects
+        kitchen_island.n.01_1 - kitchen_island.n.01
+        pedal_trash_bin.n.01_1 - pedal_trash_bin.n.01
+        office_trash.n.01_1 office_trash.n.01_2 - office_trash.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (ontop (front) office_trash.n.01_1 kitchen_island.n.01_1)
+        (ontop (front) office_trash.n.01_2 kitchen_island.n.01_1)
+        (closed pedal_trash_bin.n.01_1)
+        (nextto (front) agent.n.01_1 kitchen_island.n.01_1)
+        (toward agent.n.01_1 kitchen_island.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (or
+                (nextto agent.n.01_1 office_trash.n.01_1)
+                (nextto agent.n.01_1 office_trash.n.01_2)
+            )
+
+            (or
+                (pickupfrom office_trash.n.01_1 kitchen_island.n.01_1)
+                (pickupfrom office_trash.n.01_2 kitchen_island.n.01_1)
+            )
+
+            (or
+                (and
+                    (pickupfrom office_trash.n.01_1 kitchen_island.n.01_1)
+                    (nextto agent.n.01_1 office_trash.n.01_2)
+                )
+                (and
+                    (pickupfrom office_trash.n.01_2 kitchen_island.n.01_1)
+                    (nextto agent.n.01_1 office_trash.n.01_1)
+                )
+            )
+
+            (and
+                (pickupfrom office_trash.n.01_1 kitchen_island.n.01_1)
+                (pickupfrom office_trash.n.01_2 kitchen_island.n.01_1)
+            )
+
+            (nextto agent.n.01_1 pedal_trash_bin.n.01_1)
+
+            (open pedal_trash_bin.n.01_1)
+
+            (and
+                (inside office_trash.n.01_1 pedal_trash_bin.n.01_1)
+                (inside office_trash.n.01_2 pedal_trash_bin.n.01_1)
+            )
+
+        )
+    )
+)

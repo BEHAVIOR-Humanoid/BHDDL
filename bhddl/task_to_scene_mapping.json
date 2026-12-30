@@ -1,0 +1,149 @@
+{
+  "task_to_scene_mapping": {
+    "catch_falling_box_from_shelf": "Warehouse",
+    "checkout_grocery_at_checkout_counter": "Supermarket",
+    "checkout_grocery_at_self_checkout_counter": "Supermarket",
+    "clean_up_cheese_before_robot_vacuum": "House",
+    "clean_up_desktop": "Office",
+    "clean_up_dog_poop": "House",
+    "collect_folders_into_box": "Office",
+    "collect_toys_from_ground_to_box": "House",
+    "cut_vegetables": "Restaurant",
+    "flatten_carton_into_bin": "Warehouse",
+    "flip_patty": "Restaurant",
+    "heat_meal_box": "Office",
+    "insert_flower_into_vase": "House",
+    "kick_box_into_zone": "Warehouse",
+    "load_grocery_from_storage_to_freezer_shelf": "Supermarket",
+    "load_paper_to_printer": "Office",
+    "load_produce_from_cold_storage_to_shelf": "Supermarket",
+    "load_water_bottle_onto_dispenser": "Office",
+    "make_chocolate_toast": "House",
+    "make_coffee": "Office",
+    "make_soup": "Restaurant",
+    "mop_supermarket_floor": "Supermarket",
+    "open_car_trunk_and_unload_bags": "House",
+    "open_door_and_put_folder_on_the_desk": "Office",
+    "pick_grocery_from_left_shelf_to_cart": "Supermarket",
+    "pick_grocery_from_refrigerator_high_level_to_cart": "Supermarket",
+    "pick_grocery_from_refrigerator_low_level_to_cart": "Supermarket",
+    "pick_grocery_from_right_shelf_to_cart": "Supermarket",
+    "pick_parcel_from_conveyor": "Warehouse",
+    "pick_produce_from_shelf_to_bucket": "Supermarket",
+    "pick_up_box_from_workstation_to_shelf": "Warehouse",
+    "pick_up_stapler_from_ground_and_put_on_desk": "Office",
+    "pick_up_tool_from_table_to_box": "Warehouse",
+    "pour_trash_from_trash_bin_into_trash_cart": "Office",
+    "pour_wine_into_glass": "Restaurant",
+    "put_box_to_lower_level": "Warehouse",
+    "put_dirty_plates_into_dishwasher": "House",
+    "put_pizza_from_refrigerator_to_oven": "House",
+    "put_shoes_onto_shelf": "House",
+    "scoop_ice_into_shaker": "Restaurant",
+    "serve_dish": "Restaurant",
+    "shake_cocktail": "Restaurant",
+    "step_on_trash_bin_and_throw_trash": "Office",
+    "tap_beer": "Restaurant",
+    "tape_up_box": "Warehouse",
+    "unload_cargo_from_truck": "Warehouse",
+    "wash_plate": "Restaurant",
+    "wash_toilet": "House",
+    "weigh_parcel_and_put_onto_cart": "Warehouse",
+    "wipe_table": "Restaurant"
+  },
+  "scene_to_builder_mapping": {
+    "Supermarket": {
+      "builder": "SceneBuilder",
+      "layout": "supermarket"
+    },
+    "Warehouse": {
+      "builder": "SceneBuilder",
+      "layout": "warehouse"
+    },
+    "Office": {
+      "builder": "SceneBuilder",
+      "layout": "office"
+    },
+    "Restaurant": {
+      "builder": "SceneBuilder",
+      "layout": "restaurant"
+    },
+    "House": {
+      "builder": "SceneBuilder",
+      "layout": "house",
+      "ground_boxes": [
+        {
+          "name": "house_porch",
+          "min": [
+            -9.79,
+            -6.1,
+            0.0
+          ],
+          "max": [
+            -6.99,
+            -5.15,
+            0.4
+          ]
+        },
+        {
+          "name": "house_porch_edge",
+          "min": [
+            -9.79,
+            -6.37,
+            0.0
+          ],
+          "max": [
+            -6.99,
+            -6.1,
+            0.4
+          ],
+          "standable": false
+        },
+        {
+          "name": "house_porch_step",
+          "min": [
+            -9.79,
+            -6.67,
+            0.0
+          ],
+          "max": [
+            -6.99,
+            -6.37,
+            0.2
+          ],
+          "standable": false
+        }
+      ],
+      "fixtures": [
+        {
+          "body_name": "gray_plastic_bin",
+          "pos": [
+            -13.13,
+            4.75,
+            0.6274
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "body_name": "baby_bed",
+          "pos": [
+            -11.35,
+            5.2512,
+            3.9613
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  }
+}

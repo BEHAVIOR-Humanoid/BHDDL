@@ -1,0 +1,25 @@
+# Parameters of the `scan` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "scan").
+
+checkout_counter.n.01:
+  site: scan
+  flash_s: 1.0
+  idle_rgb:
+  - 1.0
+  - 0.05
+  - 0.05
+  live_rgb:
+  - 0.05
+  - 1.0
+  - 0.15
+self_checkout_counter.n.01:
+  site: scan
+  flash_s: 1.0
+  idle_rgb:
+  - 1.0
+  - 0.05
+  - 0.05
+  live_rgb:
+  - 0.05
+  - 1.0
+  - 0.15

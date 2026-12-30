@@ -1,0 +1,121 @@
+(define 
+    (problem pick_parcel_from_conveyor_0)
+    (:domain mujoco)
+
+    (:objects
+        conveyor.n.01_5 conveyor.n.01_7 conveyor.n.01_9 conveyor.n.01_10 conveyor.n.01_11 conveyor.n.01_12 conveyor.n.01_14 conveyor.n.01_31 conveyor.n.01_32 conveyor.n.01_33 conveyor.n.01_34 conveyor.n.01_35 - conveyor.n.01
+        courier_bag.n.01_1 - courier_bag.n.01
+        sealed_carton_half.n.01_1 - sealed_carton_half.n.01
+        sealed_carton_small.n.01_1 - sealed_carton_small.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init 
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (or
+            (and
+                (nextto (rear) agent.n.01_1 conveyor.n.01_31)
+                (toward agent.n.01_1 conveyor.n.01_31)
+                (or
+                    (and (ontop (front) courier_bag.n.01_1 conveyor.n.01_7) (absent sealed_carton_half.n.01_1) (absent sealed_carton_small.n.01_1))
+                    (and (ontop (front) sealed_carton_half.n.01_1 conveyor.n.01_7) (absent courier_bag.n.01_1) (absent sealed_carton_small.n.01_1) (toward sealed_carton_half.n.01_1 south))
+                    (and (ontop (front) sealed_carton_small.n.01_1 conveyor.n.01_7) (absent courier_bag.n.01_1) (absent sealed_carton_half.n.01_1) (toward sealed_carton_small.n.01_1 south))
+                )
+            )
+            (and
+                (nextto (rear) agent.n.01_1 conveyor.n.01_32)
+                (toward agent.n.01_1 conveyor.n.01_32)
+                (or
+                    (and (ontop (front) courier_bag.n.01_1 conveyor.n.01_12) (absent sealed_carton_half.n.01_1) (absent sealed_carton_small.n.01_1))
+                    (and (ontop (front) sealed_carton_half.n.01_1 conveyor.n.01_12) (absent courier_bag.n.01_1) (absent sealed_carton_small.n.01_1) (toward sealed_carton_half.n.01_1 south))
+                    (and (ontop (front) sealed_carton_small.n.01_1 conveyor.n.01_12) (absent courier_bag.n.01_1) (absent sealed_carton_half.n.01_1) (toward sealed_carton_small.n.01_1 south))
+                )
+            )
+            (and
+                (nextto (rear) agent.n.01_1 conveyor.n.01_33)
+                (toward agent.n.01_1 conveyor.n.01_33)
+                (or
+                    (and (ontop (front) courier_bag.n.01_1 conveyor.n.01_10) (absent sealed_carton_half.n.01_1) (absent sealed_carton_small.n.01_1))
+                    (and (ontop (front) sealed_carton_half.n.01_1 conveyor.n.01_10) (absent courier_bag.n.01_1) (absent sealed_carton_small.n.01_1) (toward sealed_carton_half.n.01_1 south))
+                    (and (ontop (front) sealed_carton_small.n.01_1 conveyor.n.01_10) (absent courier_bag.n.01_1) (absent sealed_carton_half.n.01_1) (toward sealed_carton_small.n.01_1 south))
+                )
+            )
+            (and
+                (nextto (rear) agent.n.01_1 conveyor.n.01_34)
+                (toward agent.n.01_1 conveyor.n.01_34)
+                (or
+                    (and (ontop (front) courier_bag.n.01_1 conveyor.n.01_9) (absent sealed_carton_half.n.01_1) (absent sealed_carton_small.n.01_1))
+                    (and (ontop (front) sealed_carton_half.n.01_1 conveyor.n.01_9) (absent courier_bag.n.01_1) (absent sealed_carton_small.n.01_1) (toward sealed_carton_half.n.01_1 south))
+                    (and (ontop (front) sealed_carton_small.n.01_1 conveyor.n.01_9) (absent courier_bag.n.01_1) (absent sealed_carton_half.n.01_1) (toward sealed_carton_small.n.01_1 south))
+                )
+            )
+            (and
+                (nextto (rear) agent.n.01_1 conveyor.n.01_35)
+                (toward agent.n.01_1 conveyor.n.01_35)
+                (or
+                    (and (ontop (front) courier_bag.n.01_1 conveyor.n.01_5) (absent sealed_carton_half.n.01_1) (absent sealed_carton_small.n.01_1))
+                    (and (ontop (front) sealed_carton_half.n.01_1 conveyor.n.01_5) (absent courier_bag.n.01_1) (absent sealed_carton_small.n.01_1) (toward sealed_carton_half.n.01_1 south))
+                    (and (ontop (front) sealed_carton_small.n.01_1 conveyor.n.01_5) (absent courier_bag.n.01_1) (absent sealed_carton_half.n.01_1) (toward sealed_carton_small.n.01_1 south))
+                )
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal 
+        (seq
+
+            (or
+                (pickupfrom courier_bag.n.01_1 conveyor.n.01_7)
+                (pickupfrom courier_bag.n.01_1 conveyor.n.01_12)
+                (pickupfrom courier_bag.n.01_1 conveyor.n.01_10)
+                (pickupfrom courier_bag.n.01_1 conveyor.n.01_9)
+                (pickupfrom courier_bag.n.01_1 conveyor.n.01_5)
+                (pickupfrom sealed_carton_half.n.01_1 conveyor.n.01_7)
+                (pickupfrom sealed_carton_half.n.01_1 conveyor.n.01_12)
+                (pickupfrom sealed_carton_half.n.01_1 conveyor.n.01_10)
+                (pickupfrom sealed_carton_half.n.01_1 conveyor.n.01_9)
+                (pickupfrom sealed_carton_half.n.01_1 conveyor.n.01_5)
+                (pickupfrom sealed_carton_small.n.01_1 conveyor.n.01_7)
+                (pickupfrom sealed_carton_small.n.01_1 conveyor.n.01_12)
+                (pickupfrom sealed_carton_small.n.01_1 conveyor.n.01_10)
+                (pickupfrom sealed_carton_small.n.01_1 conveyor.n.01_9)
+                (pickupfrom sealed_carton_small.n.01_1 conveyor.n.01_5)
+            )
+
+            (or
+                (and
+                    (or
+                        (ontop courier_bag.n.01_1 conveyor.n.01_31)
+                        (ontop courier_bag.n.01_1 conveyor.n.01_32)
+                        (ontop courier_bag.n.01_1 conveyor.n.01_33)
+                        (ontop courier_bag.n.01_1 conveyor.n.01_34)
+                        (ontop courier_bag.n.01_1 conveyor.n.01_35)
+                    )
+                    (release agent.n.01_1 courier_bag.n.01_1)
+                )
+                (and
+                    (or
+                        (ontop sealed_carton_half.n.01_1 conveyor.n.01_31)
+                        (ontop sealed_carton_half.n.01_1 conveyor.n.01_32)
+                        (ontop sealed_carton_half.n.01_1 conveyor.n.01_33)
+                        (ontop sealed_carton_half.n.01_1 conveyor.n.01_34)
+                        (ontop sealed_carton_half.n.01_1 conveyor.n.01_35)
+                    )
+                    (release agent.n.01_1 sealed_carton_half.n.01_1)
+                )
+                (and
+                    (or
+                        (ontop sealed_carton_small.n.01_1 conveyor.n.01_31)
+                        (ontop sealed_carton_small.n.01_1 conveyor.n.01_32)
+                        (ontop sealed_carton_small.n.01_1 conveyor.n.01_33)
+                        (ontop sealed_carton_small.n.01_1 conveyor.n.01_34)
+                        (ontop sealed_carton_small.n.01_1 conveyor.n.01_35)
+                    )
+                    (release agent.n.01_1 sealed_carton_small.n.01_1)
+                )
+            )
+        )
+    )
+)

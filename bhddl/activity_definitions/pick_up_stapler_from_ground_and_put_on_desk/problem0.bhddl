@@ -1,0 +1,36 @@
+(define
+    (problem pick_up_stapler_from_ground_and_put_on_desk_0)
+    (:domain mujoco)
+
+    (:objects
+        wooden_desk.n.01_4 - wooden_desk.n.01
+        stapler.n.01_1 - stapler.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (nextto (front) stapler.n.01_1 wooden_desk.n.01_4)
+        (toward stapler.n.01_1 random)
+        (onfloor stapler.n.01_1 floor.n.01_1)
+        (nextto (front) agent.n.01_1 wooden_desk.n.01_4)
+        (toward agent.n.01_1 wooden_desk.n.01_4)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (nextto agent.n.01_1 stapler.n.01_1)
+
+            (pickupfrom stapler.n.01_1 floor.n.01_1)
+
+            (and
+                (ontop stapler.n.01_1 wooden_desk.n.01_4)
+                (release agent.n.01_1 stapler.n.01_1)
+            )
+
+        )
+    )
+)

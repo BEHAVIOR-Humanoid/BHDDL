@@ -1,0 +1,130 @@
+(define
+    (problem pick_grocery_from_right_shelf_to_cart_0)
+    (:domain mujoco)
+
+    (:objects
+        aisle_shelf.n.01_1 aisle_shelf.n.01_2 aisle_shelf.n.01_3 aisle_shelf.n.01_4 aisle_shelf.n.01_5 aisle_shelf.n.01_6 aisle_shelf.n.01_7 aisle_shelf.n.01_8 - aisle_shelf.n.01
+        shopping_cart.n.01_1 - shopping_cart.n.01
+        packaged_good.n.01_1 - packaged_good.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    ; Which SIDE of the robot the shelf ends up on is not one predicate but a pair: the
+    ; cart's heading and which face of the shelf it parks against. The cart's forward is
+    ; its local +y (the handle sits at -y, measured from the asset), so its left is local
+    ; -x, and with every aisle shelf at yaw 0 the four combinations resolve as:
+    ;
+    ;     toward east + (rear)    shelf on the LEFT      toward west + (rear)   RIGHT
+    ;     toward west + (front)   shelf on the LEFT      toward east + (front)  RIGHT
+    ;
+    ; So each task keeps BOTH of its combinations: the robot may work the aisle from
+    ; either end, and the reaching arm is the same either way. Verified by measuring the
+    ; grocery in the cart's local frame across seeds, not by reading the predicates.
+    (:init
+        (or
+            (and
+                (toward shopping_cart.n.01_1 west)
+                (or
+                    (and
+                        (ontop (front level_4) packaged_good.n.01_1 aisle_shelf.n.01_1)
+                        (nextto (front) shopping_cart.n.01_1 aisle_shelf.n.01_1)
+                    )
+                    (and
+                        (ontop (front level_4) packaged_good.n.01_1 aisle_shelf.n.01_2)
+                        (nextto (front) shopping_cart.n.01_1 aisle_shelf.n.01_2)
+                    )
+                    (and
+                        (ontop (front level_4) packaged_good.n.01_1 aisle_shelf.n.01_3)
+                        (nextto (front) shopping_cart.n.01_1 aisle_shelf.n.01_3)
+                    )
+                    (and
+                        (ontop (front level_4) packaged_good.n.01_1 aisle_shelf.n.01_4)
+                        (nextto (front) shopping_cart.n.01_1 aisle_shelf.n.01_4)
+                    )
+                    (and
+                        (ontop (front level_4) packaged_good.n.01_1 aisle_shelf.n.01_5)
+                        (nextto (front) shopping_cart.n.01_1 aisle_shelf.n.01_5)
+                    )
+                    (and
+                        (ontop (front level_4) packaged_good.n.01_1 aisle_shelf.n.01_6)
+                        (nextto (front) shopping_cart.n.01_1 aisle_shelf.n.01_6)
+                    )
+                    (and
+                        (ontop (front level_4) packaged_good.n.01_1 aisle_shelf.n.01_7)
+                        (nextto (front) shopping_cart.n.01_1 aisle_shelf.n.01_7)
+                    )
+                    (and
+                        (ontop (front level_4) packaged_good.n.01_1 aisle_shelf.n.01_8)
+                        (nextto (front) shopping_cart.n.01_1 aisle_shelf.n.01_8)
+                    )
+                )
+            )
+            (and
+                (toward shopping_cart.n.01_1 east)
+                (or
+                    (and
+                        (ontop (rear level_4) packaged_good.n.01_1 aisle_shelf.n.01_1)
+                        (nextto (rear) shopping_cart.n.01_1 aisle_shelf.n.01_1)
+                    )
+                    (and
+                        (ontop (rear level_4) packaged_good.n.01_1 aisle_shelf.n.01_2)
+                        (nextto (rear) shopping_cart.n.01_1 aisle_shelf.n.01_2)
+                    )
+                    (and
+                        (ontop (rear level_4) packaged_good.n.01_1 aisle_shelf.n.01_3)
+                        (nextto (rear) shopping_cart.n.01_1 aisle_shelf.n.01_3)
+                    )
+                    (and
+                        (ontop (rear level_4) packaged_good.n.01_1 aisle_shelf.n.01_4)
+                        (nextto (rear) shopping_cart.n.01_1 aisle_shelf.n.01_4)
+                    )
+                    (and
+                        (ontop (rear level_4) packaged_good.n.01_1 aisle_shelf.n.01_5)
+                        (nextto (rear) shopping_cart.n.01_1 aisle_shelf.n.01_5)
+                    )
+                    (and
+                        (ontop (rear level_4) packaged_good.n.01_1 aisle_shelf.n.01_6)
+                        (nextto (rear) shopping_cart.n.01_1 aisle_shelf.n.01_6)
+                    )
+                    (and
+                        (ontop (rear level_4) packaged_good.n.01_1 aisle_shelf.n.01_7)
+                        (nextto (rear) shopping_cart.n.01_1 aisle_shelf.n.01_7)
+                    )
+                    (and
+                        (ontop (rear level_4) packaged_good.n.01_1 aisle_shelf.n.01_8)
+                        (nextto (rear) shopping_cart.n.01_1 aisle_shelf.n.01_8)
+                    )
+                )
+            )
+        )
+        (infront packaged_good.n.01_1 shopping_cart.n.01_1)
+        (onfloor shopping_cart.n.01_1 floor.n.01_1)
+        (nextto (rear) agent.n.01_1 shopping_cart.n.01_1)
+        (toward agent.n.01_1 shopping_cart.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (grasped shopping_cart.n.01_1)
+
+            (nextto agent.n.01_1 packaged_good.n.01_1)
+
+            (or
+                (and (sampled aisle_shelf.n.01_1) (pickupfrom packaged_good.n.01_1 aisle_shelf.n.01_1))
+                (and (sampled aisle_shelf.n.01_2) (pickupfrom packaged_good.n.01_1 aisle_shelf.n.01_2))
+                (and (sampled aisle_shelf.n.01_3) (pickupfrom packaged_good.n.01_1 aisle_shelf.n.01_3))
+                (and (sampled aisle_shelf.n.01_4) (pickupfrom packaged_good.n.01_1 aisle_shelf.n.01_4))
+                (and (sampled aisle_shelf.n.01_5) (pickupfrom packaged_good.n.01_1 aisle_shelf.n.01_5))
+                (and (sampled aisle_shelf.n.01_6) (pickupfrom packaged_good.n.01_1 aisle_shelf.n.01_6))
+                (and (sampled aisle_shelf.n.01_7) (pickupfrom packaged_good.n.01_1 aisle_shelf.n.01_7))
+                (and (sampled aisle_shelf.n.01_8) (pickupfrom packaged_good.n.01_1 aisle_shelf.n.01_8))
+            )
+
+            (inside packaged_good.n.01_1 shopping_cart.n.01_1)
+        )
+    )
+)

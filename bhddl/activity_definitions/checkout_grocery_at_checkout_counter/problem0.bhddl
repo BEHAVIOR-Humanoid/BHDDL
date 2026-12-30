@@ -1,0 +1,232 @@
+(define
+    (problem checkout_grocery_at_checkout_counter_0)
+    (:domain mujoco)
+
+    (:objects
+        checkout_counter.n.01_1 checkout_counter.n.01_2 checkout_counter.n.01_3 - checkout_counter.n.01
+        grocery.n.01_1 grocery.n.01_2 grocery.n.01_3 - grocery.n.01
+        paper_bag.n.01_1 - paper_bag.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (or
+            (and
+                (ontop (rear right) grocery.n.01_1 checkout_counter.n.01_1)
+                (or
+                    (and 
+                        (absent grocery.n.01_2) 
+                        (absent grocery.n.01_3)
+                    )
+                    (and 
+                        (ontop (rear right) grocery.n.01_2 checkout_counter.n.01_1) 
+                        (absent grocery.n.01_3)
+                    )
+                    (and 
+                        (ontop (rear right) grocery.n.01_2 checkout_counter.n.01_1)
+                        (ontop (rear right) grocery.n.01_3 checkout_counter.n.01_1)
+                    )
+                )
+                (ontop (rear left) paper_bag.n.01_1 checkout_counter.n.01_1)
+                (inside agent.n.01_1 checkout_counter.n.01_1)
+                (toward agent.n.01_1 checkout_counter.n.01_1)
+            )
+            (and
+                (ontop (rear right) grocery.n.01_1 checkout_counter.n.01_2)
+                (or
+                    (and 
+                        (absent grocery.n.01_2) 
+                        (absent grocery.n.01_3)
+                    )
+                    (and 
+                        (ontop (rear right) grocery.n.01_2 checkout_counter.n.01_2) 
+                        (absent grocery.n.01_3)
+                    )
+                    (and 
+                        (ontop (rear right) grocery.n.01_2 checkout_counter.n.01_2) 
+                        (ontop (rear right) grocery.n.01_3 checkout_counter.n.01_2)
+                    )
+                )
+                (ontop (rear left) paper_bag.n.01_1 checkout_counter.n.01_2)
+                (inside agent.n.01_1 checkout_counter.n.01_2)
+                (toward agent.n.01_1 checkout_counter.n.01_2)
+            )
+            (and
+                (ontop (rear right) grocery.n.01_1 checkout_counter.n.01_3)
+                (or
+                    (and 
+                        (absent grocery.n.01_2) 
+                        (absent grocery.n.01_3)
+                    )
+                    (and 
+                        (ontop (rear right) grocery.n.01_2 checkout_counter.n.01_3) 
+                        (absent grocery.n.01_3)
+                    )
+                    (and 
+                        (ontop (rear right) grocery.n.01_2 checkout_counter.n.01_3) 
+                        (ontop (rear right) grocery.n.01_3 checkout_counter.n.01_3)
+                    )
+                )
+                (ontop (rear left) paper_bag.n.01_1 checkout_counter.n.01_3)
+                (inside agent.n.01_1 checkout_counter.n.01_3)
+                (toward agent.n.01_1 checkout_counter.n.01_3)
+            )
+        )
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (exists (?item - grocery.n.01)
+                (and
+                    (not (inside ?item paper_bag.n.01_1))
+                    (exists (?counter - checkout_counter.n.01)
+                        (and (sampled ?counter) (pickupfrom (lift) ?item ?counter))
+                    )
+                )
+            )
+
+            (or
+                (or
+                    (scanned grocery.n.01_1 checkout_counter.n.01_1)
+                    (scanned grocery.n.01_1 checkout_counter.n.01_2)
+                    (scanned grocery.n.01_1 checkout_counter.n.01_3)
+                )
+                (or
+                    (scanned grocery.n.01_2 checkout_counter.n.01_1)
+                    (scanned grocery.n.01_2 checkout_counter.n.01_2)
+                    (scanned grocery.n.01_2 checkout_counter.n.01_3)
+                )
+                (or
+                    (scanned grocery.n.01_3 checkout_counter.n.01_1)
+                    (scanned grocery.n.01_3 checkout_counter.n.01_2)
+                    (scanned grocery.n.01_3 checkout_counter.n.01_3)
+                )
+            )
+
+            (or
+                (inside grocery.n.01_1 paper_bag.n.01_1)
+                (inside grocery.n.01_2 paper_bag.n.01_1)
+                (inside grocery.n.01_3 paper_bag.n.01_1)
+            )
+
+            (or
+                (absent grocery.n.01_2)
+                (exists (?item - grocery.n.01)
+                    (and
+                        (not (inside ?item paper_bag.n.01_1))
+                        (exists (?counter - checkout_counter.n.01)
+                            (and (sampled ?counter) (pickupfrom (lift) ?item ?counter))
+                        )
+                    )
+                )
+            )
+
+            (or
+                (absent grocery.n.01_2)
+                (or
+                    (and
+                        (or
+                            (scanned grocery.n.01_1 checkout_counter.n.01_1)
+                            (scanned grocery.n.01_1 checkout_counter.n.01_2)
+                            (scanned grocery.n.01_1 checkout_counter.n.01_3)
+                        )
+                        (or
+                            (scanned grocery.n.01_2 checkout_counter.n.01_1)
+                            (scanned grocery.n.01_2 checkout_counter.n.01_2)
+                            (scanned grocery.n.01_2 checkout_counter.n.01_3)
+                        )
+                    )
+                    (and
+                        (or
+                            (scanned grocery.n.01_1 checkout_counter.n.01_1)
+                            (scanned grocery.n.01_1 checkout_counter.n.01_2)
+                            (scanned grocery.n.01_1 checkout_counter.n.01_3)
+                        )
+                        (or
+                            (scanned grocery.n.01_3 checkout_counter.n.01_1)
+                            (scanned grocery.n.01_3 checkout_counter.n.01_2)
+                            (scanned grocery.n.01_3 checkout_counter.n.01_3)
+                        )
+                    )
+                    (and
+                        (or
+                            (scanned grocery.n.01_2 checkout_counter.n.01_1)
+                            (scanned grocery.n.01_2 checkout_counter.n.01_2)
+                            (scanned grocery.n.01_2 checkout_counter.n.01_3)
+                        )
+                        (or
+                            (scanned grocery.n.01_3 checkout_counter.n.01_1)
+                            (scanned grocery.n.01_3 checkout_counter.n.01_2)
+                            (scanned grocery.n.01_3 checkout_counter.n.01_3)
+                        )
+                    )
+                )
+            )
+
+            (or
+                (absent grocery.n.01_2)
+                (or
+                    (and
+                        (inside grocery.n.01_1 paper_bag.n.01_1)
+                        (inside grocery.n.01_2 paper_bag.n.01_1)
+                    )
+                    (and
+                        (inside grocery.n.01_1 paper_bag.n.01_1)
+                        (inside grocery.n.01_3 paper_bag.n.01_1)
+                    )
+                    (and
+                        (inside grocery.n.01_2 paper_bag.n.01_1)
+                        (inside grocery.n.01_3 paper_bag.n.01_1)
+                    )
+                )
+            )
+
+            (or
+                (absent grocery.n.01_3)
+                (exists (?item - grocery.n.01)
+                    (and
+                        (not (inside ?item paper_bag.n.01_1))
+                        (exists (?counter - checkout_counter.n.01)
+                            (and (sampled ?counter) (pickupfrom (lift) ?item ?counter))
+                        )
+                    )
+                )
+            )
+
+            (or
+                (absent grocery.n.01_3)
+                (and
+                    (or
+                        (scanned grocery.n.01_1 checkout_counter.n.01_1)
+                        (scanned grocery.n.01_1 checkout_counter.n.01_2)
+                        (scanned grocery.n.01_1 checkout_counter.n.01_3)
+                    )
+                    (or
+                        (scanned grocery.n.01_2 checkout_counter.n.01_1)
+                        (scanned grocery.n.01_2 checkout_counter.n.01_2)
+                        (scanned grocery.n.01_2 checkout_counter.n.01_3)
+                    )
+                    (or
+                        (scanned grocery.n.01_3 checkout_counter.n.01_1)
+                        (scanned grocery.n.01_3 checkout_counter.n.01_2)
+                        (scanned grocery.n.01_3 checkout_counter.n.01_3)
+                    )
+                )
+            )
+
+            (or
+                (absent grocery.n.01_3)
+                (and
+                    (inside grocery.n.01_1 paper_bag.n.01_1)
+                    (inside grocery.n.01_2 paper_bag.n.01_1)
+                    (inside grocery.n.01_3 paper_bag.n.01_1)
+                )
+            )
+
+        )
+    )
+)

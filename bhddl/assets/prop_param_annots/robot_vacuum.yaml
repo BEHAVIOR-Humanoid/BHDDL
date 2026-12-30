@@ -1,0 +1,15 @@
+# Parameters of the `robot_vacuum` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "robot_vacuum").
+
+robot_vacuum.n.01:
+  target: cheese_slice.n.01
+  on_hit: swallow
+  trail: cheese_stain_trail.n.01
+  trail_spacing_m: 0.02
+  trail_length_m: 1.0
+  destination: gray_plastic_bin.n.01
+  standoff_m: 0.55
+  square_route: true
+  delay_s: 25.0
+  speed_mps: 0.18
+  force_n: 12.0

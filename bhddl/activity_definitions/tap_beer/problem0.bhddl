@@ -1,0 +1,43 @@
+(define
+    (problem tap_beer_0)
+    (:domain mujoco)
+
+    (:objects
+        beer_tower.n.01_1 - beer_tower.n.01
+        bar_counter.n.01_1 - bar_counter.n.01
+        drinking_glass.n.01_1 - drinking_glass.n.01
+        beer_stream.n.01_1 beer_stream.n.01_2 beer_stream.n.01_3 beer_stream.n.01_4 beer_stream.n.01_5 - beer_stream.n.01
+        beer_fill.n.01_1 - beer_fill.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (ontop (level_1) drinking_glass.n.01_1 bar_counter.n.01_1)
+        (nextto (left) drinking_glass.n.01_1 beer_tower.n.01_1)
+
+        (onfloor beer_stream.n.01_1 floor.n.01_1)
+        (onfloor beer_stream.n.01_2 floor.n.01_1)
+        (onfloor beer_stream.n.01_3 floor.n.01_1)
+        (onfloor beer_stream.n.01_4 floor.n.01_1)
+        (onfloor beer_stream.n.01_5 floor.n.01_1)
+        (onfloor beer_fill.n.01_1 floor.n.01_1)
+
+        (nextto (front) agent.n.01_1 beer_tower.n.01_1)
+        (toward agent.n.01_1 beer_tower.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (pickupfrom drinking_glass.n.01_1 bar_counter.n.01_1)
+            (open beer_tower.n.01_1)
+            (filled drinking_glass.n.01_1 beer_tower.n.01_1)
+            (and
+                (ontop drinking_glass.n.01_1 bar_counter.n.01_1)
+                (release agent.n.01_1 drinking_glass.n.01_1)
+            )
+        )
+    )
+)

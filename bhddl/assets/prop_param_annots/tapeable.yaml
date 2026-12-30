@@ -1,0 +1,12 @@
+# Parameters of the `tapeable` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "tapeable").
+
+carton_cube.n.01:
+  covered_threshold: 0.8
+  reach_m: 0.045
+carton_half.n.01:
+  covered_threshold: 0.8
+  reach_m: 0.045
+carton_wide.n.01:
+  covered_threshold: 0.8
+  reach_m: 0.045

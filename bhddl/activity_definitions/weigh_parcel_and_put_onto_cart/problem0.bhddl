@@ -1,0 +1,1148 @@
+(define 
+    (problem weigh_parcel_and_put_onto_cart_0)
+    (:domain mujoco)
+
+    (:objects
+        steel_table.n.01_1 steel_table.n.01_2 steel_table.n.01_3 steel_table.n.01_4 steel_table.n.01_5 - steel_table.n.01
+        blue_recycling_bin.n.01_6 blue_recycling_bin.n.01_7 blue_recycling_bin.n.01_8 blue_recycling_bin.n.01_9 blue_recycling_bin.n.01_10 - blue_recycling_bin.n.01
+        platform_scale.n.01_1 - platform_scale.n.01
+        handcart.n.01_1 - handcart.n.01
+        courier_bag.n.01_1 - courier_bag.n.01
+        sealed_carton_half.n.01_1 - sealed_carton_half.n.01
+        sealed_carton_cube.n.01_1 - sealed_carton_cube.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init 
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (onfloor platform_scale.n.01_1 floor.n.01_1)
+        (onfloor handcart.n.01_1 floor.n.01_1)
+        (or
+            (or
+                    (and
+                        (nextto (front) platform_scale.n.01_1 blue_recycling_bin.n.01_6)
+                        (toward platform_scale.n.01_1 east)
+                        (nextto (right) handcart.n.01_1 platform_scale.n.01_1)
+                        (toward handcart.n.01_1 north)
+                        (nextto (front) agent.n.01_1 steel_table.n.01_1)
+                        (toward agent.n.01_1 steel_table.n.01_1)
+                        (or
+                            (or
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                            )
+                            (or
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_1)
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_1)
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                )
+                            )
+                            (and
+                                (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_1)
+                                (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_1)
+                                (toward sealed_carton_half.n.01_1 east)
+                                (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                                (toward sealed_carton_cube.n.01_1 east)
+                            )
+                        )
+                    )
+                    (and
+                        (nextto (front) platform_scale.n.01_1 blue_recycling_bin.n.01_7)
+                        (toward platform_scale.n.01_1 east)
+                        (nextto (right) handcart.n.01_1 platform_scale.n.01_1)
+                        (toward handcart.n.01_1 north)
+                        (nextto (front) agent.n.01_1 steel_table.n.01_2)
+                        (toward agent.n.01_1 steel_table.n.01_2)
+                        (or
+                            (or
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_2)
+                                    (absent sealed_carton_half.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                            )
+                            (or
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_2)
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_2)
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                )
+                            )
+                            (and
+                                (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_2)
+                                (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_2)
+                                (toward sealed_carton_half.n.01_1 east)
+                                (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                                (toward sealed_carton_cube.n.01_1 east)
+                            )
+                        )
+                    )
+                    (and
+                        (nextto (front) platform_scale.n.01_1 blue_recycling_bin.n.01_8)
+                        (toward platform_scale.n.01_1 east)
+                        (nextto (right) handcart.n.01_1 platform_scale.n.01_1)
+                        (toward handcart.n.01_1 north)
+                        (nextto (front) agent.n.01_1 steel_table.n.01_3)
+                        (toward agent.n.01_1 steel_table.n.01_3)
+                        (or
+                            (or
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_3)
+                                    (absent sealed_carton_half.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                            )
+                            (or
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_3)
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_3)
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                )
+                            )
+                            (and
+                                (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_3)
+                                (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_3)
+                                (toward sealed_carton_half.n.01_1 east)
+                                (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                                (toward sealed_carton_cube.n.01_1 east)
+                            )
+                        )
+                    )
+                    (and
+                        (nextto (front) platform_scale.n.01_1 blue_recycling_bin.n.01_9)
+                        (toward platform_scale.n.01_1 east)
+                        (nextto (right) handcart.n.01_1 platform_scale.n.01_1)
+                        (toward handcart.n.01_1 north)
+                        (nextto (front) agent.n.01_1 steel_table.n.01_4)
+                        (toward agent.n.01_1 steel_table.n.01_4)
+                        (or
+                            (or
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_4)
+                                    (absent sealed_carton_half.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                            )
+                            (or
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_4)
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_4)
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                )
+                            )
+                            (and
+                                (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_4)
+                                (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_4)
+                                (toward sealed_carton_half.n.01_1 east)
+                                (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                                (toward sealed_carton_cube.n.01_1 east)
+                            )
+                        )
+                    )
+                    (and
+                        (nextto (front) platform_scale.n.01_1 blue_recycling_bin.n.01_10)
+                        (toward platform_scale.n.01_1 east)
+                        (nextto (right) handcart.n.01_1 platform_scale.n.01_1)
+                        (toward handcart.n.01_1 north)
+                        (nextto (front) agent.n.01_1 steel_table.n.01_5)
+                        (toward agent.n.01_1 steel_table.n.01_5)
+                        (or
+                            (or
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_5)
+                                    (absent sealed_carton_half.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                            )
+                            (or
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_5)
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_5)
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                )
+                            )
+                            (and
+                                (ontop (level_2 front) courier_bag.n.01_1 steel_table.n.01_5)
+                                (ontop (level_2 front) sealed_carton_half.n.01_1 steel_table.n.01_5)
+                                (toward sealed_carton_half.n.01_1 east)
+                                (ontop (level_2 front) sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                                (toward sealed_carton_cube.n.01_1 east)
+                            )
+                        )
+                    )
+            )
+            (or
+                    (and
+                        (nextto (front) platform_scale.n.01_1 blue_recycling_bin.n.01_6)
+                        (toward platform_scale.n.01_1 west)
+                        (nextto (left) handcart.n.01_1 platform_scale.n.01_1)
+                        (toward handcart.n.01_1 south)
+                        (nextto (rear) agent.n.01_1 steel_table.n.01_1)
+                        (toward agent.n.01_1 steel_table.n.01_1)
+                        (or
+                            (or
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                            )
+                            (or
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_1)
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_1)
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                )
+                            )
+                            (and
+                                (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_1)
+                                (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_1)
+                                (toward sealed_carton_half.n.01_1 east)
+                                (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                                (toward sealed_carton_cube.n.01_1 east)
+                            )
+                        )
+                    )
+                    (and
+                        (nextto (front) platform_scale.n.01_1 blue_recycling_bin.n.01_7)
+                        (toward platform_scale.n.01_1 west)
+                        (nextto (left) handcart.n.01_1 platform_scale.n.01_1)
+                        (toward handcart.n.01_1 south)
+                        (nextto (rear) agent.n.01_1 steel_table.n.01_2)
+                        (toward agent.n.01_1 steel_table.n.01_2)
+                        (or
+                            (or
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_2)
+                                    (absent sealed_carton_half.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                            )
+                            (or
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_2)
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_2)
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                )
+                            )
+                            (and
+                                (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_2)
+                                (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_2)
+                                (toward sealed_carton_half.n.01_1 east)
+                                (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                                (toward sealed_carton_cube.n.01_1 east)
+                            )
+                        )
+                    )
+                    (and
+                        (nextto (front) platform_scale.n.01_1 blue_recycling_bin.n.01_8)
+                        (toward platform_scale.n.01_1 west)
+                        (nextto (left) handcart.n.01_1 platform_scale.n.01_1)
+                        (toward handcart.n.01_1 south)
+                        (nextto (rear) agent.n.01_1 steel_table.n.01_3)
+                        (toward agent.n.01_1 steel_table.n.01_3)
+                        (or
+                            (or
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_3)
+                                    (absent sealed_carton_half.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                            )
+                            (or
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_3)
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_3)
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                )
+                            )
+                            (and
+                                (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_3)
+                                (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_3)
+                                (toward sealed_carton_half.n.01_1 east)
+                                (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                                (toward sealed_carton_cube.n.01_1 east)
+                            )
+                        )
+                    )
+                    (and
+                        (nextto (front) platform_scale.n.01_1 blue_recycling_bin.n.01_9)
+                        (toward platform_scale.n.01_1 west)
+                        (nextto (left) handcart.n.01_1 platform_scale.n.01_1)
+                        (toward handcart.n.01_1 south)
+                        (nextto (rear) agent.n.01_1 steel_table.n.01_4)
+                        (toward agent.n.01_1 steel_table.n.01_4)
+                        (or
+                            (or
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_4)
+                                    (absent sealed_carton_half.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                            )
+                            (or
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_4)
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_4)
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                )
+                            )
+                            (and
+                                (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_4)
+                                (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_4)
+                                (toward sealed_carton_half.n.01_1 east)
+                                (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                                (toward sealed_carton_cube.n.01_1 east)
+                            )
+                        )
+                    )
+                    (and
+                        (nextto (front) platform_scale.n.01_1 blue_recycling_bin.n.01_10)
+                        (toward platform_scale.n.01_1 west)
+                        (nextto (left) handcart.n.01_1 platform_scale.n.01_1)
+                        (toward handcart.n.01_1 south)
+                        (nextto (rear) agent.n.01_1 steel_table.n.01_5)
+                        (toward agent.n.01_1 steel_table.n.01_5)
+                        (or
+                            (or
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_5)
+                                    (absent sealed_carton_half.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                            )
+                            (or
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_5)
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (absent sealed_carton_cube.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_5)
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent sealed_carton_half.n.01_1)
+                                )
+                                (and
+                                    (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_half.n.01_1 east)
+                                    (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                                    (toward sealed_carton_cube.n.01_1 east)
+                                    (absent courier_bag.n.01_1)
+                                )
+                            )
+                            (and
+                                (ontop (level_2 rear) courier_bag.n.01_1 steel_table.n.01_5)
+                                (ontop (level_2 rear) sealed_carton_half.n.01_1 steel_table.n.01_5)
+                                (toward sealed_carton_half.n.01_1 east)
+                                (ontop (level_2 rear) sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                                (toward sealed_carton_cube.n.01_1 east)
+                            )
+                        )
+                    )
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal 
+        (seq
+
+            (or
+                (and
+                    (pickupfrom courier_bag.n.01_1 steel_table.n.01_1)
+                    (pickupfrom courier_bag.n.01_1 steel_table.n.01_2)
+                    (pickupfrom courier_bag.n.01_1 steel_table.n.01_3)
+                    (pickupfrom courier_bag.n.01_1 steel_table.n.01_4)
+                    (pickupfrom courier_bag.n.01_1 steel_table.n.01_5)
+                )
+                (and
+                    (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_1)
+                    (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_2)
+                    (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_3)
+                    (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_4)
+                    (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_5)
+                )
+                (and
+                    (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                    (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                    (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                    (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                    (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                )
+            )
+
+            (or
+                (and
+                    (ontop courier_bag.n.01_1 platform_scale.n.01_1)
+                    (release agent.n.01_1 courier_bag.n.01_1)
+                )
+                (and
+                    (ontop sealed_carton_half.n.01_1 platform_scale.n.01_1)
+                    (release agent.n.01_1 sealed_carton_half.n.01_1)
+                )
+                (and
+                    (ontop sealed_carton_cube.n.01_1 platform_scale.n.01_1)
+                    (release agent.n.01_1 sealed_carton_cube.n.01_1)
+                )
+            )
+
+            (or
+                (and
+                    (not (ontop courier_bag.n.01_1 platform_scale.n.01_1))
+                    (and
+                        (pickupfrom courier_bag.n.01_1 steel_table.n.01_1)
+                        (pickupfrom courier_bag.n.01_1 steel_table.n.01_2)
+                        (pickupfrom courier_bag.n.01_1 steel_table.n.01_3)
+                        (pickupfrom courier_bag.n.01_1 steel_table.n.01_4)
+                        (pickupfrom courier_bag.n.01_1 steel_table.n.01_5)
+                    )
+                )
+                (and
+                    (not (ontop sealed_carton_half.n.01_1 platform_scale.n.01_1))
+                    (and
+                        (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_1)
+                        (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_2)
+                        (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_3)
+                        (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_4)
+                        (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_5)
+                    )
+                )
+                (and
+                    (not (ontop sealed_carton_cube.n.01_1 platform_scale.n.01_1))
+                    (and
+                        (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                        (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                        (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                        (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                        (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                    )
+                )
+            )
+
+            (or
+                (and
+                    (ontop courier_bag.n.01_1 handcart.n.01_1)
+                    (release agent.n.01_1 courier_bag.n.01_1)
+                )
+                (and
+                    (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                    (release agent.n.01_1 sealed_carton_half.n.01_1)
+                )
+                (and
+                    (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                    (release agent.n.01_1 sealed_carton_cube.n.01_1)
+                )
+            )
+
+            (or
+                (and
+                    (absent courier_bag.n.01_1)
+                    (absent sealed_carton_half.n.01_1)
+                )
+                (and
+                    (absent courier_bag.n.01_1)
+                    (absent sealed_carton_cube.n.01_1)
+                )
+                (and
+                    (absent sealed_carton_half.n.01_1)
+                    (absent sealed_carton_cube.n.01_1)
+                )
+                (or
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_1)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_2)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_3)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_4)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_1)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_2)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_3)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_4)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                )
+            )
+
+            (or
+                (and
+                    (absent courier_bag.n.01_1)
+                    (absent sealed_carton_half.n.01_1)
+                )
+                (and
+                    (absent courier_bag.n.01_1)
+                    (absent sealed_carton_cube.n.01_1)
+                )
+                (and
+                    (absent sealed_carton_half.n.01_1)
+                    (absent sealed_carton_cube.n.01_1)
+                )
+                (or
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 sealed_carton_half.n.01_1)
+                    )
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 sealed_carton_cube.n.01_1)
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop courier_bag.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 courier_bag.n.01_1)
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 sealed_carton_cube.n.01_1)
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (ontop courier_bag.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 courier_bag.n.01_1)
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 sealed_carton_half.n.01_1)
+                    )
+                )
+            )
+
+            (or
+                (and
+                    (absent courier_bag.n.01_1)
+                    (absent sealed_carton_half.n.01_1)
+                )
+                (and
+                    (absent courier_bag.n.01_1)
+                    (absent sealed_carton_cube.n.01_1)
+                )
+                (and
+                    (absent sealed_carton_half.n.01_1)
+                    (absent sealed_carton_cube.n.01_1)
+                )
+                (or
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (not (ontop sealed_carton_half.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (not (ontop sealed_carton_cube.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (not (ontop courier_bag.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_1)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_2)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_3)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_4)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (not (ontop sealed_carton_cube.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (not (ontop courier_bag.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_1)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_2)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_3)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_4)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (not (ontop sealed_carton_half.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                )
+            )
+
+            (or
+                (and
+                    (absent courier_bag.n.01_1)
+                    (absent sealed_carton_half.n.01_1)
+                )
+                (and
+                    (absent courier_bag.n.01_1)
+                    (absent sealed_carton_cube.n.01_1)
+                )
+                (and
+                    (absent sealed_carton_half.n.01_1)
+                    (absent sealed_carton_cube.n.01_1)
+                )
+                (or
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (release agent.n.01_1 courier_bag.n.01_1)
+                        (release agent.n.01_1 sealed_carton_half.n.01_1)
+                    )
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (release agent.n.01_1 courier_bag.n.01_1)
+                        (release agent.n.01_1 sealed_carton_cube.n.01_1)
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (release agent.n.01_1 sealed_carton_half.n.01_1)
+                        (release agent.n.01_1 sealed_carton_cube.n.01_1)
+                    )
+                )
+            )
+
+            (or
+                (absent courier_bag.n.01_1)
+                (absent sealed_carton_half.n.01_1)
+                (absent sealed_carton_cube.n.01_1)
+                (or
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_1)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_2)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_3)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_4)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (and
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_1)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_2)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_3)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_4)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                )
+            )
+
+            (or
+                (absent courier_bag.n.01_1)
+                (absent sealed_carton_half.n.01_1)
+                (absent sealed_carton_cube.n.01_1)
+                (or
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 sealed_carton_cube.n.01_1)
+                    )
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 sealed_carton_half.n.01_1)
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 sealed_carton_cube.n.01_1)
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (ontop courier_bag.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 courier_bag.n.01_1)
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 sealed_carton_half.n.01_1)
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop courier_bag.n.01_1 platform_scale.n.01_1)
+                        (release agent.n.01_1 courier_bag.n.01_1)
+                    )
+                )
+            )
+
+            (or
+                (absent courier_bag.n.01_1)
+                (absent sealed_carton_half.n.01_1)
+                (absent sealed_carton_cube.n.01_1)
+                (or
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (not (ontop sealed_carton_cube.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (not (ontop sealed_carton_half.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (not (ontop sealed_carton_cube.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_cube.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (not (ontop courier_bag.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_1)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_2)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_3)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_4)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (not (ontop sealed_carton_half.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_1)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_2)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_3)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_4)
+                            (pickupfrom sealed_carton_half.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                    (and
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (not (ontop courier_bag.n.01_1 platform_scale.n.01_1))
+                        (and
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_1)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_2)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_3)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_4)
+                            (pickupfrom courier_bag.n.01_1 steel_table.n.01_5)
+                        )
+                    )
+                )
+            )
+
+            (or
+                (absent courier_bag.n.01_1)
+                (absent sealed_carton_half.n.01_1)
+                (absent sealed_carton_cube.n.01_1)
+                (or
+                    (and
+                        (ontop courier_bag.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_half.n.01_1 handcart.n.01_1)
+                        (ontop sealed_carton_cube.n.01_1 handcart.n.01_1)
+                        (release agent.n.01_1 courier_bag.n.01_1)
+                        (release agent.n.01_1 sealed_carton_half.n.01_1)
+                        (release agent.n.01_1 sealed_carton_cube.n.01_1)
+                    )
+                )
+            )
+
+        )
+    )
+)

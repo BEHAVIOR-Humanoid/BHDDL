@@ -1,0 +1,188 @@
+(define
+    (problem collect_toys_from_ground_to_box_0)
+    (:domain mujoco)
+
+    (:objects
+        bed.n.01_1 - bed.n.01
+        toy_bin.n.01_1 - toy_bin.n.01
+
+        house_toy.n.01_1 house_toy.n.01_2 house_toy.n.01_3 - house_toy.n.01
+
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (not (alike house_toy.n.01_1 house_toy.n.01_2))
+        (not (alike house_toy.n.01_1 house_toy.n.01_3))
+        (not (alike house_toy.n.01_2 house_toy.n.01_3))
+
+        (toward toy_bin.n.01_1 random)
+        (nextto toy_bin.n.01_1 bed.n.01_1)
+        (onfloor (level_2) toy_bin.n.01_1 floor.n.01_1)
+
+        (toward house_toy.n.01_1 random)
+        (nextto house_toy.n.01_1 bed.n.01_1)
+        (onfloor (level_2) house_toy.n.01_1 floor.n.01_1)
+
+        (toward house_toy.n.01_2 random)
+        (nextto house_toy.n.01_2 bed.n.01_1)
+        (onfloor (level_2) house_toy.n.01_2 floor.n.01_1)
+
+        (toward house_toy.n.01_3 random)
+        (nextto house_toy.n.01_3 bed.n.01_1)
+        (onfloor (level_2) house_toy.n.01_3 floor.n.01_1)
+
+        (nextto agent.n.01_1 bed.n.01_1)
+        (toward agent.n.01_1 bed.n.01_1)
+        (onfloor (level_2) agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (or
+                (and
+                    (not (inside house_toy.n.01_1 toy_bin.n.01_1))
+                    (nextto agent.n.01_1 house_toy.n.01_1)
+                )
+                (and
+                    (not (inside house_toy.n.01_2 toy_bin.n.01_1))
+                    (nextto agent.n.01_1 house_toy.n.01_2)
+                )
+                (and
+                    (not (inside house_toy.n.01_3 toy_bin.n.01_1))
+                    (nextto agent.n.01_1 house_toy.n.01_3)
+                )
+            )
+
+            (or
+                (and
+                    (not (inside house_toy.n.01_1 toy_bin.n.01_1))
+                    (pickupfrom house_toy.n.01_1 floor.n.01_1)
+                )
+                (and
+                    (not (inside house_toy.n.01_2 toy_bin.n.01_1))
+                    (pickupfrom house_toy.n.01_2 floor.n.01_1)
+                )
+                (and
+                    (not (inside house_toy.n.01_3 toy_bin.n.01_1))
+                    (pickupfrom house_toy.n.01_3 floor.n.01_1)
+                )
+            )
+
+            (nextto agent.n.01_1 toy_bin.n.01_1)
+
+            (or
+                (and
+                    (inside house_toy.n.01_1 toy_bin.n.01_1)
+                    (release agent.n.01_1 house_toy.n.01_1)
+                )
+                (and
+                    (inside house_toy.n.01_2 toy_bin.n.01_1)
+                    (release agent.n.01_1 house_toy.n.01_2)
+                )
+                (and
+                    (inside house_toy.n.01_3 toy_bin.n.01_1)
+                    (release agent.n.01_1 house_toy.n.01_3)
+                )
+            )
+
+            (or
+                (and
+                    (not (inside house_toy.n.01_1 toy_bin.n.01_1))
+                    (nextto agent.n.01_1 house_toy.n.01_1)
+                )
+                (and
+                    (not (inside house_toy.n.01_2 toy_bin.n.01_1))
+                    (nextto agent.n.01_1 house_toy.n.01_2)
+                )
+                (and
+                    (not (inside house_toy.n.01_3 toy_bin.n.01_1))
+                    (nextto agent.n.01_1 house_toy.n.01_3)
+                )
+            )
+
+            (or
+                (and
+                    (not (inside house_toy.n.01_1 toy_bin.n.01_1))
+                    (pickupfrom house_toy.n.01_1 floor.n.01_1)
+                )
+                (and
+                    (not (inside house_toy.n.01_2 toy_bin.n.01_1))
+                    (pickupfrom house_toy.n.01_2 floor.n.01_1)
+                )
+                (and
+                    (not (inside house_toy.n.01_3 toy_bin.n.01_1))
+                    (pickupfrom house_toy.n.01_3 floor.n.01_1)
+                )
+            )
+
+            (nextto agent.n.01_1 toy_bin.n.01_1)
+
+            (or
+                (and
+                    (inside house_toy.n.01_1 toy_bin.n.01_1)
+                    (release agent.n.01_1 house_toy.n.01_1)
+                    (inside house_toy.n.01_2 toy_bin.n.01_1)
+                    (release agent.n.01_1 house_toy.n.01_2)
+                )
+                (and
+                    (inside house_toy.n.01_1 toy_bin.n.01_1)
+                    (release agent.n.01_1 house_toy.n.01_1)
+                    (inside house_toy.n.01_3 toy_bin.n.01_1)
+                    (release agent.n.01_1 house_toy.n.01_3)
+                )
+                (and
+                    (inside house_toy.n.01_2 toy_bin.n.01_1)
+                    (release agent.n.01_1 house_toy.n.01_2)
+                    (inside house_toy.n.01_3 toy_bin.n.01_1)
+                    (release agent.n.01_1 house_toy.n.01_3)
+                )
+            )
+
+            (or
+                (and
+                    (not (inside house_toy.n.01_1 toy_bin.n.01_1))
+                    (nextto agent.n.01_1 house_toy.n.01_1)
+                )
+                (and
+                    (not (inside house_toy.n.01_2 toy_bin.n.01_1))
+                    (nextto agent.n.01_1 house_toy.n.01_2)
+                )
+                (and
+                    (not (inside house_toy.n.01_3 toy_bin.n.01_1))
+                    (nextto agent.n.01_1 house_toy.n.01_3)
+                )
+            )
+
+            (or
+                (and
+                    (not (inside house_toy.n.01_1 toy_bin.n.01_1))
+                    (pickupfrom house_toy.n.01_1 floor.n.01_1)
+                )
+                (and
+                    (not (inside house_toy.n.01_2 toy_bin.n.01_1))
+                    (pickupfrom house_toy.n.01_2 floor.n.01_1)
+                )
+                (and
+                    (not (inside house_toy.n.01_3 toy_bin.n.01_1))
+                    (pickupfrom house_toy.n.01_3 floor.n.01_1)
+                )
+            )
+
+            (nextto agent.n.01_1 toy_bin.n.01_1)
+
+            (and
+                (inside house_toy.n.01_1 toy_bin.n.01_1)
+                (release agent.n.01_1 house_toy.n.01_1)
+                (inside house_toy.n.01_2 toy_bin.n.01_1)
+                (release agent.n.01_1 house_toy.n.01_2)
+                (inside house_toy.n.01_3 toy_bin.n.01_1)
+                (release agent.n.01_1 house_toy.n.01_3)
+            )
+
+        )
+    )
+)

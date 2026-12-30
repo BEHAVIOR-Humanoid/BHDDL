@@ -1,0 +1,47 @@
+(define
+    (problem pour_wine_into_glass_0)
+    (:domain mujoco)
+
+    (:objects
+        wine_wall.n.01_1 - wine_wall.n.01
+        bar_ice_bin.n.01_1 - bar_ice_bin.n.01
+        bar_counter.n.01_1 - bar_counter.n.01
+        bottle_of_red_wine.n.01_1 - bottle_of_red_wine.n.01
+        stemware.n.01_1 - stemware.n.01
+        wine_stream.n.01_1 - wine_stream.n.01
+        wine_fill.n.01_1 - wine_fill.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (ontop (top right) stemware.n.01_1 bar_ice_bin.n.01_1)
+        (ontop (level_2 front) bottle_of_red_wine.n.01_1 wine_wall.n.01_1)
+
+        (absent wine_stream.n.01_1)
+        (absent wine_fill.n.01_1)
+
+        (nextto (front) agent.n.01_1 wine_wall.n.01_1)
+        (toward agent.n.01_1 bottle_of_red_wine.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (nextto agent.n.01_1 bottle_of_red_wine.n.01_1)
+            (pickupfrom bottle_of_red_wine.n.01_1 wine_wall.n.01_1)
+            (nextto agent.n.01_1 stemware.n.01_1)
+            (pickupfrom stemware.n.01_1 bar_ice_bin.n.01_1)
+            (and
+                (ontop (level_1) stemware.n.01_1 bar_counter.n.01_1)
+                (release agent.n.01_1 stemware.n.01_1)
+            )
+            (filled stemware.n.01_1 bottle_of_red_wine.n.01_1)
+            (and
+                (ontop (level_1) bottle_of_red_wine.n.01_1 bar_counter.n.01_1)
+                (release agent.n.01_1 bottle_of_red_wine.n.01_1)
+            )
+        )
+    )
+)

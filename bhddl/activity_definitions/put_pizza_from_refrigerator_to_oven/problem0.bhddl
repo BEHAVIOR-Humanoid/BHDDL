@@ -1,0 +1,52 @@
+(define
+    (problem put_pizza_from_refrigerator_to_oven_0)
+    (:domain mujoco)
+
+    (:objects
+        french_door_refrigerator.n.01_1 - french_door_refrigerator.n.01
+        electric_range.n.01_1 - electric_range.n.01
+        black_round_tray.n.01_1 - black_round_tray.n.01
+        pizza.n.01_1 - pizza.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (inside (level_3) black_round_tray.n.01_1 french_door_refrigerator.n.01_1)
+        (toward black_round_tray.n.01_1 east)
+        (inside pizza.n.01_1 black_round_tray.n.01_1)
+        (closed french_door_refrigerator.n.01_1)
+        (closed electric_range.n.01_1)
+        (nextto (front) agent.n.01_1 french_door_refrigerator.n.01_1)
+        (toward agent.n.01_1 french_door_refrigerator.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (open french_door_refrigerator.n.01_1)
+
+            (pickupfrom black_round_tray.n.01_1 french_door_refrigerator.n.01_1)
+
+            (closed french_door_refrigerator.n.01_1)
+
+            (nextto agent.n.01_1 electric_range.n.01_1)
+
+            (open electric_range.n.01_1)
+
+            (and
+                (inside black_round_tray.n.01_1 electric_range.n.01_1)
+                (ontop pizza.n.01_1 black_round_tray.n.01_1)
+            )
+
+            (and
+                (closed electric_range.n.01_1)
+                (inside black_round_tray.n.01_1 electric_range.n.01_1)
+                (ontop pizza.n.01_1 black_round_tray.n.01_1)
+            )
+
+        )
+    )
+)

@@ -1,0 +1,27 @@
+# Parameters of the `nudge` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "nudge").
+
+sealed_carton_cube.n.01:
+  delay_s: 5.0
+  force_n: 6.3
+  speed_mps: 0.15
+  support: steel_shelving_unit
+  surface: level_4
+sealed_carton_half.n.01:
+  delay_s: 5.0
+  force_n: 6.3
+  speed_mps: 0.15
+  support: steel_shelving_unit
+  surface: level_4
+sealed_carton_small.n.01:
+  delay_s: 5.0
+  force_n: 6.3
+  speed_mps: 0.15
+  support: steel_shelving_unit
+  surface: level_4
+sealed_carton_wide.n.01:
+  delay_s: 5.0
+  force_n: 6.3
+  speed_mps: 0.15
+  support: steel_shelving_unit
+  surface: level_4

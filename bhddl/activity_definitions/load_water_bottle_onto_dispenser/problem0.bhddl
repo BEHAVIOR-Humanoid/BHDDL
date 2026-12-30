@@ -1,0 +1,51 @@
+(define
+    (problem load_water_bottle_onto_dispenser_0)
+    (:domain mujoco)
+
+    (:objects
+        water_jug.n.01_1 water_jug.n.01_2 - water_jug.n.01
+        water_dispenser.n.01_1 water_dispenser.n.01_2 - water_dispenser.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (onfloor agent.n.01_1 floor.n.01_1)
+
+        (or
+            (and
+                (nextto (front) water_jug.n.01_2 water_dispenser.n.01_1)
+                (onfloor water_jug.n.01_2 floor.n.01_1)
+                (toward water_jug.n.01_2 random)
+                (attached water_jug.n.01_1 water_dispenser.n.01_2)
+                (nextto agent.n.01_1 water_jug.n.01_2)
+                (toward agent.n.01_1 water_jug.n.01_2)
+            )
+            (and
+                (nextto (front) water_jug.n.01_1 water_dispenser.n.01_2)
+                (onfloor water_jug.n.01_1 floor.n.01_1)
+                (toward water_jug.n.01_1 random)
+                (attached water_jug.n.01_2 water_dispenser.n.01_1)
+                (nextto agent.n.01_1 water_jug.n.01_1)
+                (toward agent.n.01_1 water_jug.n.01_1)
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (or
+                (pickupfrom water_jug.n.01_2 floor.n.01_1)
+                (pickupfrom water_jug.n.01_1 floor.n.01_1)
+            )
+
+            (and
+                (attached water_jug.n.01_2 water_dispenser.n.01_1)
+                (attached water_jug.n.01_1 water_dispenser.n.01_2)
+            )
+
+        )
+    )
+)

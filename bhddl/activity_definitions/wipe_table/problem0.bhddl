@@ -1,0 +1,106 @@
+(define
+    (problem wipe_table_0)
+    (:domain mujoco)
+
+    (:objects
+        square_dining_table.n.01_1 square_dining_table.n.01_2 square_dining_table.n.01_3 square_dining_table.n.01_4 square_dining_table.n.01_5 square_dining_table.n.01_6 square_dining_table.n.01_7 square_dining_table.n.01_8 square_dining_table.n.01_9 - square_dining_table.n.01
+        towel.n.01_1 - towel.n.01
+        table_dust.n.01_1 - table_dust.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (or
+            (and
+                (ontop (front) table_dust.n.01_1 square_dining_table.n.01_1)
+                (toward towel.n.01_1 random)
+                (ontop (rear) towel.n.01_1 square_dining_table.n.01_1)
+                (nextto towel.n.01_1 table_dust.n.01_1)
+                (nextto agent.n.01_1 towel.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (toward agent.n.01_1 towel.n.01_1)
+            )
+            (and
+                (ontop (front) table_dust.n.01_1 square_dining_table.n.01_2)
+                (toward towel.n.01_1 random)
+                (ontop (rear) towel.n.01_1 square_dining_table.n.01_2)
+                (nextto towel.n.01_1 table_dust.n.01_1)
+                (nextto agent.n.01_1 towel.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (toward agent.n.01_1 towel.n.01_1)
+            )
+            (and
+                (ontop (front) table_dust.n.01_1 square_dining_table.n.01_3)
+                (toward towel.n.01_1 random)
+                (ontop (rear) towel.n.01_1 square_dining_table.n.01_3)
+                (nextto towel.n.01_1 table_dust.n.01_1)
+                (nextto agent.n.01_1 towel.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (toward agent.n.01_1 towel.n.01_1)
+            )
+            (and
+                (ontop (front) table_dust.n.01_1 square_dining_table.n.01_4)
+                (toward towel.n.01_1 random)
+                (ontop (rear) towel.n.01_1 square_dining_table.n.01_4)
+                (nextto towel.n.01_1 table_dust.n.01_1)
+                (nextto agent.n.01_1 towel.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (toward agent.n.01_1 towel.n.01_1)
+            )
+            (and
+                (ontop (front) table_dust.n.01_1 square_dining_table.n.01_5)
+                (toward towel.n.01_1 random)
+                (ontop (rear) towel.n.01_1 square_dining_table.n.01_5)
+                (nextto towel.n.01_1 table_dust.n.01_1)
+                (nextto agent.n.01_1 towel.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (toward agent.n.01_1 towel.n.01_1)
+            )
+            (and
+                (ontop (front) table_dust.n.01_1 square_dining_table.n.01_6)
+                (toward towel.n.01_1 random)
+                (ontop (rear) towel.n.01_1 square_dining_table.n.01_6)
+                (nextto towel.n.01_1 table_dust.n.01_1)
+                (nextto agent.n.01_1 towel.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (toward agent.n.01_1 towel.n.01_1)
+            )
+            (and
+                (ontop (front) table_dust.n.01_1 square_dining_table.n.01_7)
+                (toward towel.n.01_1 random)
+                (ontop (rear) towel.n.01_1 square_dining_table.n.01_7)
+                (nextto towel.n.01_1 table_dust.n.01_1)
+                (nextto agent.n.01_1 towel.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (toward agent.n.01_1 towel.n.01_1)
+            )
+            (and
+                (ontop (front) table_dust.n.01_1 square_dining_table.n.01_8)
+                (toward towel.n.01_1 random)
+                (ontop (rear) towel.n.01_1 square_dining_table.n.01_8)
+                (nextto towel.n.01_1 table_dust.n.01_1)
+                (nextto agent.n.01_1 towel.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (toward agent.n.01_1 towel.n.01_1)
+            )
+            (and
+                (ontop (front) table_dust.n.01_1 square_dining_table.n.01_9)
+                (toward towel.n.01_1 random)
+                (ontop (rear) towel.n.01_1 square_dining_table.n.01_9)
+                (nextto towel.n.01_1 table_dust.n.01_1)
+                (nextto agent.n.01_1 towel.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (toward agent.n.01_1 towel.n.01_1)
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (pickupfrom towel.n.01_1 square_dining_table.n.01_1)
+            (not (dusty table_dust.n.01_1))
+        )
+    )
+)

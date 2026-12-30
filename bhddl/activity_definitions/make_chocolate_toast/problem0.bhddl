@@ -1,0 +1,147 @@
+(define
+    (problem make_chocolate_toast_0)
+    (:domain mujoco)
+
+    (:objects
+        kitchen_cabinet_run.n.01_1 - kitchen_cabinet_run.n.01
+        toaster.n.01_1 - toaster.n.01
+        electric_range.n.01_1 - electric_range.n.01
+        toast_plate.n.01_1 - toast_plate.n.01
+        toast_bread.n.01_1 toast_bread.n.01_2 - toast_bread.n.01
+        chocolate_syrup.n.01_1 - chocolate_syrup.n.01
+        chocolate_syrup_drip.n.01_1 - chocolate_syrup_drip.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (ontop (front) toast_plate.n.01_1 kitchen_cabinet_run.n.01_1)
+        (onleft toast_plate.n.01_1 toaster.n.01_1)
+        (toward toast_plate.n.01_1 north)
+        (ontop (left) toast_bread.n.01_1 toast_plate.n.01_1)
+        (toward toast_bread.n.01_1 north)
+        (ontop (right) toast_bread.n.01_2 toast_plate.n.01_1)
+        (toward toast_bread.n.01_2 north)
+
+        (ontop (front) chocolate_syrup.n.01_1 kitchen_cabinet_run.n.01_1)
+        (onright chocolate_syrup.n.01_1 toaster.n.01_1)
+        (onleft chocolate_syrup.n.01_1 electric_range.n.01_1)
+        (toward chocolate_syrup.n.01_1 west)
+
+        (ontop chocolate_syrup_drip.n.01_1 kitchen_cabinet_run.n.01_1)
+
+        (nextto (front) agent.n.01_1 toaster.n.01_1)
+        (toward agent.n.01_1 toaster.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (or
+                (pickupfrom toast_bread.n.01_1 toast_plate.n.01_1)
+                (pickupfrom toast_bread.n.01_2 toast_plate.n.01_1)
+            )
+
+            (or
+                (and
+                    (inside toast_bread.n.01_1 toaster.n.01_1)
+                    (release agent.n.01_1 toast_bread.n.01_1)
+                )
+                (and
+                    (inside toast_bread.n.01_2 toaster.n.01_1)
+                    (release agent.n.01_1 toast_bread.n.01_2)
+                )
+            )
+
+            (or
+                (and
+                    (inside toast_bread.n.01_1 toaster.n.01_1)
+                    (pickupfrom toast_bread.n.01_2 toast_plate.n.01_1)
+                )
+                (and
+                    (inside toast_bread.n.01_2 toaster.n.01_1)
+                    (pickupfrom toast_bread.n.01_1 toast_plate.n.01_1)
+                )
+            )
+
+            (and
+                (inside toast_bread.n.01_1 toaster.n.01_1)
+                (release agent.n.01_1 toast_bread.n.01_1)
+                (inside toast_bread.n.01_2 toaster.n.01_1)
+                (release agent.n.01_1 toast_bread.n.01_2)
+            )
+
+            (toggled_on toaster.n.01_1)
+
+            (and
+                (cooked toast_bread.n.01_1)
+                (cooked toast_bread.n.01_2)
+            )
+
+            (or
+                (and
+                    (cooked toast_bread.n.01_1)
+                    (pickupfrom toast_bread.n.01_1 toaster.n.01_1)
+                )
+                (and
+                    (cooked toast_bread.n.01_2)
+                    (pickupfrom toast_bread.n.01_2 toaster.n.01_1)
+                )
+            )
+
+            (or
+                (and
+                    (cooked toast_bread.n.01_1)
+                    (ontop toast_bread.n.01_1 toast_plate.n.01_1)
+                    (release agent.n.01_1 toast_bread.n.01_1)
+                )
+                (and
+                    (cooked toast_bread.n.01_2)
+                    (ontop toast_bread.n.01_2 toast_plate.n.01_1)
+                    (release agent.n.01_1 toast_bread.n.01_2)
+                )
+            )
+
+            (or
+                (and
+                    (ontop toast_bread.n.01_1 toast_plate.n.01_1)
+                    (release agent.n.01_1 toast_bread.n.01_1)
+                    (pickupfrom toast_bread.n.01_2 toaster.n.01_1)
+                )
+                (and
+                    (ontop toast_bread.n.01_2 toast_plate.n.01_1)
+                    (release agent.n.01_1 toast_bread.n.01_2)
+                    (pickupfrom toast_bread.n.01_1 toaster.n.01_1)
+                )
+            )
+
+            (and
+                (ontop toast_bread.n.01_1 toast_plate.n.01_1)
+                (release agent.n.01_1 toast_bread.n.01_1)
+                (ontop toast_bread.n.01_2 toast_plate.n.01_1)
+                (release agent.n.01_1 toast_bread.n.01_2)
+            )
+
+            (pickupfrom chocolate_syrup.n.01_1 kitchen_cabinet_run.n.01_1)
+
+            (or
+                (squeezed toast_bread.n.01_1)
+                (squeezed toast_bread.n.01_2)
+            )
+
+            (and
+                (squeezed toast_bread.n.01_1)
+                (squeezed toast_bread.n.01_2)
+            )
+
+            (and
+                (ontop chocolate_syrup.n.01_1 kitchen_cabinet_run.n.01_1)
+                (upright chocolate_syrup.n.01_1)
+                (release agent.n.01_1 chocolate_syrup.n.01_1)
+            )
+
+        )
+    )
+)

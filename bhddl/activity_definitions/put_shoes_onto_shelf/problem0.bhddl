@@ -1,0 +1,323 @@
+(define
+    (problem put_shoes_onto_shelf_0)
+    (:domain mujoco)
+
+    (:objects
+        black_metal_door.n.01_1 - black_metal_door.n.01
+        wooden_shoe_rack.n.01_1 - wooden_shoe_rack.n.01
+        shoe_canvas_high_top_a.n.01_1 - shoe_canvas_high_top_a.n.01
+        shoe_canvas_high_top_b.n.01_1 - shoe_canvas_high_top_b.n.01
+        shoe_low_top_sneaker_a.n.01_1 - shoe_low_top_sneaker_a.n.01
+        shoe_low_top_sneaker_b.n.01_1 - shoe_low_top_sneaker_b.n.01
+        shoe_high_heel_a.n.01_1 - shoe_high_heel_a.n.01
+        shoe_high_heel_b.n.01_1 - shoe_high_heel_b.n.01
+        shoe_basketball_sneaker_a.n.01_1 - shoe_basketball_sneaker_a.n.01
+        shoe_basketball_sneaker_b.n.01_1 - shoe_basketball_sneaker_b.n.01
+        shoe_soccer_cleat_a.n.01_1 - shoe_soccer_cleat_a.n.01
+        shoe_soccer_cleat_b.n.01_1 - shoe_soccer_cleat_b.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (closed black_metal_door.n.01_1)
+
+        (or
+            (and
+                (nextto (rear) shoe_canvas_high_top_a.n.01_1 black_metal_door.n.01_1)
+                (onfloor shoe_canvas_high_top_a.n.01_1 floor.n.01_1)
+                (toward shoe_canvas_high_top_a.n.01_1 random)
+
+                (nextto shoe_canvas_high_top_b.n.01_1 shoe_canvas_high_top_a.n.01_1)
+                (onfloor shoe_canvas_high_top_b.n.01_1 floor.n.01_1)
+                (toward shoe_canvas_high_top_b.n.01_1 random)
+
+                (nextto (front left) agent.n.01_1 wooden_shoe_rack.n.01_1)
+                (toward agent.n.01_1 shoe_canvas_high_top_a.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (absent shoe_low_top_sneaker_a.n.01_1)
+                (absent shoe_low_top_sneaker_b.n.01_1)
+                (absent shoe_high_heel_a.n.01_1)
+                (absent shoe_high_heel_b.n.01_1)
+                (absent shoe_basketball_sneaker_a.n.01_1)
+                (absent shoe_basketball_sneaker_b.n.01_1)
+                (absent shoe_soccer_cleat_a.n.01_1)
+                (absent shoe_soccer_cleat_b.n.01_1)
+            )
+            (and
+                (nextto (rear) shoe_low_top_sneaker_a.n.01_1 black_metal_door.n.01_1)
+                (onfloor shoe_low_top_sneaker_a.n.01_1 floor.n.01_1)
+                (toward shoe_low_top_sneaker_a.n.01_1 random)
+
+                (nextto shoe_low_top_sneaker_b.n.01_1 shoe_low_top_sneaker_a.n.01_1)
+                (onfloor shoe_low_top_sneaker_b.n.01_1 floor.n.01_1)
+                (toward shoe_low_top_sneaker_b.n.01_1 random)
+
+                (nextto (front left) agent.n.01_1 wooden_shoe_rack.n.01_1)
+                (toward agent.n.01_1 shoe_low_top_sneaker_a.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (absent shoe_canvas_high_top_a.n.01_1)
+                (absent shoe_canvas_high_top_b.n.01_1)
+                (absent shoe_high_heel_a.n.01_1)
+                (absent shoe_high_heel_b.n.01_1)
+                (absent shoe_basketball_sneaker_a.n.01_1)
+                (absent shoe_basketball_sneaker_b.n.01_1)
+                (absent shoe_soccer_cleat_a.n.01_1)
+                (absent shoe_soccer_cleat_b.n.01_1)
+            )
+            (and
+                (nextto (rear) shoe_high_heel_a.n.01_1 black_metal_door.n.01_1)
+                (onfloor shoe_high_heel_a.n.01_1 floor.n.01_1)
+                (toward shoe_high_heel_a.n.01_1 random)
+
+                (nextto shoe_high_heel_b.n.01_1 shoe_high_heel_a.n.01_1)
+                (onfloor shoe_high_heel_b.n.01_1 floor.n.01_1)
+                (toward shoe_high_heel_b.n.01_1 random)
+
+                (nextto (front left) agent.n.01_1 wooden_shoe_rack.n.01_1)
+                (toward agent.n.01_1 shoe_high_heel_a.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (absent shoe_canvas_high_top_a.n.01_1)
+                (absent shoe_canvas_high_top_b.n.01_1)
+                (absent shoe_low_top_sneaker_a.n.01_1)
+                (absent shoe_low_top_sneaker_b.n.01_1)
+                (absent shoe_basketball_sneaker_a.n.01_1)
+                (absent shoe_basketball_sneaker_b.n.01_1)
+                (absent shoe_soccer_cleat_a.n.01_1)
+                (absent shoe_soccer_cleat_b.n.01_1)
+            )
+            (and
+                (nextto (rear) shoe_basketball_sneaker_a.n.01_1 black_metal_door.n.01_1)
+                (onfloor shoe_basketball_sneaker_a.n.01_1 floor.n.01_1)
+                (toward shoe_basketball_sneaker_a.n.01_1 random)
+
+                (nextto shoe_basketball_sneaker_b.n.01_1 shoe_basketball_sneaker_a.n.01_1)
+                (onfloor shoe_basketball_sneaker_b.n.01_1 floor.n.01_1)
+                (toward shoe_basketball_sneaker_b.n.01_1 random)
+
+                (nextto (front left) agent.n.01_1 wooden_shoe_rack.n.01_1)
+                (toward agent.n.01_1 shoe_basketball_sneaker_a.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (absent shoe_canvas_high_top_a.n.01_1)
+                (absent shoe_canvas_high_top_b.n.01_1)
+                (absent shoe_low_top_sneaker_a.n.01_1)
+                (absent shoe_low_top_sneaker_b.n.01_1)
+                (absent shoe_high_heel_a.n.01_1)
+                (absent shoe_high_heel_b.n.01_1)
+                (absent shoe_soccer_cleat_a.n.01_1)
+                (absent shoe_soccer_cleat_b.n.01_1)
+            )
+            (and
+                (nextto (rear) shoe_soccer_cleat_a.n.01_1 black_metal_door.n.01_1)
+                (onfloor shoe_soccer_cleat_a.n.01_1 floor.n.01_1)
+                (toward shoe_soccer_cleat_a.n.01_1 random)
+
+                (nextto shoe_soccer_cleat_b.n.01_1 shoe_soccer_cleat_a.n.01_1)
+                (onfloor shoe_soccer_cleat_b.n.01_1 floor.n.01_1)
+                (toward shoe_soccer_cleat_b.n.01_1 random)
+
+                (nextto (front left) agent.n.01_1 wooden_shoe_rack.n.01_1)
+                (toward agent.n.01_1 shoe_soccer_cleat_a.n.01_1)
+                (onfloor agent.n.01_1 floor.n.01_1)
+                (absent shoe_canvas_high_top_a.n.01_1)
+                (absent shoe_canvas_high_top_b.n.01_1)
+                (absent shoe_low_top_sneaker_a.n.01_1)
+                (absent shoe_low_top_sneaker_b.n.01_1)
+                (absent shoe_high_heel_a.n.01_1)
+                (absent shoe_high_heel_b.n.01_1)
+                (absent shoe_basketball_sneaker_a.n.01_1)
+                (absent shoe_basketball_sneaker_b.n.01_1)
+            )
+        )
+
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (or
+                (and
+                    (pickupfrom shoe_canvas_high_top_a.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_canvas_high_top_a.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (pickupfrom shoe_canvas_high_top_b.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_canvas_high_top_b.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (pickupfrom shoe_low_top_sneaker_a.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_low_top_sneaker_a.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (pickupfrom shoe_low_top_sneaker_b.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_low_top_sneaker_b.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (pickupfrom shoe_high_heel_a.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_high_heel_a.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (pickupfrom shoe_high_heel_b.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_high_heel_b.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (pickupfrom shoe_basketball_sneaker_a.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_basketball_sneaker_a.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (pickupfrom shoe_basketball_sneaker_b.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_basketball_sneaker_b.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (pickupfrom shoe_soccer_cleat_a.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_soccer_cleat_a.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (pickupfrom shoe_soccer_cleat_b.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_soccer_cleat_b.n.01_1 floor.n.01_1))
+                )
+            )
+
+            (or
+                (and
+                    (ontop shoe_canvas_high_top_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_canvas_high_top_a.n.01_1)
+                )
+                (and
+                    (ontop shoe_canvas_high_top_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_canvas_high_top_b.n.01_1)
+                )
+                (and
+                    (ontop shoe_low_top_sneaker_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_low_top_sneaker_a.n.01_1)
+                )
+                (and
+                    (ontop shoe_low_top_sneaker_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_low_top_sneaker_b.n.01_1)
+                )
+                (and
+                    (ontop shoe_high_heel_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_high_heel_a.n.01_1)
+                )
+                (and
+                    (ontop shoe_high_heel_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_high_heel_b.n.01_1)
+                )
+                (and
+                    (ontop shoe_basketball_sneaker_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_basketball_sneaker_a.n.01_1)
+                )
+                (and
+                    (ontop shoe_basketball_sneaker_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_basketball_sneaker_b.n.01_1)
+                )
+                (and
+                    (ontop shoe_soccer_cleat_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_soccer_cleat_a.n.01_1)
+                )
+                (and
+                    (ontop shoe_soccer_cleat_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_soccer_cleat_b.n.01_1)
+                )
+            )
+
+            (or
+                (and
+                    (ontop shoe_canvas_high_top_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (not (ontop shoe_canvas_high_top_b.n.01_1 wooden_shoe_rack.n.01_1))
+                    (pickupfrom shoe_canvas_high_top_b.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_canvas_high_top_b.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (ontop shoe_canvas_high_top_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (not (ontop shoe_canvas_high_top_a.n.01_1 wooden_shoe_rack.n.01_1))
+                    (pickupfrom shoe_canvas_high_top_a.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_canvas_high_top_a.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (ontop shoe_low_top_sneaker_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (not (ontop shoe_low_top_sneaker_b.n.01_1 wooden_shoe_rack.n.01_1))
+                    (pickupfrom shoe_low_top_sneaker_b.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_low_top_sneaker_b.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (ontop shoe_low_top_sneaker_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (not (ontop shoe_low_top_sneaker_a.n.01_1 wooden_shoe_rack.n.01_1))
+                    (pickupfrom shoe_low_top_sneaker_a.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_low_top_sneaker_a.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (ontop shoe_high_heel_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (not (ontop shoe_high_heel_b.n.01_1 wooden_shoe_rack.n.01_1))
+                    (pickupfrom shoe_high_heel_b.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_high_heel_b.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (ontop shoe_high_heel_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (not (ontop shoe_high_heel_a.n.01_1 wooden_shoe_rack.n.01_1))
+                    (pickupfrom shoe_high_heel_a.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_high_heel_a.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (ontop shoe_basketball_sneaker_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (not (ontop shoe_basketball_sneaker_b.n.01_1 wooden_shoe_rack.n.01_1))
+                    (pickupfrom shoe_basketball_sneaker_b.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_basketball_sneaker_b.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (ontop shoe_basketball_sneaker_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (not (ontop shoe_basketball_sneaker_a.n.01_1 wooden_shoe_rack.n.01_1))
+                    (pickupfrom shoe_basketball_sneaker_a.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_basketball_sneaker_a.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (ontop shoe_soccer_cleat_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (not (ontop shoe_soccer_cleat_b.n.01_1 wooden_shoe_rack.n.01_1))
+                    (pickupfrom shoe_soccer_cleat_b.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_soccer_cleat_b.n.01_1 floor.n.01_1))
+                )
+                (and
+                    (ontop shoe_soccer_cleat_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (not (ontop shoe_soccer_cleat_a.n.01_1 wooden_shoe_rack.n.01_1))
+                    (pickupfrom shoe_soccer_cleat_a.n.01_1 floor.n.01_1)
+                    (not (onfloor shoe_soccer_cleat_a.n.01_1 floor.n.01_1))
+                )
+            )
+
+            (or
+                (and
+                    (ontop shoe_canvas_high_top_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_canvas_high_top_a.n.01_1)
+                    (ontop shoe_canvas_high_top_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_canvas_high_top_b.n.01_1)
+                )
+                (and
+                    (ontop shoe_low_top_sneaker_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_low_top_sneaker_a.n.01_1)
+                    (ontop shoe_low_top_sneaker_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_low_top_sneaker_b.n.01_1)
+                )
+                (and
+                    (ontop shoe_high_heel_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_high_heel_a.n.01_1)
+                    (ontop shoe_high_heel_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_high_heel_b.n.01_1)
+                )
+                (and
+                    (ontop shoe_basketball_sneaker_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_basketball_sneaker_a.n.01_1)
+                    (ontop shoe_basketball_sneaker_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_basketball_sneaker_b.n.01_1)
+                )
+                (and
+                    (ontop shoe_soccer_cleat_a.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_soccer_cleat_a.n.01_1)
+                    (ontop shoe_soccer_cleat_b.n.01_1 wooden_shoe_rack.n.01_1)
+                    (release agent.n.01_1 shoe_soccer_cleat_b.n.01_1)
+                )
+            )
+
+        )
+    )
+)

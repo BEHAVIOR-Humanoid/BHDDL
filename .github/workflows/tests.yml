@@ -1,0 +1,36 @@
+name: BHDDL
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  language:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check public distributions
+        run: |
+          python -m pip install build
+          src=$(mktemp -d)
+          tar --exclude=.git --exclude=./bhddl/holdout -cf - . | tar -xf - -C "$src"
+          cd "$src"
+          mkdir -p bhddl/holdout/{activity_definitions/task,prop_param_annots}
+          touch bhddl/holdout/{__init__.py,README.md,inventory.yaml,hierarchy.json,prop_param_annots/open.yaml}
+          touch bhddl/holdout/activity_definitions/task/{problem1.bhddl,module.py}
+          python -m build
+          python -m build --wheel --outdir direct
+          tar -tf dist/*.tar.gz > sdist.txt
+          unzip -Z1 dist/*.whl > wheel.txt
+          unzip -Z1 direct/*.whl > direct.txt
+          for files in sdist.txt wheel.txt direct.txt; do
+            grep -F 'bhddl/activity_definitions/domain_mujoco.bhddl' "$files"
+            if grep -F 'bhddl/holdout/' "$files"; then exit 1; fi
+          done
+      - run: python -m pip install . pytest
+      # The checkout name may contain a dash. Keep pytest collection inside test/
+      # so it does not import the submodule shim as a top-level __init__.
+      - run: python -m pytest -q --confcutdir=test test/test_language.py
+      - run: python -m pip install ".[mujoco]"
+      - run: python -c "from bhddl.mujoco import make_task"

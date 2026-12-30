@@ -1,0 +1,8 @@
+# Parameters of the `cooked` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "cooked").
+
+meal_box.n.01:
+  cook_temperature: 70.0
+toast_bread.n.01:
+  cook_temperature: 120.0
+  done_part: _part_toast

@@ -1,0 +1,5 @@
+# Parameters of the `tape_gun` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "tape_gun").
+
+tape_gun.n.01:
+  site: tape_head

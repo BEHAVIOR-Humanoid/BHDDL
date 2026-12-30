@@ -1,0 +1,357 @@
+(define
+    (problem clean_up_desktop_0)
+    (:domain mujoco)
+
+    (:objects
+        wooden_desk.n.01_2 wooden_desk.n.01_5 wooden_desk.n.01_9 - wooden_desk.n.01
+
+        mesh_waste_basket.n.01_1 mesh_waste_basket.n.01_2 mesh_waste_basket.n.01_3 - mesh_waste_basket.n.01
+
+        office_trash.n.01_1 office_trash.n.01_2 office_trash.n.01_3 - office_trash.n.01
+
+        cup.n.01_1 - cup.n.01
+
+        stapler.n.01_1 - stapler.n.01
+
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (onfloor mesh_waste_basket.n.01_1 floor.n.01_1)
+        (onfloor mesh_waste_basket.n.01_2 floor.n.01_1)
+        (onfloor mesh_waste_basket.n.01_3 floor.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+
+        (or
+            (and
+                (ontop (front) office_trash.n.01_1 wooden_desk.n.01_2)
+                (toward office_trash.n.01_1 random)
+                (or
+                    (and
+                        (absent office_trash.n.01_2)
+                        (absent office_trash.n.01_3)
+                    )
+                    (and
+                        (ontop (front) office_trash.n.01_2 wooden_desk.n.01_2)
+                        (toward office_trash.n.01_2 random)
+                        (absent office_trash.n.01_3)
+                    )
+                    (and
+                        (ontop (front) office_trash.n.01_2 wooden_desk.n.01_2)
+                        (toward office_trash.n.01_2 random)
+                        (ontop (front) office_trash.n.01_3 wooden_desk.n.01_2)
+                        (toward office_trash.n.01_3 random)
+                    )
+                )
+                (ontop (front) cup.n.01_1 wooden_desk.n.01_2)
+                (toward cup.n.01_1 random)
+                (ontop (front) stapler.n.01_1 wooden_desk.n.01_2)
+                (toward stapler.n.01_1 random)
+                (nextto (front) agent.n.01_1 mesh_waste_basket.n.01_1)
+                (toward agent.n.01_1 wooden_desk.n.01_2)
+            )
+            (and
+                (ontop (rear) office_trash.n.01_1 wooden_desk.n.01_9)
+                (toward office_trash.n.01_1 random)
+                (or
+                    (and
+                        (absent office_trash.n.01_2)
+                        (absent office_trash.n.01_3)
+                    )
+                    (and
+                        (ontop (rear) office_trash.n.01_2 wooden_desk.n.01_9)
+                        (toward office_trash.n.01_2 random)
+                        (absent office_trash.n.01_3)
+                    )
+                    (and
+                        (ontop (rear) office_trash.n.01_2 wooden_desk.n.01_9)
+                        (toward office_trash.n.01_2 random)
+                        (ontop (rear) office_trash.n.01_3 wooden_desk.n.01_9)
+                        (toward office_trash.n.01_3 random)
+                    )
+                )
+                (ontop (rear) cup.n.01_1 wooden_desk.n.01_9)
+                (toward cup.n.01_1 random)
+                (ontop (rear) stapler.n.01_1 wooden_desk.n.01_9)
+                (toward stapler.n.01_1 random)
+                (nextto (rear) agent.n.01_1 mesh_waste_basket.n.01_2)
+                (toward agent.n.01_1 wooden_desk.n.01_9)
+            )
+            (and
+                (ontop (rear) office_trash.n.01_1 wooden_desk.n.01_5)
+                (toward office_trash.n.01_1 random)
+                (or
+                    (and
+                        (absent office_trash.n.01_2)
+                        (absent office_trash.n.01_3)
+                    )
+                    (and
+                        (ontop (rear) office_trash.n.01_2 wooden_desk.n.01_5)
+                        (toward office_trash.n.01_2 random)
+                        (absent office_trash.n.01_3)
+                    )
+                    (and
+                        (ontop (rear) office_trash.n.01_2 wooden_desk.n.01_5)
+                        (toward office_trash.n.01_2 random)
+                        (ontop (rear) office_trash.n.01_3 wooden_desk.n.01_5)
+                        (toward office_trash.n.01_3 random)
+                    )
+                )
+                (ontop (rear) cup.n.01_1 wooden_desk.n.01_5)
+                (toward cup.n.01_1 random)
+                (ontop (rear) stapler.n.01_1 wooden_desk.n.01_5)
+                (toward stapler.n.01_1 random)
+                (nextto (rear) agent.n.01_1 mesh_waste_basket.n.01_3)
+                (toward agent.n.01_1 wooden_desk.n.01_5)
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal
+        (and
+        (seq
+
+            (or
+                (nextto agent.n.01_1 office_trash.n.01_1)
+                (nextto agent.n.01_1 office_trash.n.01_2)
+                (nextto agent.n.01_1 office_trash.n.01_3)
+            )
+
+            (or
+                (pickupfrom office_trash.n.01_1 wooden_desk.n.01_2)
+                (pickupfrom office_trash.n.01_1 wooden_desk.n.01_5)
+                (pickupfrom office_trash.n.01_1 wooden_desk.n.01_9)
+                (pickupfrom office_trash.n.01_2 wooden_desk.n.01_2)
+                (pickupfrom office_trash.n.01_2 wooden_desk.n.01_5)
+                (pickupfrom office_trash.n.01_2 wooden_desk.n.01_9)
+                (pickupfrom office_trash.n.01_3 wooden_desk.n.01_2)
+                (pickupfrom office_trash.n.01_3 wooden_desk.n.01_5)
+                (pickupfrom office_trash.n.01_3 wooden_desk.n.01_9)
+            )
+
+            (or
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_1)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_2)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_3)
+            )
+
+            (or
+                (or
+                    (inside office_trash.n.01_1 mesh_waste_basket.n.01_1)
+                    (inside office_trash.n.01_1 mesh_waste_basket.n.01_2)
+                    (inside office_trash.n.01_1 mesh_waste_basket.n.01_3)
+                )
+                (or
+                    (inside office_trash.n.01_2 mesh_waste_basket.n.01_1)
+                    (inside office_trash.n.01_2 mesh_waste_basket.n.01_2)
+                    (inside office_trash.n.01_2 mesh_waste_basket.n.01_3)
+                )
+                (or
+                    (inside office_trash.n.01_3 mesh_waste_basket.n.01_1)
+                    (inside office_trash.n.01_3 mesh_waste_basket.n.01_2)
+                    (inside office_trash.n.01_3 mesh_waste_basket.n.01_3)
+                )
+            )
+
+            (or
+                (absent office_trash.n.01_2)
+                (and
+                    (nextto agent.n.01_1 office_trash.n.01_1)
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_3))
+                )
+                (and
+                    (nextto agent.n.01_1 office_trash.n.01_2)
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_3))
+                )
+                (and
+                    (nextto agent.n.01_1 office_trash.n.01_3)
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_3))
+                )
+            )
+
+            (or
+                (absent office_trash.n.01_2)
+                (and
+                    (or
+                        (pickupfrom office_trash.n.01_1 wooden_desk.n.01_2)
+                        (pickupfrom office_trash.n.01_1 wooden_desk.n.01_5)
+                        (pickupfrom office_trash.n.01_1 wooden_desk.n.01_9)
+                    )
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_3))
+                )
+                (and
+                    (or
+                        (pickupfrom office_trash.n.01_2 wooden_desk.n.01_2)
+                        (pickupfrom office_trash.n.01_2 wooden_desk.n.01_5)
+                        (pickupfrom office_trash.n.01_2 wooden_desk.n.01_9)
+                    )
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_3))
+                )
+                (and
+                    (or
+                        (pickupfrom office_trash.n.01_3 wooden_desk.n.01_2)
+                        (pickupfrom office_trash.n.01_3 wooden_desk.n.01_5)
+                        (pickupfrom office_trash.n.01_3 wooden_desk.n.01_9)
+                    )
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_3))
+                )
+            )
+
+            (or
+                (absent office_trash.n.01_2)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_1)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_2)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_3)
+            )
+
+            (or
+                (absent office_trash.n.01_2)
+                (or
+                    (and
+                        (or
+                            (inside office_trash.n.01_1 mesh_waste_basket.n.01_1)
+                            (inside office_trash.n.01_1 mesh_waste_basket.n.01_2)
+                            (inside office_trash.n.01_1 mesh_waste_basket.n.01_3)
+                        )
+                        (or
+                            (inside office_trash.n.01_2 mesh_waste_basket.n.01_1)
+                            (inside office_trash.n.01_2 mesh_waste_basket.n.01_2)
+                            (inside office_trash.n.01_2 mesh_waste_basket.n.01_3)
+                        )
+                    )
+                    (and
+                        (or
+                            (inside office_trash.n.01_1 mesh_waste_basket.n.01_1)
+                            (inside office_trash.n.01_1 mesh_waste_basket.n.01_2)
+                            (inside office_trash.n.01_1 mesh_waste_basket.n.01_3)
+                        )
+                        (or
+                            (inside office_trash.n.01_3 mesh_waste_basket.n.01_1)
+                            (inside office_trash.n.01_3 mesh_waste_basket.n.01_2)
+                            (inside office_trash.n.01_3 mesh_waste_basket.n.01_3)
+                        )
+                    )
+                    (and
+                        (or
+                            (inside office_trash.n.01_2 mesh_waste_basket.n.01_1)
+                            (inside office_trash.n.01_2 mesh_waste_basket.n.01_2)
+                            (inside office_trash.n.01_2 mesh_waste_basket.n.01_3)
+                        )
+                        (or
+                            (inside office_trash.n.01_3 mesh_waste_basket.n.01_1)
+                            (inside office_trash.n.01_3 mesh_waste_basket.n.01_2)
+                            (inside office_trash.n.01_3 mesh_waste_basket.n.01_3)
+                        )
+                    )
+                )
+            )
+
+            (or
+                (absent office_trash.n.01_3)
+                (and
+                    (nextto agent.n.01_1 office_trash.n.01_1)
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_3))
+                )
+                (and
+                    (nextto agent.n.01_1 office_trash.n.01_2)
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_3))
+                )
+                (and
+                    (nextto agent.n.01_1 office_trash.n.01_3)
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_3))
+                )
+            )
+
+            (or
+                (absent office_trash.n.01_3)
+                (and
+                    (or
+                        (pickupfrom office_trash.n.01_1 wooden_desk.n.01_2)
+                        (pickupfrom office_trash.n.01_1 wooden_desk.n.01_5)
+                        (pickupfrom office_trash.n.01_1 wooden_desk.n.01_9)
+                    )
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_1 mesh_waste_basket.n.01_3))
+                )
+                (and
+                    (or
+                        (pickupfrom office_trash.n.01_2 wooden_desk.n.01_2)
+                        (pickupfrom office_trash.n.01_2 wooden_desk.n.01_5)
+                        (pickupfrom office_trash.n.01_2 wooden_desk.n.01_9)
+                    )
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_2 mesh_waste_basket.n.01_3))
+                )
+                (and
+                    (or
+                        (pickupfrom office_trash.n.01_3 wooden_desk.n.01_2)
+                        (pickupfrom office_trash.n.01_3 wooden_desk.n.01_5)
+                        (pickupfrom office_trash.n.01_3 wooden_desk.n.01_9)
+                    )
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_1))
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_2))
+                    (not (inside office_trash.n.01_3 mesh_waste_basket.n.01_3))
+                )
+            )
+
+            (or
+                (absent office_trash.n.01_3)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_1)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_2)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_3)
+            )
+
+            (or
+                (absent office_trash.n.01_3)
+                (and
+                    (or
+                        (inside office_trash.n.01_1 mesh_waste_basket.n.01_1)
+                        (inside office_trash.n.01_1 mesh_waste_basket.n.01_2)
+                        (inside office_trash.n.01_1 mesh_waste_basket.n.01_3)
+                    )
+                    (or
+                        (inside office_trash.n.01_2 mesh_waste_basket.n.01_1)
+                        (inside office_trash.n.01_2 mesh_waste_basket.n.01_2)
+                        (inside office_trash.n.01_2 mesh_waste_basket.n.01_3)
+                    )
+                    (or
+                        (inside office_trash.n.01_3 mesh_waste_basket.n.01_1)
+                        (inside office_trash.n.01_3 mesh_waste_basket.n.01_2)
+                        (inside office_trash.n.01_3 mesh_waste_basket.n.01_3)
+                    )
+                )
+            )
+
+        )
+
+            (not (inside cup.n.01_1 mesh_waste_basket.n.01_1))
+            (not (inside cup.n.01_1 mesh_waste_basket.n.01_2))
+            (not (inside cup.n.01_1 mesh_waste_basket.n.01_3))
+            (not (inside stapler.n.01_1 mesh_waste_basket.n.01_1))
+            (not (inside stapler.n.01_1 mesh_waste_basket.n.01_2))
+            (not (inside stapler.n.01_1 mesh_waste_basket.n.01_3))
+        )
+    )
+)

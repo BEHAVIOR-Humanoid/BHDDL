@@ -1,0 +1,5 @@
+# Parameters of the `fillable` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "fillable").
+#
+# fill_level: fraction of the cavity a pour must reach for `(filled receiver liquid)`;
+# a receiver without an entry uses PourManager.RECEIVER_FILL_LEVEL.

@@ -1,0 +1,206 @@
+(define
+    (problem collect_folders_into_box_0)
+    (:domain mujoco)
+
+    (:objects
+        long_white_table.n.01_1 - long_white_table.n.01
+        carton_wide.n.01_1 - carton_wide.n.01
+
+        folder.n.01_1 folder.n.01_2 folder.n.01_3 - folder.n.01
+
+        snack.n.01_1 snack.n.01_2 snack.n.01_3 snack.n.01_4 snack.n.01_5 - snack.n.01
+
+        office_fruit.n.01_1 office_fruit.n.01_2 office_fruit.n.01_3 office_fruit.n.01_4 office_fruit.n.01_5 - office_fruit.n.01
+
+        cup.n.01_1 cup.n.01_2 cup.n.01_3 - cup.n.01
+
+        laptop.n.01_1 laptop.n.01_2 laptop.n.01_3 - laptop.n.01
+
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (ontop carton_wide.n.01_1 long_white_table.n.01_1)
+        (toward carton_wide.n.01_1 random)
+        (open carton_wide.n.01_1)
+
+        (ontop folder.n.01_1 long_white_table.n.01_1)
+        (toward folder.n.01_1 random)
+        (or
+            (and
+                (absent folder.n.01_2)
+                (absent folder.n.01_3)
+            )
+            (and
+                (ontop folder.n.01_2 long_white_table.n.01_1)
+                (toward folder.n.01_2 random)
+                (absent folder.n.01_3)
+            )
+            (and
+                (ontop folder.n.01_2 long_white_table.n.01_1)
+                (toward folder.n.01_2 random)
+                (ontop folder.n.01_3 long_white_table.n.01_1)
+                (toward folder.n.01_3 random)
+            )
+        )
+
+        (or
+            (and
+                (ontop snack.n.01_1 long_white_table.n.01_1)
+                (toward snack.n.01_1 random)
+                (absent office_fruit.n.01_1)
+            )
+            (and
+                (absent snack.n.01_1)
+                (ontop office_fruit.n.01_1 long_white_table.n.01_1)
+                (toward office_fruit.n.01_1 random)
+            )
+        )
+        (or
+            (and
+                (ontop snack.n.01_2 long_white_table.n.01_1)
+                (toward snack.n.01_2 random)
+                (absent office_fruit.n.01_2)
+            )
+            (and
+                (absent snack.n.01_2)
+                (ontop office_fruit.n.01_2 long_white_table.n.01_1)
+                (toward office_fruit.n.01_2 random)
+            )
+        )
+        (or
+            (and
+                (ontop snack.n.01_3 long_white_table.n.01_1)
+                (toward snack.n.01_3 random)
+                (absent office_fruit.n.01_3)
+            )
+            (and
+                (absent snack.n.01_3)
+                (ontop office_fruit.n.01_3 long_white_table.n.01_1)
+                (toward office_fruit.n.01_3 random)
+            )
+        )
+        (or
+            (and
+                (ontop snack.n.01_4 long_white_table.n.01_1)
+                (toward snack.n.01_4 random)
+                (absent office_fruit.n.01_4)
+            )
+            (and
+                (absent snack.n.01_4)
+                (ontop office_fruit.n.01_4 long_white_table.n.01_1)
+                (toward office_fruit.n.01_4 random)
+            )
+        )
+        (or
+            (and
+                (ontop snack.n.01_5 long_white_table.n.01_1)
+                (toward snack.n.01_5 random)
+                (absent office_fruit.n.01_5)
+            )
+            (and
+                (absent snack.n.01_5)
+                (ontop office_fruit.n.01_5 long_white_table.n.01_1)
+                (toward office_fruit.n.01_5 random)
+            )
+        )
+
+        (ontop cup.n.01_1 long_white_table.n.01_1)
+        (toward cup.n.01_1 random)
+        (ontop cup.n.01_2 long_white_table.n.01_1)
+        (toward cup.n.01_2 random)
+        (ontop cup.n.01_3 long_white_table.n.01_1)
+        (toward cup.n.01_3 random)
+
+        (ontop laptop.n.01_1 long_white_table.n.01_1)
+        (toward laptop.n.01_1 random)
+        (ontop laptop.n.01_2 long_white_table.n.01_1)
+        (toward laptop.n.01_2 random)
+        (ontop laptop.n.01_3 long_white_table.n.01_1)
+        (toward laptop.n.01_3 random)
+
+        (nextto agent.n.01_1 long_white_table.n.01_1)
+        (toward agent.n.01_1 long_white_table.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (and
+        (seq
+
+            (or
+                (pickupfrom folder.n.01_1 long_white_table.n.01_1)
+                (pickupfrom folder.n.01_2 long_white_table.n.01_1)
+                (pickupfrom folder.n.01_3 long_white_table.n.01_1)
+            )
+
+            (or
+                (inside folder.n.01_1 carton_wide.n.01_1)
+                (inside folder.n.01_2 carton_wide.n.01_1)
+                (inside folder.n.01_3 carton_wide.n.01_1)
+            )
+
+            (or
+                (absent folder.n.01_2)
+                (pickupfrom folder.n.01_1 long_white_table.n.01_1)
+                (pickupfrom folder.n.01_2 long_white_table.n.01_1)
+                (pickupfrom folder.n.01_3 long_white_table.n.01_1)
+            )
+
+            (or
+                (absent folder.n.01_2)
+                (or
+                    (and
+                        (inside folder.n.01_1 carton_wide.n.01_1)
+                        (inside folder.n.01_2 carton_wide.n.01_1)
+                    )
+                    (and
+                        (inside folder.n.01_1 carton_wide.n.01_1)
+                        (inside folder.n.01_3 carton_wide.n.01_1)
+                    )
+                    (and
+                        (inside folder.n.01_2 carton_wide.n.01_1)
+                        (inside folder.n.01_3 carton_wide.n.01_1)
+                    )
+                )
+            )
+
+            (or
+                (absent folder.n.01_3)
+                (pickupfrom folder.n.01_1 long_white_table.n.01_1)
+                (pickupfrom folder.n.01_2 long_white_table.n.01_1)
+                (pickupfrom folder.n.01_3 long_white_table.n.01_1)
+            )
+
+            (or
+                (absent folder.n.01_3)
+                (and
+                    (inside folder.n.01_1 carton_wide.n.01_1)
+                    (inside folder.n.01_2 carton_wide.n.01_1)
+                    (inside folder.n.01_3 carton_wide.n.01_1)
+                )
+            )
+
+        )
+
+            (not (inside snack.n.01_1 carton_wide.n.01_1))
+            (not (inside snack.n.01_2 carton_wide.n.01_1))
+            (not (inside snack.n.01_3 carton_wide.n.01_1))
+            (not (inside snack.n.01_4 carton_wide.n.01_1))
+            (not (inside snack.n.01_5 carton_wide.n.01_1))
+            (not (inside office_fruit.n.01_1 carton_wide.n.01_1))
+            (not (inside office_fruit.n.01_2 carton_wide.n.01_1))
+            (not (inside office_fruit.n.01_3 carton_wide.n.01_1))
+            (not (inside office_fruit.n.01_4 carton_wide.n.01_1))
+            (not (inside office_fruit.n.01_5 carton_wide.n.01_1))
+            (not (inside cup.n.01_1 carton_wide.n.01_1))
+            (not (inside cup.n.01_2 carton_wide.n.01_1))
+            (not (inside cup.n.01_3 carton_wide.n.01_1))
+            (not (inside laptop.n.01_1 carton_wide.n.01_1))
+            (not (inside laptop.n.01_2 carton_wide.n.01_1))
+            (not (inside laptop.n.01_3 carton_wide.n.01_1))
+        )
+    )
+)

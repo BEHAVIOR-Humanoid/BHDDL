@@ -1,0 +1,84 @@
+(define 
+    (problem pick_up_tool_from_table_to_box_0)
+    (:domain mujoco)
+
+    (:objects
+        steel_table.n.01_1 steel_table.n.01_2 steel_table.n.01_3 steel_table.n.01_4 steel_table.n.01_5 - steel_table.n.01
+        workbench.n.01_5 workbench.n.01_4 workbench.n.01_3 workbench.n.01_2 workbench.n.01_1 - workbench.n.01
+        tool_box.n.01_1 - tool_box.n.01
+        workshop_tool.n.01_1 - workshop_tool.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+    
+    (:init 
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (or
+                (and
+                    (ontop (level_2 front) workshop_tool.n.01_1 steel_table.n.01_1)
+                    (toward workshop_tool.n.01_1 random)
+                    (ontop (front) tool_box.n.01_1 workbench.n.01_5)
+                    (toward tool_box.n.01_1 east)
+                    (open tool_box.n.01_1)
+                    (nextto (front) agent.n.01_1 steel_table.n.01_1)
+                    (toward agent.n.01_1 steel_table.n.01_1)
+                )
+                (and
+                    (ontop (level_2 front) workshop_tool.n.01_1 steel_table.n.01_2)
+                    (toward workshop_tool.n.01_1 random)
+                    (ontop (front) tool_box.n.01_1 workbench.n.01_4)
+                    (toward tool_box.n.01_1 east)
+                    (open tool_box.n.01_1)
+                    (nextto (front) agent.n.01_1 steel_table.n.01_2)
+                    (toward agent.n.01_1 steel_table.n.01_2)
+                )
+                (and
+                    (ontop (level_2 front) workshop_tool.n.01_1 steel_table.n.01_3)
+                    (toward workshop_tool.n.01_1 random)
+                    (ontop (front) tool_box.n.01_1 workbench.n.01_3)
+                    (toward tool_box.n.01_1 east)
+                    (open tool_box.n.01_1)
+                    (nextto (front) agent.n.01_1 steel_table.n.01_3)
+                    (toward agent.n.01_1 steel_table.n.01_3)
+                )
+                (and
+                    (ontop (level_2 front) workshop_tool.n.01_1 steel_table.n.01_4)
+                    (toward workshop_tool.n.01_1 random)
+                    (ontop (front) tool_box.n.01_1 workbench.n.01_2)
+                    (toward tool_box.n.01_1 east)
+                    (open tool_box.n.01_1)
+                    (nextto (front) agent.n.01_1 steel_table.n.01_4)
+                    (toward agent.n.01_1 steel_table.n.01_4)
+                )
+                (and
+                    (ontop (level_2 front) workshop_tool.n.01_1 steel_table.n.01_5)
+                    (toward workshop_tool.n.01_1 random)
+                    (ontop (front) tool_box.n.01_1 workbench.n.01_1)
+                    (toward tool_box.n.01_1 east)
+                    (open tool_box.n.01_1)
+                    (nextto (front) agent.n.01_1 steel_table.n.01_5)
+                    (toward agent.n.01_1 steel_table.n.01_5)
+                )
+        )
+        (lighting fix)
+    )
+    
+    (:goal 
+        (seq
+
+            (nextto agent.n.01_1 workshop_tool.n.01_1)
+
+            (or
+                (pickupfrom workshop_tool.n.01_1 steel_table.n.01_1)
+                (pickupfrom workshop_tool.n.01_1 steel_table.n.01_2)
+                (pickupfrom workshop_tool.n.01_1 steel_table.n.01_3)
+                (pickupfrom workshop_tool.n.01_1 steel_table.n.01_4)
+                (pickupfrom workshop_tool.n.01_1 steel_table.n.01_5)
+            )
+
+            (nextto agent.n.01_1 tool_box.n.01_1)
+            
+            (inside workshop_tool.n.01_1 tool_box.n.01_1)
+        )
+    )
+)

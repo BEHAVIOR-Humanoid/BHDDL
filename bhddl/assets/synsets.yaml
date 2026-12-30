@@ -1,0 +1,1458 @@
+# The synset tree. Each entry: parent (null for the root), semantic_name, abstract: true for a
+# grouping that owns no asset folder. Parents are listed before children. Leaves are named after
+# their category. Rebuilt 2026-12-24 as a semantic tree: furniture / appliance / tableware /
+# food / ... instead of per-scene groups. Variant sets a task names (snack, office_trash, ...)
+# group the objects shown in turn across episodes.
+entity.n.01:
+  abstract: true
+physical_entity.n.01:
+  parent: entity.n.01
+  abstract: true
+object.n.01:
+  parent: physical_entity.n.01
+  abstract: true
+agent.n.01:
+  parent: object.n.01
+  semantic_name: humanoid robot
+architecture.n.01:
+  parent: object.n.01
+  semantic_name: room architecture
+  abstract: true
+floor.n.01:
+  parent: architecture.n.01
+  semantic_name: floor
+zone_marking.n.01:
+  parent: architecture.n.01
+  semantic_name: floor zone marking
+lawn.n.01:
+  parent: architecture.n.01
+  semantic_name: lawn
+door.n.01:
+  parent: architecture.n.01
+  abstract: true
+shutter.n.01:
+  parent: door.n.01
+  semantic_name: roller shutter
+double_door.n.01:
+  parent: door.n.01
+  semantic_name: glass door
+swing_door.n.01:
+  parent: door.n.01
+  semantic_name: swing door
+light_wooden_door.n.01:
+  parent: door.n.01
+  semantic_name: wooden door
+dark_wooden_door.n.01:
+  parent: door.n.01
+  semantic_name: wooden door
+wooden_french_door.n.01:
+  parent: door.n.01
+  semantic_name: double wooden door
+gate.n.01:
+  parent: door.n.01
+  semantic_name: warehouse gate
+wide_wooden_door.n.01:
+  parent: door.n.01
+black_metal_door.n.01:
+  parent: door.n.01
+garage_door.n.01:
+  parent: door.n.01
+furniture.n.01:
+  parent: object.n.01
+  semantic_name: furniture
+  abstract: true
+chair.n.01:
+  parent: furniture.n.01
+  semantic_name: chair
+  abstract: true
+mesh_office_chair.n.01:
+  parent: chair.n.01
+  semantic_name: office chair
+high_back_office_chair.n.01:
+  parent: chair.n.01
+  semantic_name: office chair
+leather_office_chair.n.01:
+  parent: chair.n.01
+  semantic_name: office chair
+stool.n.01:
+  parent: chair.n.01
+  semantic_name: tall stool
+beige_round_chair.n.01:
+  parent: chair.n.01
+  semantic_name: round chair
+red_round_chair.n.01:
+  parent: chair.n.01
+  semantic_name: round chair
+navy_round_chair.n.01:
+  parent: chair.n.01
+  semantic_name: round chair
+wooden_bar_stool.n.01:
+  parent: chair.n.01
+  semantic_name: bar stool
+metal_bar_stool.n.01:
+  parent: chair.n.01
+  semantic_name: bar stool
+woven_armchair.n.01:
+  parent: chair.n.01
+plywood_dining_chair.n.01:
+  parent: chair.n.01
+simple_chair.n.01:
+  parent: chair.n.01
+table.n.01:
+  parent: furniture.n.01
+  semantic_name: table
+  abstract: true
+coffee_table.n.01:
+  parent: table.n.01
+  semantic_name: coffee table
+wooden_desk.n.01:
+  parent: table.n.01
+  semantic_name: desk
+conference_table.n.01:
+  parent: table.n.01
+  semantic_name: conference table
+square_white_table.n.01:
+  parent: table.n.01
+  semantic_name: square white table
+long_white_table.n.01:
+  parent: table.n.01
+  semantic_name: long white table
+steel_table.n.01:
+  parent: table.n.01
+  semantic_name: steel work table
+workbench.n.01:
+  parent: table.n.01
+  semantic_name: workbench
+square_dining_table.n.01:
+  parent: table.n.01
+  semantic_name: square dining table
+long_dining_table.n.01:
+  parent: table.n.01
+  semantic_name: long dining table
+rectangular_dining_table.n.01:
+  parent: table.n.01
+  semantic_name: rectangular dining table
+round_wooden_table.n.01:
+  parent: table.n.01
+walnut_dining_table.n.01:
+  parent: table.n.01
+low_wooden_table.n.01:
+  parent: table.n.01
+wooden_drum_table.n.01:
+  parent: table.n.01
+counter.n.01:
+  parent: furniture.n.01
+  semantic_name: counter and island
+  abstract: true
+reception_counter.n.01:
+  parent: counter.n.01
+  semantic_name: reception counter
+bar_counter.n.01:
+  parent: counter.n.01
+  semantic_name: bar counter
+reception_desk.n.01:
+  parent: counter.n.01
+  semantic_name: reception desk
+kitchen_island.n.01:
+  parent: counter.n.01
+  semantic_name: kitchen island
+white_kitchen_island.n.01:
+  parent: counter.n.01
+checkout_counter.n.01:
+  parent: counter.n.01
+  semantic_name: checkout counter
+self_checkout_counter.n.01:
+  parent: counter.n.01
+  semantic_name: self-checkout counter
+bar_ice_bin.n.01:
+  parent: counter.n.01
+  semantic_name: bar ice bin unit
+produce_island.n.01:
+  parent: counter.n.01
+  semantic_name: produce island
+sofa.n.01:
+  parent: furniture.n.01
+  semantic_name: sofa
+  abstract: true
+tufted_sofa.n.01:
+  parent: sofa.n.01
+  semantic_name: sofa
+round_sofa.n.01:
+  parent: sofa.n.01
+  semantic_name: round sofa
+round_ottoman.n.01:
+  parent: sofa.n.01
+  semantic_name: round ottoman
+booth_bench.n.01:
+  parent: sofa.n.01
+  semantic_name: booth bench
+beige_sofa.n.01:
+  parent: sofa.n.01
+beige_armchair.n.01:
+  parent: sofa.n.01
+cabinet.n.01:
+  parent: furniture.n.01
+  semantic_name: cabinet
+  abstract: true
+office_cabinet.n.01:
+  parent: cabinet.n.01
+  semantic_name: office cabinet
+small_cabinet.n.01:
+  parent: cabinet.n.01
+  semantic_name: small cabinet
+storage_cabinet.n.01:
+  parent: cabinet.n.01
+  semantic_name: storage cabinet
+tall_storage_cabinet.n.01:
+  parent: cabinet.n.01
+  semantic_name: tall storage cabinet
+file_cabinet.n.01:
+  parent: cabinet.n.01
+  semantic_name: filing cabinet
+kitchen_cabinet_column.n.01:
+  parent: cabinet.n.01
+kitchen_cabinet_run.n.01:
+  parent: cabinet.n.01
+shoe_cabinet.n.01:
+  parent: cabinet.n.01
+wooden_shoe_rack.n.01:
+  parent: cabinet.n.01
+  semantic_name: shoe rack
+tv_stand.n.01:
+  parent: cabinet.n.01
+shelf.n.01:
+  parent: furniture.n.01
+  semantic_name: shelf
+  abstract: true
+ladder_shelf.n.01:
+  parent: shelf.n.01
+  semantic_name: pigeonhole shelf
+black_metal_shelving.n.01:
+  parent: shelf.n.01
+  semantic_name: pigeonhole shelf
+overhead_pipe_rack.n.01:
+  parent: shelf.n.01
+  semantic_name: wall shelf
+overhead_shelf.n.01:
+  parent: shelf.n.01
+  semantic_name: overhead shelf
+wine_wall.n.01:
+  parent: shelf.n.01
+  semantic_name: wine rack shelf
+aisle_shelf.n.01:
+  parent: shelf.n.01
+  semantic_name: aisle shelf
+end_shelf.n.01:
+  parent: shelf.n.01
+  semantic_name: end-cap shelf
+short_shelf.n.01:
+  parent: shelf.n.01
+  semantic_name: grocery shelf
+wall_shelf.n.01:
+  parent: shelf.n.01
+  semantic_name: storage shelf
+wide_shelf.n.01:
+  parent: shelf.n.01
+  semantic_name: produce shelf
+stainless_kitchen_shelf.n.01:
+  parent: shelf.n.01
+  semantic_name: kitchen shelf
+kitchen_wall_shelf.n.01:
+  parent: shelf.n.01
+  semantic_name: kitchen wall shelf
+narrow_steel_shelf.n.01:
+  parent: shelf.n.01
+  semantic_name: kitchen shelf
+storage_shelf.n.01:
+  parent: shelf.n.01
+wavy_wall_shelf.n.01:
+  parent: shelf.n.01
+tall_ladder_shelf.n.01:
+  parent: shelf.n.01
+wire_shelving_unit.n.01:
+  parent: shelf.n.01
+pallet_rack.n.01:
+  parent: shelf.n.01
+  abstract: true
+tall_pallet_rack.n.01:
+  parent: pallet_rack.n.01
+  semantic_name: tall pallet racking
+steel_shelving_unit.n.01:
+  parent: pallet_rack.n.01
+  semantic_name: pallet rack bay
+bed.n.01:
+  parent: furniture.n.01
+baby_bed.n.01:
+  parent: furniture.n.01
+mattress.n.01:
+  parent: furniture.n.01
+booth_partition.n.01:
+  parent: furniture.n.01
+  semantic_name: booth divider
+black_floor_lamp.n.01:
+  parent: furniture.n.01
+appliance.n.01:
+  parent: object.n.01
+  semantic_name: appliance
+  abstract: true
+coffee_machine.n.01:
+  parent: appliance.n.01
+  semantic_name: coffee machine
+dishwasher.n.01:
+  parent: appliance.n.01
+  semantic_name: dishwasher
+kitchen_dishwasher.n.01:
+  parent: appliance.n.01
+  semantic_name: dishwasher
+microwave.n.01:
+  parent: appliance.n.01
+  semantic_name: microwave
+toaster.n.01:
+  parent: appliance.n.01
+washer.n.01:
+  parent: appliance.n.01
+dryer.n.01:
+  parent: appliance.n.01
+water_dispenser.n.01:
+  parent: appliance.n.01
+  semantic_name: water dispenser
+water_cooler.n.01:
+  parent: appliance.n.01
+  semantic_name: water dispenser
+printer.n.01:
+  parent: appliance.n.01
+  semantic_name: office printer
+oven.n.01:
+  parent: appliance.n.01
+  semantic_name: oven
+beer_tower.n.01:
+  parent: appliance.n.01
+  semantic_name: beer tap
+stove.n.01:
+  parent: appliance.n.01
+  semantic_name: stove
+  abstract: true
+griddle_range_line.n.01:
+  parent: stove.n.01
+  semantic_name: griddle range
+gas_cooking_range.n.01:
+  parent: stove.n.01
+  semantic_name: cooking range
+electric_range.n.01:
+  parent: stove.n.01
+bbq_stove.n.01:
+  parent: stove.n.01
+refrigerator.n.01:
+  parent: appliance.n.01
+  semantic_name: refrigerator
+  abstract: true
+french_door_refrigerator.n.01:
+  parent: refrigerator.n.01
+  semantic_name: refrigerator
+glass_door_display_fridge.n.01:
+  parent: refrigerator.n.01
+  semantic_name: refrigerator
+commercial_refrigerator.n.01:
+  parent: refrigerator.n.01
+  semantic_name: refrigerator
+chest_freezer.n.01:
+  parent: refrigerator.n.01
+  semantic_name: chest freezer
+cold_case.n.01:
+  parent: refrigerator.n.01
+  semantic_name: unit cooler
+freezer_wall.n.01:
+  parent: refrigerator.n.01
+  semantic_name: freezer wall case
+fixture.n.01:
+  parent: object.n.01
+  semantic_name: bathroom and plumbing fixture
+  abstract: true
+sink.n.01:
+  parent: fixture.n.01
+  semantic_name: sink
+  abstract: true
+kitchen_sink.n.01:
+  parent: sink.n.01
+  semantic_name: kitchen sink
+double_basin_kitchen_sink.n.01:
+  parent: sink.n.01
+  semantic_name: kitchen sink
+trough_sink.n.01:
+  parent: sink.n.01
+  semantic_name: trough sink
+single_bathroom_vanity.n.01:
+  parent: sink.n.01
+  semantic_name: bathroom sink
+double_bathroom_vanity.n.01:
+  parent: sink.n.01
+bar_sink.n.01:
+  parent: sink.n.01
+  semantic_name: bar sink unit
+toilet.n.01:
+  parent: fixture.n.01
+  semantic_name: toilet
+  abstract: true
+one_piece_toilet.n.01:
+  parent: toilet.n.01
+  semantic_name: toilet
+two_piece_toilet.n.01:
+  parent: toilet.n.01
+  semantic_name: toilet
+urinal.n.01:
+  parent: fixture.n.01
+  semantic_name: urinal
+bathtub.n.01:
+  parent: fixture.n.01
+shower_head.n.01:
+  parent: fixture.n.01
+soap_dispenser.n.01:
+  parent: fixture.n.01
+  semantic_name: soap dispenser
+paper_towel_holder.n.01:
+  parent: fixture.n.01
+  semantic_name: paper towel holder
+equipment.n.01:
+  parent: object.n.01
+  semantic_name: warehouse equipment
+  abstract: true
+conveyor.n.01:
+  parent: equipment.n.01
+  semantic_name: conveyor belt
+platform_scale.n.01:
+  parent: equipment.n.01
+  semantic_name: platform scale
+wooden_pallet.n.01:
+  parent: equipment.n.01
+  semantic_name: wooden pallet
+container.n.01:
+  parent: object.n.01
+  abstract: true
+paper_bag.n.01:
+  parent: container.n.01
+  semantic_name: paper grocery bag
+carton.n.01:
+  parent: container.n.01
+  semantic_name: box of groceries
+carton_cube.n.01:
+  parent: container.n.01
+  semantic_name: cube cardboard box
+carton_half.n.01:
+  parent: container.n.01
+  semantic_name: small cardboard box
+carton_wide.n.01:
+  parent: container.n.01
+  semantic_name: large cardboard box
+shopping_basket.n.01:
+  parent: container.n.01
+  semantic_name: shopping basket
+orange_bucket.n.01:
+  parent: container.n.01
+laundry_basket.n.01:
+  parent: container.n.01
+toy_bin.n.01:
+  parent: container.n.01
+  semantic_name: toy box
+meal_box.n.01:
+  parent: container.n.01
+  semantic_name: meal box
+water_jug.n.01:
+  parent: container.n.01
+  semantic_name: water jug
+tool_box.n.01:
+  parent: container.n.01
+  semantic_name: tool box
+mesh_pen_holder.n.01:
+  parent: container.n.01
+  semantic_name: pen holder
+mailbox.n.01:
+  parent: container.n.01
+parcel.n.01:
+  parent: container.n.01
+  abstract: true
+cardboard_box.n.01:
+  parent: parcel.n.01
+  semantic_name: cardboard box
+courier_bag.n.01:
+  parent: parcel.n.01
+  semantic_name: courier bag
+sealed_carton.n.01:
+  parent: parcel.n.01
+  abstract: true
+sealed_carton_cube.n.01:
+  parent: sealed_carton.n.01
+  semantic_name: cube cardboard box
+sealed_carton_half.n.01:
+  parent: sealed_carton.n.01
+  semantic_name: small cardboard box
+sealed_carton_small.n.01:
+  parent: sealed_carton.n.01
+  semantic_name: small cube cardboard box
+sealed_carton_wide.n.01:
+  parent: sealed_carton.n.01
+  semantic_name: large cardboard box
+box.n.01:
+  parent: container.n.01
+  abstract: true
+black_storage_case.n.01:
+  parent: box.n.01
+gray_plastic_bin.n.01:
+  parent: box.n.01
+yellow_plastic_bin.n.01:
+  parent: box.n.01
+red_plastic_bin.n.01:
+  parent: box.n.01
+blue_plastic_bin.n.01:
+  parent: box.n.01
+bag.n.01:
+  parent: container.n.01
+  abstract: true
+canvas_grocery_bag.n.01:
+  parent: bag.n.01
+black_grocery_bag.n.01:
+  parent: bag.n.01
+crate.n.01:
+  parent: container.n.01
+  abstract: true
+pallet_of_boxes.n.01:
+  parent: crate.n.01
+  semantic_name: pallet of boxes
+strapped_pallet_stack.n.01:
+  parent: crate.n.01
+  semantic_name: stacked pallet load
+crate_pile.n.01:
+  parent: crate.n.01
+  semantic_name: block of stacked crates
+vase.n.01:
+  parent: container.n.01
+  semantic_name: vase
+  abstract: true
+flower_vase.n.01:
+  parent: vase.n.01
+glass_vase.n.01:
+  parent: vase.n.01
+  semantic_name: glass vase
+ceramic_vase.n.01:
+  parent: vase.n.01
+  semantic_name: blue and white ceramic vase
+brown_vase.n.01:
+  parent: vase.n.01
+  semantic_name: brown vase
+trash_can.n.01:
+  parent: container.n.01
+  semantic_name: trash can
+  abstract: true
+green_trash_bin.n.01:
+  parent: trash_can.n.01
+  semantic_name: green trash bin
+pedal_trash_bin.n.01:
+  parent: trash_can.n.01
+  semantic_name: pedal trash bin
+mesh_waste_basket.n.01:
+  parent: trash_can.n.01
+  semantic_name: trash can
+blue_recycling_bin.n.01:
+  parent: trash_can.n.01
+  semantic_name: blue trash bin
+outdoor_trash_can.n.01:
+  parent: trash_can.n.01
+leach_bin.n.01:
+  parent: trash_can.n.01
+  semantic_name: leach_bin
+cart.n.01:
+  parent: container.n.01
+  semantic_name: cart and trolley
+  abstract: true
+shopping_cart.n.01:
+  parent: cart.n.01
+  semantic_name: shopping cart
+platform_cart.n.01:
+  parent: cart.n.01
+  semantic_name: platform trolley
+pallet_jack.n.01:
+  parent: cart.n.01
+  semantic_name: pallet jack
+janitor_cart.n.01:
+  parent: cart.n.01
+  semantic_name: janitor cart
+service_trolley.n.01:
+  parent: cart.n.01
+  semantic_name: service trolley
+handcart.n.01:
+  parent: cart.n.01
+  semantic_name: flat-deck handcart
+hand_truck.n.01:
+  parent: cart.n.01
+  semantic_name: hand truck
+vehicle.n.01:
+  parent: container.n.01
+  semantic_name: vehicle
+  abstract: true
+car.n.01:
+  parent: vehicle.n.01
+  semantic_name: car
+truck.n.01:
+  parent: vehicle.n.01
+  semantic_name: box truck
+forklift.n.01:
+  parent: vehicle.n.01
+  semantic_name: forklift
+tableware.n.01:
+  parent: object.n.01
+  abstract: true
+dinnerware.n.01:
+  parent: tableware.n.01
+  semantic_name: plates, bowls and trays
+  abstract: true
+plate.n.01:
+  parent: dinnerware.n.01
+  abstract: true
+deep_blue_plate.n.01:
+  parent: plate.n.01
+  semantic_name: deep dinner plate
+toast_plate.n.01:
+  parent: plate.n.01
+  semantic_name: large black plate
+black_dinner_plate.n.01:
+  parent: plate.n.01
+  semantic_name: black dinner plate
+white_dinner_plate.n.01:
+  parent: plate.n.01
+  semantic_name: white dinner plate
+dish.n.01:
+  parent: dinnerware.n.01
+  abstract: true
+plated_salmon.n.01:
+  parent: dish.n.01
+  semantic_name: plated main course
+bowl_of_stew.n.01:
+  parent: dish.n.01
+  semantic_name: bowl of stew
+plate_of_salad.n.01:
+  parent: dish.n.01
+  semantic_name: plate of salad
+gray_soup_plate.n.01:
+  parent: dinnerware.n.01
+small_rimmed_plate.n.01:
+  parent: dinnerware.n.01
+white_bowl.n.01:
+  parent: dinnerware.n.01
+plate_stand.n.01:
+  parent: dinnerware.n.01
+tray.n.01:
+  parent: tableware.n.01
+  abstract: true
+small_wooden_tray.n.01:
+  parent: tray.n.01
+  semantic_name: serving tray
+wooden_serving_tray.n.01:
+  parent: tray.n.01
+  semantic_name: serving tray
+long_wooden_tray.n.01:
+  parent: tray.n.01
+  semantic_name: serving tray
+white_serving_tray.n.01:
+  parent: tray.n.01
+  semantic_name: serving tray
+serving_tray.n.01:
+  parent: tray.n.01
+  abstract: true
+black_rectangular_tray.n.01:
+  parent: serving_tray.n.01
+  semantic_name: serving tray
+black_round_tray.n.01:
+  parent: serving_tray.n.01
+  semantic_name: serving tray
+drinkware.n.01:
+  parent: tableware.n.01
+  semantic_name: cups and glasses
+  abstract: true
+glassware.n.01:
+  parent: drinkware.n.01
+  abstract: true
+drinking_glass.n.01:
+  parent: glassware.n.01
+  abstract: true
+beer_mug.n.01:
+  parent: drinking_glass.n.01
+  semantic_name: beer mug
+highball_glass.n.01:
+  parent: drinking_glass.n.01
+  semantic_name: highball glass
+pint_glass.n.01:
+  parent: drinking_glass.n.01
+  semantic_name: pint glass
+glass_tumbler.n.01:
+  parent: drinking_glass.n.01
+  semantic_name: glass tumbler
+water_glass.n.01:
+  parent: drinking_glass.n.01
+  semantic_name: water glass
+short_rocks_glass.n.01:
+  parent: drinking_glass.n.01
+  semantic_name: rocks glass
+stemware.n.01:
+  parent: glassware.n.01
+  abstract: true
+red_wine_glass.n.01:
+  parent: stemware.n.01
+  semantic_name: red wine glass
+champagne_flute.n.01:
+  parent: stemware.n.01
+  semantic_name: champagne flute
+wine_goblet.n.01:
+  parent: stemware.n.01
+  semantic_name: wine goblet
+martini_glass.n.01:
+  parent: stemware.n.01
+  semantic_name: martini glass
+white_wine_glass.n.01:
+  parent: stemware.n.01
+  semantic_name: stemmed glass
+cup.n.01:
+  parent: drinkware.n.01
+  abstract: true
+blue_mug.n.01:
+  parent: cup.n.01
+  semantic_name: blue mug
+green_mug.n.01:
+  parent: cup.n.01
+  semantic_name: green mug
+black_mug.n.01:
+  parent: cup.n.01
+  semantic_name: black mug
+rocks_glass.n.01:
+  parent: drinkware.n.01
+tall_glass.n.01:
+  parent: drinkware.n.01
+coupe_glass.n.01:
+  parent: drinkware.n.01
+utensil.n.01:
+  parent: tableware.n.01
+  semantic_name: kitchen and bar utensil
+  abstract: true
+cocktail_shaker.n.01:
+  parent: utensil.n.01
+  semantic_name: cocktail shaker
+cocktail_shaker_lid.n.01:
+  parent: utensil.n.01
+  semantic_name: cocktail shaker lid
+double_jigger.n.01:
+  parent: utensil.n.01
+  semantic_name: double jigger
+bar_spoon.n.01:
+  parent: utensil.n.01
+  semantic_name: bar spoon
+soup_spoon.n.01:
+  parent: utensil.n.01
+  semantic_name: ladle
+spatula.n.01:
+  parent: utensil.n.01
+  semantic_name: spatula
+slotted_spatula.n.01:
+  parent: utensil.n.01
+knife.n.01:
+  parent: utensil.n.01
+  semantic_name: knife
+ice_scoop.n.01:
+  parent: utensil.n.01
+  semantic_name: ice scoop
+bottle_opener.n.01:
+  parent: utensil.n.01
+  semantic_name: bottle opener
+tamper.n.01:
+  parent: utensil.n.01
+  semantic_name: espresso tamper
+portafilter.n.01:
+  parent: utensil.n.01
+  semantic_name: portafilter
+cookware.n.01:
+  parent: object.n.01
+  semantic_name: cookware
+  abstract: true
+pot.n.01:
+  parent: cookware.n.01
+  semantic_name: cooking pot
+pot_lid.n.01:
+  parent: cookware.n.01
+  semantic_name: pot lid
+black_stock_pot.n.01:
+  parent: cookware.n.01
+black_pot_lid.n.01:
+  parent: cookware.n.01
+wooden_cutting_board.n.01:
+  parent: cookware.n.01
+  semantic_name: wooden cutting board
+white_cutting_board.n.01:
+  parent: cookware.n.01
+  semantic_name: white cutting board
+pan.n.01:
+  parent: cookware.n.01
+  abstract: true
+frying_pan.n.01:
+  parent: pan.n.01
+pizza_pan.n.01:
+  parent: pan.n.01
+food.n.01:
+  parent: object.n.01
+  abstract: true
+grocery.n.01:
+  parent: food.n.01
+  abstract: true
+produce.n.01:
+  parent: grocery.n.01
+  abstract: true
+avocado.n.01:
+  parent: produce.n.01
+  semantic_name: avocado
+tomato.n.01:
+  parent: produce.n.01
+  semantic_name: tomato
+potato.n.01:
+  parent: produce.n.01
+  semantic_name: potato
+pineapple.n.01:
+  parent: produce.n.01
+  semantic_name: pineapple
+office_fruit.n.01:
+  parent: produce.n.01
+  semantic_name: fruit on the office desk
+  abstract: true
+apple.n.01:
+  parent: office_fruit.n.01
+  semantic_name: apple
+orange.n.01:
+  parent: office_fruit.n.01
+  semantic_name: orange
+banana.n.01:
+  parent: office_fruit.n.01
+  semantic_name: banana
+packaged_good.n.01:
+  parent: grocery.n.01
+  abstract: true
+boxed_drink.n.01:
+  parent: packaged_good.n.01
+  semantic_name: box of milk
+bagged_food.n.01:
+  parent: packaged_good.n.01
+  abstract: true
+bag_of_romaine_lettuce.n.01:
+  parent: bagged_food.n.01
+  semantic_name: bag of romaine lettuce
+snack.n.01:
+  parent: bagged_food.n.01
+  semantic_name: snack pack
+  abstract: true
+bag_of_ground_coffee.n.01:
+  parent: snack.n.01
+  semantic_name: bag of ground coffee
+pack_of_chocolate_chip_cookies.n.01:
+  parent: snack.n.01
+  semantic_name: pack of chocolate chip cookies
+carton_of_cheese_crackers.n.01:
+  parent: snack.n.01
+  semantic_name: bag of cheese crackers
+boxed_food.n.01:
+  parent: packaged_good.n.01
+  abstract: true
+box_of_honey_oat_cereal.n.01:
+  parent: boxed_food.n.01
+  semantic_name: box of honey oat cereal
+box_of_penne_pasta.n.01:
+  parent: boxed_food.n.01
+  semantic_name: box of penne pasta
+box_of_crackers.n.01:
+  parent: boxed_food.n.01
+  semantic_name: box of crackers
+box_of_instant_oatmeal.n.01:
+  parent: boxed_food.n.01
+  semantic_name: box of instant oatmeal
+box_of_fruit_ring_cereal.n.01:
+  parent: boxed_food.n.01
+  semantic_name: box of fruit ring cereal
+bottled_drink.n.01:
+  parent: packaged_good.n.01
+  abstract: true
+bottle_of_lemonade.n.01:
+  parent: bottled_drink.n.01
+  semantic_name: bottle of lemonade
+bottle_of_iced_tea.n.01:
+  parent: bottled_drink.n.01
+  semantic_name: bottle of iced tea
+bottle_of_water.n.01:
+  parent: bottled_drink.n.01
+  semantic_name: bottle of water
+bottle_of_iced_coffee.n.01:
+  parent: bottled_drink.n.01
+  semantic_name: bottle of iced coffee
+can_of_lemon_lime_soda.n.01:
+  parent: bottled_drink.n.01
+  semantic_name: can of sprite
+can_of_cola.n.01:
+  parent: bottled_drink.n.01
+  semantic_name: can of coca cola
+vegetable.n.01:
+  parent: food.n.01
+  semantic_name: whole vegetable for cutting
+  abstract: true
+cucumber.n.01:
+  parent: vegetable.n.01
+  semantic_name: cucumber
+eggplant.n.01:
+  parent: vegetable.n.01
+  semantic_name: eggplant
+onion.n.01:
+  parent: vegetable.n.01
+  semantic_name: onion
+cuttable_tomato.n.01:
+  parent: vegetable.n.01
+  semantic_name: tomato
+vegetable_piece.n.01:
+  parent: food.n.01
+  semantic_name: cut vegetable piece
+  abstract: true
+vegetable_half.n.01:
+  parent: vegetable_piece.n.01
+  semantic_name: vegetable half
+  abstract: true
+onion_a.n.01:
+  parent: vegetable_half.n.01
+  semantic_name: half onion
+onion_b.n.01:
+  parent: vegetable_half.n.01
+  semantic_name: half onion
+cuttable_tomato_a.n.01:
+  parent: vegetable_half.n.01
+  semantic_name: half tomato
+cuttable_tomato_b.n.01:
+  parent: vegetable_half.n.01
+  semantic_name: half tomato
+cucumber_a.n.01:
+  parent: vegetable_half.n.01
+  semantic_name: half cucumber
+cucumber_b.n.01:
+  parent: vegetable_half.n.01
+  semantic_name: half cucumber
+eggplant_a.n.01:
+  parent: vegetable_half.n.01
+  semantic_name: half eggplant
+eggplant_b.n.01:
+  parent: vegetable_half.n.01
+  semantic_name: half eggplant
+vegetable_piece_aa.n.01:
+  parent: vegetable_piece.n.01
+  abstract: true
+cucumber_aa.n.01:
+  parent: vegetable_piece_aa.n.01
+  semantic_name: quarter cucumber
+eggplant_aa.n.01:
+  parent: vegetable_piece_aa.n.01
+  semantic_name: quarter eggplant
+onion_aa.n.01:
+  parent: vegetable_piece_aa.n.01
+  semantic_name: quarter onion
+cuttable_tomato_aa.n.01:
+  parent: vegetable_piece_aa.n.01
+  semantic_name: quarter tomato
+vegetable_piece_ab.n.01:
+  parent: vegetable_piece.n.01
+  abstract: true
+cucumber_ab.n.01:
+  parent: vegetable_piece_ab.n.01
+  semantic_name: quarter cucumber
+eggplant_ab.n.01:
+  parent: vegetable_piece_ab.n.01
+  semantic_name: quarter eggplant
+onion_ab.n.01:
+  parent: vegetable_piece_ab.n.01
+  semantic_name: quarter onion
+cuttable_tomato_ab.n.01:
+  parent: vegetable_piece_ab.n.01
+  semantic_name: quarter tomato
+vegetable_piece_ba.n.01:
+  parent: vegetable_piece.n.01
+  abstract: true
+cucumber_ba.n.01:
+  parent: vegetable_piece_ba.n.01
+  semantic_name: quarter cucumber
+eggplant_ba.n.01:
+  parent: vegetable_piece_ba.n.01
+  semantic_name: quarter eggplant
+onion_ba.n.01:
+  parent: vegetable_piece_ba.n.01
+  semantic_name: quarter onion
+cuttable_tomato_ba.n.01:
+  parent: vegetable_piece_ba.n.01
+  semantic_name: quarter tomato
+vegetable_piece_bb.n.01:
+  parent: vegetable_piece.n.01
+  abstract: true
+cucumber_bb.n.01:
+  parent: vegetable_piece_bb.n.01
+  semantic_name: quarter cucumber
+eggplant_bb.n.01:
+  parent: vegetable_piece_bb.n.01
+  semantic_name: quarter eggplant
+onion_bb.n.01:
+  parent: vegetable_piece_bb.n.01
+  semantic_name: quarter onion
+cuttable_tomato_bb.n.01:
+  parent: vegetable_piece_bb.n.01
+  semantic_name: quarter tomato
+mango.n.01:
+  parent: food.n.01
+prepared_food.n.01:
+  parent: food.n.01
+  abstract: true
+pizza.n.01:
+  parent: prepared_food.n.01
+steak.n.01:
+  parent: prepared_food.n.01
+bread.n.01:
+  parent: prepared_food.n.01
+toast_bread.n.01:
+  parent: prepared_food.n.01
+  semantic_name: slice of bread
+burger_meat.n.01:
+  parent: prepared_food.n.01
+  semantic_name: burger patty
+cheese_slice.n.01:
+  parent: prepared_food.n.01
+  semantic_name: slice of cheese
+broth.n.01:
+  parent: food.n.01
+  abstract: true
+box_of_chicken_broth.n.01:
+  parent: broth.n.01
+  semantic_name: box of chicken broth
+box_of_beef_broth.n.01:
+  parent: broth.n.01
+  semantic_name: box of beef broth
+ice.n.01:
+  parent: food.n.01
+  abstract: true
+ice_cube.n.01:
+  parent: ice.n.01
+  semantic_name: ice cube
+drink.n.01:
+  parent: food.n.01
+  semantic_name: bottled drink
+  abstract: true
+bottle_of_red_wine.n.01:
+  parent: drink.n.01
+  semantic_name: bottle of red wine
+liquor_bottle.n.01:
+  parent: drink.n.01
+  abstract: true
+bottle_of_vodka.n.01:
+  parent: liquor_bottle.n.01
+  semantic_name: bottle of vodka
+bottle_of_gin.n.01:
+  parent: liquor_bottle.n.01
+  semantic_name: bottle of gin
+bottle_of_bourbon.n.01:
+  parent: liquor_bottle.n.01
+  semantic_name: bottle of bourbon
+bottle_of_rum.n.01:
+  parent: liquor_bottle.n.01
+  semantic_name: bottle of rum
+condiment.n.01:
+  parent: food.n.01
+  semantic_name: condiment and seasoning
+  abstract: true
+salt_shaker.n.01:
+  parent: condiment.n.01
+  semantic_name: salt mill
+pepper_shaker.n.01:
+  parent: condiment.n.01
+  semantic_name: pepper mill
+chocolate_syrup.n.01:
+  parent: condiment.n.01
+  semantic_name: chocolate syrup bottle
+seasoning.n.01:
+  parent: condiment.n.01
+  abstract: true
+oil_bottle.n.01:
+  parent: seasoning.n.01
+garlic_powder_jar.n.01:
+  parent: seasoning.n.01
+black_pepper_jar.n.01:
+  parent: seasoning.n.01
+smoked_paprika_jar.n.01:
+  parent: seasoning.n.01
+onion_powder_jar.n.01:
+  parent: seasoning.n.01
+cinnamon_jar.n.01:
+  parent: seasoning.n.01
+all_purpose_seasoning_jar.n.01:
+  parent: seasoning.n.01
+liquid.n.01:
+  parent: object.n.01
+  semantic_name: poured liquid body
+  abstract: true
+beef_broth_fill.n.01:
+  parent: liquid.n.01
+  semantic_name: beef broth
+beef_broth_stream.n.01:
+  parent: liquid.n.01
+  semantic_name: stream of beef broth
+beer_fill.n.01:
+  parent: liquid.n.01
+  semantic_name: beer
+beer_stream.n.01:
+  parent: liquid.n.01
+  semantic_name: stream of beer
+bourbon_fill.n.01:
+  parent: liquid.n.01
+  semantic_name: bourbon
+bourbon_stream.n.01:
+  parent: liquid.n.01
+  semantic_name: stream of bourbon
+chicken_broth_fill.n.01:
+  parent: liquid.n.01
+  semantic_name: chicken broth
+chicken_broth_stream.n.01:
+  parent: liquid.n.01
+  semantic_name: stream of chicken broth
+cocktail_fill.n.01:
+  parent: liquid.n.01
+  semantic_name: cocktail
+cocktail_stream.n.01:
+  parent: liquid.n.01
+  semantic_name: stream of cocktail
+coffee_fill.n.01:
+  parent: liquid.n.01
+  semantic_name: coffee
+coffee_stream.n.01:
+  parent: liquid.n.01
+  semantic_name: stream of coffee
+spirit_fill.n.01:
+  parent: liquid.n.01
+  semantic_name: clear spirit
+spirit_stream.n.01:
+  parent: liquid.n.01
+  semantic_name: stream of clear spirit
+wine_fill.n.01:
+  parent: liquid.n.01
+  semantic_name: red wine
+wine_stream.n.01:
+  parent: liquid.n.01
+  semantic_name: stream of red wine
+chocolate_syrup_drip.n.01:
+  parent: liquid.n.01
+  semantic_name: chocolate syrup
+dirt.n.01:
+  parent: object.n.01
+  semantic_name: dirt and stains
+  abstract: true
+dust.n.01:
+  parent: dirt.n.01
+  semantic_name: dust
+table_dust.n.01:
+  parent: dirt.n.01
+  semantic_name: dirt
+toilet_dirt.n.01:
+  parent: dirt.n.01
+  semantic_name: dirt
+plate_dust.n.01:
+  parent: dirt.n.01
+  semantic_name: dirt
+cheese_stain_trail.n.01:
+  parent: dirt.n.01
+  semantic_name: cheese smears
+stationery.n.01:
+  parent: object.n.01
+  abstract: true
+paper.n.01:
+  parent: stationery.n.01
+  semantic_name: stack of paper
+stapler.n.01:
+  parent: stationery.n.01
+  semantic_name: stapler
+laptop.n.01:
+  parent: stationery.n.01
+  semantic_name: laptop
+folder.n.01:
+  parent: stationery.n.01
+  abstract: true
+black_folder.n.01:
+  parent: folder.n.01
+  semantic_name: black folder
+red_folder.n.01:
+  parent: folder.n.01
+  semantic_name: red folder
+blue_folder.n.01:
+  parent: folder.n.01
+  semantic_name: blue folder
+green_folder.n.01:
+  parent: folder.n.01
+  semantic_name: green folder
+yellow_folder.n.01:
+  parent: folder.n.01
+  semantic_name: yellow folder
+pen.n.01:
+  parent: stationery.n.01
+  abstract: true
+white_pen.n.01:
+  parent: pen.n.01
+  semantic_name: pen
+red_pen.n.01:
+  parent: pen.n.01
+  semantic_name: pen
+navy_pen.n.01:
+  parent: pen.n.01
+  semantic_name: pen
+toy.n.01:
+  parent: object.n.01
+  semantic_name: toy
+  abstract: true
+house_toy.n.01:
+  parent: toy.n.01
+  abstract: true
+yellow_taxi_toy_car.n.01:
+  parent: house_toy.n.01
+  semantic_name: yellow toy car
+teddy_bear.n.01:
+  parent: house_toy.n.01
+  semantic_name: teddy bear
+building_block.n.01:
+  parent: house_toy.n.01
+  semantic_name: letter block
+toy_airplane.n.01:
+  parent: house_toy.n.01
+  semantic_name: toy airplane
+toy_rocket.n.01:
+  parent: house_toy.n.01
+  semantic_name: toy rocket
+toy_lion.n.01:
+  parent: house_toy.n.01
+  semantic_name: toy lion
+toy_giraffe.n.01:
+  parent: house_toy.n.01
+  semantic_name: toy giraffe
+toy_train.n.01:
+  parent: house_toy.n.01
+  semantic_name: toy train
+tool.n.01:
+  parent: object.n.01
+  semantic_name: tool
+  abstract: true
+claw_hammer.n.01:
+  parent: tool.n.01
+  semantic_name: hammer
+ball_peen_hammer.n.01:
+  parent: tool.n.01
+  semantic_name: hammer
+car_jack.n.01:
+  parent: tool.n.01
+screwdriver.n.01:
+  parent: tool.n.01
+workshop_tool.n.01:
+  parent: tool.n.01
+  semantic_name: workshop tool
+  abstract: true
+angle_grinder.n.01:
+  parent: workshop_tool.n.01
+  semantic_name: angle grinder
+drill_green.n.01:
+  parent: workshop_tool.n.01
+  semantic_name: green drill
+drill_yellow.n.01:
+  parent: workshop_tool.n.01
+  semantic_name: yellow drill
+flashlight.n.01:
+  parent: workshop_tool.n.01
+  semantic_name: flashlight
+wooden_hammer.n.01:
+  parent: workshop_tool.n.01
+  semantic_name: hammer
+monkey_wrench.n.01:
+  parent: workshop_tool.n.01
+  semantic_name: pipe wrench
+oil_can.n.01:
+  parent: workshop_tool.n.01
+  semantic_name: oil can
+tape_gun.n.01:
+  parent: workshop_tool.n.01
+  semantic_name: tape gun
+garden_tool.n.01:
+  parent: tool.n.01
+  semantic_name: garden tool
+  abstract: true
+leaf_rake.n.01:
+  parent: garden_tool.n.01
+snow_shovel.n.01:
+  parent: garden_tool.n.01
+poop_picker.n.01:
+  parent: garden_tool.n.01
+lawnmower.n.01:
+  parent: garden_tool.n.01
+car_part.n.01:
+  parent: object.n.01
+  semantic_name: car part
+  abstract: true
+tire.n.01:
+  parent: car_part.n.01
+lug_nut.n.01:
+  parent: car_part.n.01
+supply.n.01:
+  parent: object.n.01
+  abstract: true
+bubble_wrap.n.01:
+  parent: supply.n.01
+  semantic_name: bubble wrap parcel
+light_bulbs.n.01:
+  parent: supply.n.01
+tangled_cable.n.01:
+  parent: supply.n.01
+  semantic_name: tangled cable
+cleaning_supply.n.01:
+  parent: object.n.01
+  semantic_name: cleaning supply
+  abstract: true
+long_bottle_brush.n.01:
+  parent: cleaning_supply.n.01
+cup_brush.n.01:
+  parent: cleaning_supply.n.01
+toilet_brush.n.01:
+  parent: cleaning_supply.n.01
+  semantic_name: toilet brush
+table_wiper.n.01:
+  parent: cleaning_supply.n.01
+window_wiper.n.01:
+  parent: cleaning_supply.n.01
+spray.n.01:
+  parent: cleaning_supply.n.01
+dustpan.n.01:
+  parent: cleaning_supply.n.01
+  semantic_name: dustpan
+broom.n.01:
+  parent: cleaning_supply.n.01
+  semantic_name: broom
+hand_brush.n.01:
+  parent: cleaning_supply.n.01
+  semantic_name: hand brush
+robot_vacuum.n.01:
+  parent: cleaning_supply.n.01
+  semantic_name: robot vacuum
+vacuum.n.01:
+  parent: cleaning_supply.n.01
+detergent.n.01:
+  parent: cleaning_supply.n.01
+mop.n.01:
+  parent: cleaning_supply.n.01
+  semantic_name: mop
+dish_brush.n.01:
+  parent: cleaning_supply.n.01
+  semantic_name: dish brush
+towel.n.01:
+  parent: cleaning_supply.n.01
+  semantic_name: towel
+garbage.n.01:
+  parent: object.n.01
+  semantic_name: garbage
+  abstract: true
+office_trash.n.01:
+  parent: garbage.n.01
+  semantic_name: office trash
+  abstract: true
+crushed_water_bottle.n.01:
+  parent: office_trash.n.01
+  semantic_name: crushed water bottle
+fast_food_cup.n.01:
+  parent: office_trash.n.01
+  semantic_name: McDonald's cup
+paper_ball.n.01:
+  parent: office_trash.n.01
+  semantic_name: paper ball
+litter.n.01:
+  parent: garbage.n.01
+  abstract: true
+crumpled_paper_bag.n.01:
+  parent: litter.n.01
+egg_carton.n.01:
+  parent: litter.n.01
+wrapped_candy.n.01:
+  parent: litter.n.01
+can_of_tomato_soup.n.01:
+  parent: litter.n.01
+banana_peel.n.01:
+  parent: litter.n.01
+orange_peel.n.01:
+  parent: litter.n.01
+dog_poop.n.01:
+  parent: litter.n.01
+leaf.n.01:
+  parent: litter.n.01
+laundry.n.01:
+  parent: object.n.01
+  abstract: true
+hanger.n.01:
+  parent: laundry.n.01
+iron.n.01:
+  parent: laundry.n.01
+ironing_board.n.01:
+  parent: laundry.n.01
+decor.n.01:
+  parent: object.n.01
+  semantic_name: decoration
+  abstract: true
+potted_plant.n.01:
+  parent: decor.n.01
+bouquet.n.01:
+  parent: decor.n.01
+  semantic_name: bouquet
+flower_red_gerbera.n.01:
+  parent: decor.n.01
+  semantic_name: red gerbera
+flower_yellow_gerbera.n.01:
+  parent: decor.n.01
+  semantic_name: yellow gerbera
+flower_pink_lily.n.01:
+  parent: decor.n.01
+  semantic_name: pink lily
+flower_yellow_daisy.n.01:
+  parent: decor.n.01
+  semantic_name: yellow daisy
+shoe.n.01:
+  parent: object.n.01
+  abstract: true
+shoe_canvas_high_top_a.n.01:
+  parent: shoe.n.01
+  semantic_name: blue sneaker
+shoe_canvas_high_top_b.n.01:
+  parent: shoe.n.01
+  semantic_name: blue sneaker
+shoe_low_top_sneaker_a.n.01:
+  parent: shoe.n.01
+  semantic_name: beige sneaker
+shoe_low_top_sneaker_b.n.01:
+  parent: shoe.n.01
+  semantic_name: beige sneaker
+shoe_high_heel_a.n.01:
+  parent: shoe.n.01
+  semantic_name: high heel
+shoe_high_heel_b.n.01:
+  parent: shoe.n.01
+  semantic_name: high heel
+shoe_basketball_sneaker_a.n.01:
+  parent: shoe.n.01
+  semantic_name: basketball shoe
+shoe_basketball_sneaker_b.n.01:
+  parent: shoe.n.01
+  semantic_name: basketball shoe
+shoe_soccer_cleat_a.n.01:
+  parent: shoe.n.01
+  semantic_name: soccer cleat
+shoe_soccer_cleat_b.n.01:
+  parent: shoe.n.01
+  semantic_name: soccer cleat
+mail.n.01:
+  parent: object.n.01
+  abstract: true
+advertisement_envelope.n.01:
+  parent: mail.n.01
+plain_envelope.n.01:
+  parent: mail.n.01
+loan_offer_envelope.n.01:
+  parent: mail.n.01

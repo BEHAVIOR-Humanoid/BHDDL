@@ -1,0 +1,7 @@
+# Parameters of the `squeezable` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "squeezable").
+
+chocolate_syrup.n.01:
+  outlet_site: syrup_outlet
+  force_threshold_n: 22.0
+  release_fraction: 0.85

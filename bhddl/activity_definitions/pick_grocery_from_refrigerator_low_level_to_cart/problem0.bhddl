@@ -1,0 +1,63 @@
+(define
+    (problem pick_grocery_from_refrigerator_low_level_to_cart_0)
+    (:domain mujoco)
+
+    (:objects
+        glass_door_display_fridge.n.01_1 glass_door_display_fridge.n.01_2 glass_door_display_fridge.n.01_3 - glass_door_display_fridge.n.01
+        shopping_cart.n.01_1 - shopping_cart.n.01
+        packaged_good.n.01_1 - packaged_good.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (or
+            (and
+                (closed glass_door_display_fridge.n.01_1)
+                (ontop (level_3 front) packaged_good.n.01_1 glass_door_display_fridge.n.01_1)
+                (nextto (front) shopping_cart.n.01_1 glass_door_display_fridge.n.01_1)
+            )
+
+            (and
+                (closed glass_door_display_fridge.n.01_2)
+                (ontop (level_3 front) packaged_good.n.01_1 glass_door_display_fridge.n.01_2)
+                (nextto (front) shopping_cart.n.01_1 glass_door_display_fridge.n.01_2)
+            )
+
+            (and
+                (closed glass_door_display_fridge.n.01_3)
+                (ontop (level_3 front) packaged_good.n.01_1 glass_door_display_fridge.n.01_3)
+                (nextto (front) shopping_cart.n.01_1 glass_door_display_fridge.n.01_3)
+            )
+        )
+        (toward shopping_cart.n.01_1 west)
+        (infront packaged_good.n.01_1 shopping_cart.n.01_1)
+        (onfloor shopping_cart.n.01_1 floor.n.01_1)
+        (nextto (rear) agent.n.01_1 shopping_cart.n.01_1)
+        (toward agent.n.01_1 shopping_cart.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (grasped shopping_cart.n.01_1)
+
+            (nextto agent.n.01_1 packaged_good.n.01_1)
+
+            (or
+                (and (sampled glass_door_display_fridge.n.01_1) (open glass_door_display_fridge.n.01_1))
+                (and (sampled glass_door_display_fridge.n.01_2) (open glass_door_display_fridge.n.01_2))
+                (and (sampled glass_door_display_fridge.n.01_3) (open glass_door_display_fridge.n.01_3))
+            )
+
+            (or
+                (and (sampled glass_door_display_fridge.n.01_1) (pickupfrom packaged_good.n.01_1 glass_door_display_fridge.n.01_1))
+                (and (sampled glass_door_display_fridge.n.01_2) (pickupfrom packaged_good.n.01_1 glass_door_display_fridge.n.01_2))
+                (and (sampled glass_door_display_fridge.n.01_3) (pickupfrom packaged_good.n.01_1 glass_door_display_fridge.n.01_3))
+            )
+
+            (inside packaged_good.n.01_1 shopping_cart.n.01_1)
+        )
+    )
+)

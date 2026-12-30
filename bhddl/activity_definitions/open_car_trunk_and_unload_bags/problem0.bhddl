@@ -1,0 +1,54 @@
+(define
+    (problem open_car_trunk_and_unload_bags_0)
+    (:domain mujoco)
+
+    (:objects
+        car.n.01_1 - car.n.01
+        canvas_grocery_bag.n.01_1 - canvas_grocery_bag.n.01
+        black_grocery_bag.n.01_1 - black_grocery_bag.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (closed car.n.01_1)
+
+        (inside (front) canvas_grocery_bag.n.01_1 car.n.01_1)
+        (inside (rear) black_grocery_bag.n.01_1 car.n.01_1)
+
+        (nextto (left) agent.n.01_1 car.n.01_1)
+        (toward agent.n.01_1 car.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (open car.n.01_1)
+
+            (or
+                (and
+                    (onfloor canvas_grocery_bag.n.01_1 floor.n.01_1)
+                    (release agent.n.01_1 canvas_grocery_bag.n.01_1)
+                )
+                (and
+                    (onfloor black_grocery_bag.n.01_1 floor.n.01_1)
+                    (release agent.n.01_1 black_grocery_bag.n.01_1)
+                )
+            )
+
+            (and
+                (onfloor canvas_grocery_bag.n.01_1 floor.n.01_1)
+                (release agent.n.01_1 canvas_grocery_bag.n.01_1)
+                (onfloor black_grocery_bag.n.01_1 floor.n.01_1)
+                (release agent.n.01_1 black_grocery_bag.n.01_1)
+            )
+
+            (and
+                (closed car.n.01_1)
+                (onfloor canvas_grocery_bag.n.01_1 floor.n.01_1)
+                (onfloor black_grocery_bag.n.01_1 floor.n.01_1)
+            )
+        )
+    )
+)

@@ -1,0 +1,24 @@
+# Parameters of the `dusty` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "dusty").
+
+plate_dust.n.01:
+  cluster_radius_m: 0.03
+  normal_offset_m: 0.002
+  remaining_threshold: 0.05
+  min_headroom_m: 0.04
+dust.n.01:
+  cluster_radius_m: 0.15
+  normal_offset_m: 0.002
+  remaining_threshold: 0.05
+toilet_dirt.n.01:
+  cluster_radius_m: 0.03
+  normal_offset_m: 0.002
+  remaining_threshold: 0.05
+  min_headroom_m: 0.04
+  conform: true
+  max_rise_m: 0.09
+  wipe_margin_m: 0.03
+table_dust.n.01:
+  cluster_radius_m: 0.07
+  normal_offset_m: 0.002
+  remaining_threshold: 0.05

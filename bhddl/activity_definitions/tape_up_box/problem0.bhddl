@@ -1,0 +1,304 @@
+(define 
+    (problem tape_up_box_0)
+    (:domain mujoco)
+
+    (:objects
+        steel_table.n.01_1 steel_table.n.01_2 steel_table.n.01_3 steel_table.n.01_4 steel_table.n.01_5 - steel_table.n.01
+        tape_gun.n.01_1 - tape_gun.n.01
+        carton_cube.n.01_1 - carton_cube.n.01
+        carton_half.n.01_1 - carton_half.n.01
+        carton_wide.n.01_1 - carton_wide.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init 
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (or
+            (or
+                (and
+                    (nextto (front) agent.n.01_1 steel_table.n.01_1)
+                    (toward agent.n.01_1 steel_table.n.01_1)
+                    (ontop (level_2 front left) tape_gun.n.01_1 steel_table.n.01_1)
+                    (toward tape_gun.n.01_1 west)
+                    (or
+                        (and
+                            (ontop (level_2 front right) carton_cube.n.01_1 steel_table.n.01_1)
+                            (open carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 front right) carton_half.n.01_1 steel_table.n.01_1)
+                            (open carton_half.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 front right) carton_wide.n.01_1 steel_table.n.01_1)
+                            (open carton_wide.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                        )
+                    )
+                )
+                (and
+                    (nextto (front) agent.n.01_1 steel_table.n.01_2)
+                    (toward agent.n.01_1 steel_table.n.01_2)
+                    (ontop (level_2 front left) tape_gun.n.01_1 steel_table.n.01_2)
+                    (toward tape_gun.n.01_1 west)
+                    (or
+                        (and
+                            (ontop (level_2 front right) carton_cube.n.01_1 steel_table.n.01_2)
+                            (open carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 front right) carton_half.n.01_1 steel_table.n.01_2)
+                            (open carton_half.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 front right) carton_wide.n.01_1 steel_table.n.01_2)
+                            (open carton_wide.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                        )
+                    )
+                )
+                (and
+                    (nextto (front) agent.n.01_1 steel_table.n.01_3)
+                    (toward agent.n.01_1 steel_table.n.01_3)
+                    (ontop (level_2 front left) tape_gun.n.01_1 steel_table.n.01_3)
+                    (toward tape_gun.n.01_1 west)
+                    (or
+                        (and
+                            (ontop (level_2 front right) carton_cube.n.01_1 steel_table.n.01_3)
+                            (open carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 front right) carton_half.n.01_1 steel_table.n.01_3)
+                            (open carton_half.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 front right) carton_wide.n.01_1 steel_table.n.01_3)
+                            (open carton_wide.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                        )
+                    )
+                )
+                (and
+                    (nextto (front) agent.n.01_1 steel_table.n.01_4)
+                    (toward agent.n.01_1 steel_table.n.01_4)
+                    (ontop (level_2 front left) tape_gun.n.01_1 steel_table.n.01_4)
+                    (toward tape_gun.n.01_1 west)
+                    (or
+                        (and
+                            (ontop (level_2 front right) carton_cube.n.01_1 steel_table.n.01_4)
+                            (open carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 front right) carton_half.n.01_1 steel_table.n.01_4)
+                            (open carton_half.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 front right) carton_wide.n.01_1 steel_table.n.01_4)
+                            (open carton_wide.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                        )
+                    )
+                )
+                (and
+                    (nextto (front) agent.n.01_1 steel_table.n.01_5)
+                    (toward agent.n.01_1 steel_table.n.01_5)
+                    (ontop (level_2 front left) tape_gun.n.01_1 steel_table.n.01_5)
+                    (toward tape_gun.n.01_1 west)
+                    (or
+                        (and
+                            (ontop (level_2 front right) carton_cube.n.01_1 steel_table.n.01_5)
+                            (open carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 front right) carton_half.n.01_1 steel_table.n.01_5)
+                            (open carton_half.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 front right) carton_wide.n.01_1 steel_table.n.01_5)
+                            (open carton_wide.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                        )
+                    )
+                )
+            )
+            (or
+                (and
+                    (nextto (rear) agent.n.01_1 steel_table.n.01_1)
+                    (toward agent.n.01_1 steel_table.n.01_1)
+                    (ontop (level_2 rear right) tape_gun.n.01_1 steel_table.n.01_1)
+                    (toward tape_gun.n.01_1 east)
+                    (or
+                        (and
+                            (ontop (level_2 rear left) carton_cube.n.01_1 steel_table.n.01_1)
+                            (open carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 rear left) carton_half.n.01_1 steel_table.n.01_1)
+                            (open carton_half.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 rear left) carton_wide.n.01_1 steel_table.n.01_1)
+                            (open carton_wide.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                        )
+                    )
+                )
+                (and
+                    (nextto (rear) agent.n.01_1 steel_table.n.01_2)
+                    (toward agent.n.01_1 steel_table.n.01_2)
+                    (ontop (level_2 rear right) tape_gun.n.01_1 steel_table.n.01_2)
+                    (toward tape_gun.n.01_1 east)
+                    (or
+                        (and
+                            (ontop (level_2 rear left) carton_cube.n.01_1 steel_table.n.01_2)
+                            (open carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 rear left) carton_half.n.01_1 steel_table.n.01_2)
+                            (open carton_half.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 rear left) carton_wide.n.01_1 steel_table.n.01_2)
+                            (open carton_wide.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                        )
+                    )
+                )
+                (and
+                    (nextto (rear) agent.n.01_1 steel_table.n.01_3)
+                    (toward agent.n.01_1 steel_table.n.01_3)
+                    (ontop (level_2 rear right) tape_gun.n.01_1 steel_table.n.01_3)
+                    (toward tape_gun.n.01_1 east)
+                    (or
+                        (and
+                            (ontop (level_2 rear left) carton_cube.n.01_1 steel_table.n.01_3)
+                            (open carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 rear left) carton_half.n.01_1 steel_table.n.01_3)
+                            (open carton_half.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 rear left) carton_wide.n.01_1 steel_table.n.01_3)
+                            (open carton_wide.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                        )
+                    )
+                )
+                (and
+                    (nextto (rear) agent.n.01_1 steel_table.n.01_4)
+                    (toward agent.n.01_1 steel_table.n.01_4)
+                    (ontop (level_2 rear right) tape_gun.n.01_1 steel_table.n.01_4)
+                    (toward tape_gun.n.01_1 east)
+                    (or
+                        (and
+                            (ontop (level_2 rear left) carton_cube.n.01_1 steel_table.n.01_4)
+                            (open carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 rear left) carton_half.n.01_1 steel_table.n.01_4)
+                            (open carton_half.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 rear left) carton_wide.n.01_1 steel_table.n.01_4)
+                            (open carton_wide.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                        )
+                    )
+                )
+                (and
+                    (nextto (rear) agent.n.01_1 steel_table.n.01_5)
+                    (toward agent.n.01_1 steel_table.n.01_5)
+                    (ontop (level_2 rear right) tape_gun.n.01_1 steel_table.n.01_5)
+                    (toward tape_gun.n.01_1 east)
+                    (or
+                        (and
+                            (ontop (level_2 rear left) carton_cube.n.01_1 steel_table.n.01_5)
+                            (open carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 rear left) carton_half.n.01_1 steel_table.n.01_5)
+                            (open carton_half.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_wide.n.01_1)
+                        )
+                        (and
+                            (ontop (level_2 rear left) carton_wide.n.01_1 steel_table.n.01_5)
+                            (open carton_wide.n.01_1)
+                            (absent carton_cube.n.01_1)
+                            (absent carton_half.n.01_1)
+                        )
+                    )
+                )
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal 
+        (seq
+
+            (and
+                (or (absent carton_cube.n.01_1) (closed carton_cube.n.01_1))
+                (or (absent carton_half.n.01_1) (closed carton_half.n.01_1))
+                (or (absent carton_wide.n.01_1) (closed carton_wide.n.01_1))
+            )
+
+            (grasped tape_gun.n.01_1)
+
+            (and
+                (or (absent carton_cube.n.01_1) (taped carton_cube.n.01_1))
+                (or (absent carton_half.n.01_1) (taped carton_half.n.01_1))
+                (or (absent carton_wide.n.01_1) (taped carton_wide.n.01_1))
+            )
+        )
+    )
+)

@@ -1,0 +1,68 @@
+(define
+    (problem wash_toilet_0)
+    (:domain mujoco)
+
+    (:objects
+        two_piece_toilet.n.01_1 two_piece_toilet.n.01_2 two_piece_toilet.n.01_3 two_piece_toilet.n.01_4 - two_piece_toilet.n.01
+        single_bathroom_vanity.n.01_1 single_bathroom_vanity.n.01_2 single_bathroom_vanity.n.01_3 - single_bathroom_vanity.n.01
+        toilet_brush.n.01_1 - toilet_brush.n.01
+        toilet_dirt.n.01_1 - toilet_dirt.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (or
+            (and
+                (toward toilet_brush.n.01_1 east)
+                (ontop toilet_brush.n.01_1 single_bathroom_vanity.n.01_1)
+                (ontop toilet_dirt.n.01_1 two_piece_toilet.n.01_2)
+                (nextto (front) agent.n.01_1 single_bathroom_vanity.n.01_1)
+                (toward agent.n.01_1 toilet_brush.n.01_1)
+                (onfloor (level_2) agent.n.01_1 floor.n.01_1)
+            )
+            (and
+                (toward toilet_brush.n.01_1 east)
+                (ontop toilet_brush.n.01_1 single_bathroom_vanity.n.01_2)
+                (ontop toilet_dirt.n.01_1 two_piece_toilet.n.01_3)
+                (nextto (front left) agent.n.01_1 single_bathroom_vanity.n.01_2)
+                (toward agent.n.01_1 toilet_brush.n.01_1)
+                (onfloor (level_2) agent.n.01_1 floor.n.01_1)
+            )
+            (and
+                (toward toilet_brush.n.01_1 west)
+                (ontop toilet_brush.n.01_1 single_bathroom_vanity.n.01_3)
+                (ontop toilet_dirt.n.01_1 two_piece_toilet.n.01_4)
+                (nextto (front left) agent.n.01_1 single_bathroom_vanity.n.01_3)
+                (toward agent.n.01_1 toilet_brush.n.01_1)
+                (onfloor (level_1) agent.n.01_1 floor.n.01_1)
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (and
+                (pickupfrom toilet_brush.n.01_1 single_bathroom_vanity.n.01_1)
+                (pickupfrom toilet_brush.n.01_1 single_bathroom_vanity.n.01_2)
+                (pickupfrom toilet_brush.n.01_1 single_bathroom_vanity.n.01_3)
+            )
+            (or
+                (and
+                    (nextto toilet_dirt.n.01_1 two_piece_toilet.n.01_2)
+                    (nextto agent.n.01_1 two_piece_toilet.n.01_2)
+                )
+                (and
+                    (nextto toilet_dirt.n.01_1 two_piece_toilet.n.01_3)
+                    (nextto agent.n.01_1 two_piece_toilet.n.01_3)
+                )
+                (and
+                    (nextto toilet_dirt.n.01_1 two_piece_toilet.n.01_4)
+                    (nextto agent.n.01_1 two_piece_toilet.n.01_4)
+                )
+            )
+            (not (dusty toilet_dirt.n.01_1))
+        )
+    )
+)

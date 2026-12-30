@@ -1,0 +1,143 @@
+# Parameters of the `close` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "close").
+
+shopping_basket.n.01:
+  sample_all_hinges: true
+carton_cube.n.01:
+  joint_suffixes:
+  - _Prop001_joint
+  - _Prop002_joint
+  - _Prop003_joint
+  - _Prop004_joint
+  sample_all_hinges: true
+  close_fraction:
+    _Prop003_joint: 0.0355
+    _Prop004_joint: 0.067
+  close_threshold: 0.07
+carton_half.n.01:
+  joint_suffixes:
+  - _Prop001_joint
+  - _Prop002_joint
+  - _Prop003_joint
+  - _Prop004_joint
+  sample_all_hinges: true
+  close_fraction:
+    _Prop003_joint: 0.067
+    _Prop004_joint: 0.035
+  close_threshold: 0.07
+carton_wide.n.01:
+  joint_suffixes:
+  - _Prop001_joint
+  - _Prop002_joint
+  - _Prop003_joint
+  - _Prop004_joint
+  sample_all_hinges: true
+  close_fraction:
+    _Prop003_joint: 0.0642
+    _Prop004_joint: 0.035
+  close_threshold: 0.07
+pedal_trash_bin.n.01:
+  joint_suffixes:
+  - _Lid001_joint
+cardboard_box.n.01:
+  joint_suffixes:
+  - _Prop002_joint
+  - _Prop003_joint
+  - _Prop004_joint
+  require_all: true
+  two_sided: true
+  open_threshold: 0.9
+tool_box.n.01:
+  joint_suffixes:
+  - _Lid001_joint
+outdoor_trash_can.n.01:
+  joint_suffixes:
+  - _Lid001_joint
+car.n.01:
+  joint_suffixes:
+  - _Lid001_joint
+  close_fraction: 0.0375
+mailbox.n.01:
+  joint_suffixes:
+  - _Door001_joint
+swing_door.n.01: {}
+light_wooden_door.n.01:
+  joint_suffixes:
+  - _Door001_joint
+gate.n.01:
+  joint_suffixes:
+  - _Door001_joint
+black_metal_door.n.01:
+  joint_suffixes:
+  - _Door001_joint
+dishwasher.n.01:
+  joint_suffixes:
+  - _Door001_joint
+kitchen_dishwasher.n.01:
+  joint_suffixes:
+  - _Door001_joint
+microwave.n.01:
+  joint_suffixes:
+  - _Door001_joint
+  sample_all_hinges: true
+french_door_refrigerator.n.01:
+  joint_suffixes:
+  - _Door001_joint
+  - _Door002_joint
+  sample_all_hinges: true
+printer.n.01:
+  joint_suffixes:
+  - _Drawer001_joint
+beer_tower.n.01:
+  joint_suffixes:
+  - _Prop001_joint
+  - _Prop002_joint
+  - _Prop003_joint
+  - _Prop004_joint
+  - _Prop005_joint
+oven.n.01:
+  joint_suffixes:
+  - _Door001_joint
+commercial_refrigerator.n.01:
+  joint_suffixes:
+  - _Door001_joint
+  - _Door002_joint
+  sample_all_hinges: true
+griddle_range_line.n.01:
+  joint_suffixes:
+  - _Knob007_joint
+  open_threshold: 0.05
+gas_cooking_range.n.01:
+  joint_suffixes:
+  - _Knob001_joint
+  - _Knob002_joint
+  - _Knob003_joint
+  - _Knob004_joint
+  - _Knob005_joint
+  - _Knob006_joint
+  open_threshold: 0.05
+glass_door_display_fridge.n.01: {}
+small_cabinet.n.01:
+  joint_suffixes:
+  - _Drawer001_joint
+storage_cabinet.n.01:
+  joint_suffixes:
+  - _Door001_joint
+  - _Door002_joint
+tall_storage_cabinet.n.01:
+  joint_suffixes:
+  - _Door001_joint
+  - _Door002_joint
+  - _Door003_joint
+  - _Door004_joint
+file_cabinet.n.01:
+  joint_suffixes:
+  - _Door001_joint
+  - _Drawer001_joint
+  - _Drawer002_joint
+electric_range.n.01:
+  joint_suffixes:
+  - _Door_joint
+washer.n.01:
+  joint_suffixes:
+  - _Door_joint

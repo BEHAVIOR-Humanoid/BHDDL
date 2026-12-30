@@ -1,0 +1,17 @@
+# Parameters of the `cleaner` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "cleaner").
+
+mop.n.01:
+  geom_suffixes:
+  - Collider1
+  - Collider2
+  - Collider3
+  - Collider4
+  - Collider5
+  - Collider6
+towel.n.01:
+  flex: true
+toilet_brush.n.01:
+  geom_suffixes:
+  - Collider10
+  - Collider11

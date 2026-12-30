@@ -1,0 +1,322 @@
+(define
+    (problem load_produce_from_cold_storage_to_shelf_0)
+    (:domain mujoco)
+
+    (:objects
+        wall_shelf.n.01_8 wall_shelf.n.01_9 wall_shelf.n.01_10 wall_shelf.n.01_11 wall_shelf.n.01_12 wall_shelf.n.01_13 - wall_shelf.n.01
+        wide_shelf.n.01_1 wide_shelf.n.01_2 wide_shelf.n.01_3 wide_shelf.n.01_4 wide_shelf.n.01_5 - wide_shelf.n.01
+        carton_cube.n.01_1 - carton_cube.n.01
+        swing_door.n.01_1 swing_door.n.01_2 swing_door.n.01_3 - swing_door.n.01
+        platform_cart.n.01_1 - platform_cart.n.01
+        produce.n.01_1 produce.n.01_2 produce.n.01_3 - produce.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (or
+            (and
+                (or
+                    (and
+                        (ontop (level_2) carton_cube.n.01_1 wall_shelf.n.01_8)
+                        (inside produce.n.01_1 carton_cube.n.01_1)
+                        (or
+                            (and
+                                (absent produce.n.01_2)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (inside produce.n.01_3 carton_cube.n.01_1)
+                            )
+                        )
+                    )
+                )
+                (toward platform_cart.n.01_1 north)
+                (nextto (front) platform_cart.n.01_1 wall_shelf.n.01_8)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+            )
+            (and
+                (or
+                    (and
+                        (ontop (level_2) carton_cube.n.01_1 wall_shelf.n.01_9)
+                        (inside produce.n.01_1 carton_cube.n.01_1)
+                        (or
+                            (and
+                                (absent produce.n.01_2)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (inside produce.n.01_3 carton_cube.n.01_1)
+                            )
+                        )
+                    )
+                )
+                (toward platform_cart.n.01_1 east)
+                (nextto (right) platform_cart.n.01_1 wall_shelf.n.01_9)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+            )
+            (and
+                (or
+                    (and
+                        (ontop (level_2) carton_cube.n.01_1 wall_shelf.n.01_10)
+                        (inside produce.n.01_1 carton_cube.n.01_1)
+                        (or
+                            (and
+                                (absent produce.n.01_2)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (inside produce.n.01_3 carton_cube.n.01_1)
+                            )
+                        )
+                    )
+                )
+                (toward platform_cart.n.01_1 east)
+                (nextto (front) platform_cart.n.01_1 wall_shelf.n.01_10)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+            )
+            (and
+                (or
+                    (and
+                        (ontop (level_2) carton_cube.n.01_1 wall_shelf.n.01_11)
+                        (inside produce.n.01_1 carton_cube.n.01_1)
+                        (or
+                            (and
+                                (absent produce.n.01_2)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (inside produce.n.01_3 carton_cube.n.01_1)
+                            )
+                        )
+                    )
+                )
+                (toward platform_cart.n.01_1 north)
+                (nextto (front) platform_cart.n.01_1 wall_shelf.n.01_11)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+            )
+            (and
+                (or
+                    (and
+                        (ontop (level_2) carton_cube.n.01_1 wall_shelf.n.01_12)
+                        (inside produce.n.01_1 carton_cube.n.01_1)
+                        (or
+                            (and
+                                (absent produce.n.01_2)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (inside produce.n.01_3 carton_cube.n.01_1)
+                            )
+                        )
+                    )
+                )
+                (toward platform_cart.n.01_1 east)
+                (nextto (right) platform_cart.n.01_1 wall_shelf.n.01_12)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+            )
+            (and
+                (or
+                    (and
+                        (ontop (level_2) carton_cube.n.01_1 wall_shelf.n.01_13)
+                        (inside produce.n.01_1 carton_cube.n.01_1)
+                        (or
+                            (and
+                                (absent produce.n.01_2)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (absent produce.n.01_3)
+                            )
+                            (and
+                                (inside produce.n.01_2 carton_cube.n.01_1)
+                                (inside produce.n.01_3 carton_cube.n.01_1)
+                            )
+                        )
+                    )
+                )
+                (toward platform_cart.n.01_1 north)
+                (nextto (front) platform_cart.n.01_1 wall_shelf.n.01_13)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+            )
+        )
+        (closed carton_cube.n.01_1)
+        (alike produce.n.01_2 produce.n.01_1)
+        (alike produce.n.01_3 produce.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (or
+                (nextto agent.n.01_1 carton_cube.n.01_1)
+            )
+
+            (or
+                (and (sampled wall_shelf.n.01_8) (pickupfrom carton_cube.n.01_1 wall_shelf.n.01_8))
+                (and (sampled wall_shelf.n.01_9) (pickupfrom carton_cube.n.01_1 wall_shelf.n.01_9))
+                (and (sampled wall_shelf.n.01_10) (pickupfrom carton_cube.n.01_1 wall_shelf.n.01_10))
+                (and (sampled wall_shelf.n.01_11) (pickupfrom carton_cube.n.01_1 wall_shelf.n.01_11))
+                (and (sampled wall_shelf.n.01_12) (pickupfrom carton_cube.n.01_1 wall_shelf.n.01_12))
+                (and (sampled wall_shelf.n.01_13) (pickupfrom carton_cube.n.01_1 wall_shelf.n.01_13))
+            )
+
+            (or
+                (ontop carton_cube.n.01_1 platform_cart.n.01_1)
+            )
+
+            (grasped platform_cart.n.01_1)
+
+            (or
+                (open swing_door.n.01_1)
+                (open swing_door.n.01_2)
+                (open swing_door.n.01_3)
+            )
+
+            (or
+                (nextto agent.n.01_1 wide_shelf.n.01_1)
+                (nextto agent.n.01_1 wide_shelf.n.01_2)
+                (nextto agent.n.01_1 wide_shelf.n.01_3)
+                (nextto agent.n.01_1 wide_shelf.n.01_4)
+                (nextto agent.n.01_1 wide_shelf.n.01_5)
+            )
+
+            (or
+                (open carton_cube.n.01_1)
+            )
+
+            (or
+                (and
+                    (ontop produce.n.01_1 wide_shelf.n.01_1)
+                    (not (inside produce.n.01_1 carton_cube.n.01_1))
+                    (or
+                        (absent produce.n.01_2)
+                        (and
+                            (ontop produce.n.01_2 wide_shelf.n.01_1)
+                            (not (inside produce.n.01_2 carton_cube.n.01_1))
+                        )
+                    )
+                    (or
+                        (absent produce.n.01_3)
+                        (and
+                            (ontop produce.n.01_3 wide_shelf.n.01_1)
+                            (not (inside produce.n.01_3 carton_cube.n.01_1))
+                        )
+                    )
+                )
+                (and
+                    (ontop produce.n.01_1 wide_shelf.n.01_2)
+                    (not (inside produce.n.01_1 carton_cube.n.01_1))
+                    (or
+                        (absent produce.n.01_2)
+                        (and
+                            (ontop produce.n.01_2 wide_shelf.n.01_2)
+                            (not (inside produce.n.01_2 carton_cube.n.01_1))
+                        )
+                    )
+                    (or
+                        (absent produce.n.01_3)
+                        (and
+                            (ontop produce.n.01_3 wide_shelf.n.01_2)
+                            (not (inside produce.n.01_3 carton_cube.n.01_1))
+                        )
+                    )
+                )
+                (and
+                    (ontop produce.n.01_1 wide_shelf.n.01_3)
+                    (not (inside produce.n.01_1 carton_cube.n.01_1))
+                    (or
+                        (absent produce.n.01_2)
+                        (and
+                            (ontop produce.n.01_2 wide_shelf.n.01_3)
+                            (not (inside produce.n.01_2 carton_cube.n.01_1))
+                        )
+                    )
+                    (or
+                        (absent produce.n.01_3)
+                        (and
+                            (ontop produce.n.01_3 wide_shelf.n.01_3)
+                            (not (inside produce.n.01_3 carton_cube.n.01_1))
+                        )
+                    )
+                )
+                (and
+                    (ontop produce.n.01_1 wide_shelf.n.01_4)
+                    (not (inside produce.n.01_1 carton_cube.n.01_1))
+                    (or
+                        (absent produce.n.01_2)
+                        (and
+                            (ontop produce.n.01_2 wide_shelf.n.01_4)
+                            (not (inside produce.n.01_2 carton_cube.n.01_1))
+                        )
+                    )
+                    (or
+                        (absent produce.n.01_3)
+                        (and
+                            (ontop produce.n.01_3 wide_shelf.n.01_4)
+                            (not (inside produce.n.01_3 carton_cube.n.01_1))
+                        )
+                    )
+                )
+                (and
+                    (ontop produce.n.01_1 wide_shelf.n.01_5)
+                    (not (inside produce.n.01_1 carton_cube.n.01_1))
+                    (or
+                        (absent produce.n.01_2)
+                        (and
+                            (ontop produce.n.01_2 wide_shelf.n.01_5)
+                            (not (inside produce.n.01_2 carton_cube.n.01_1))
+                        )
+                    )
+                    (or
+                        (absent produce.n.01_3)
+                        (and
+                            (ontop produce.n.01_3 wide_shelf.n.01_5)
+                            (not (inside produce.n.01_3 carton_cube.n.01_1))
+                        )
+                    )
+                )
+            )
+        )
+    )
+)

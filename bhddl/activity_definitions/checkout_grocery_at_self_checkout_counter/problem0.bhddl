@@ -1,0 +1,79 @@
+(define
+    (problem checkout_grocery_at_self_checkout_counter_0)
+    (:domain mujoco)
+
+    (:objects
+        self_checkout_counter.n.01_1 self_checkout_counter.n.01_2 self_checkout_counter.n.01_3 self_checkout_counter.n.01_4 self_checkout_counter.n.01_5 self_checkout_counter.n.01_6 - self_checkout_counter.n.01
+        shopping_basket.n.01_1 - shopping_basket.n.01
+        grocery.n.01_1 - grocery.n.01
+        paper_bag.n.01_1 - paper_bag.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (or
+            (and
+                (ontop (right) shopping_basket.n.01_1 self_checkout_counter.n.01_1)
+                (ontop (left) paper_bag.n.01_1 self_checkout_counter.n.01_1)
+                (toward shopping_basket.n.01_1 west)
+                (nextto (left) agent.n.01_1 shopping_basket.n.01_1)
+            )
+            (and
+                (ontop (right) shopping_basket.n.01_1 self_checkout_counter.n.01_2)
+                (ontop (left) paper_bag.n.01_1 self_checkout_counter.n.01_2)
+                (toward shopping_basket.n.01_1 west)
+                (nextto (left) agent.n.01_1 shopping_basket.n.01_1)
+            )
+            (and
+                (ontop (right) shopping_basket.n.01_1 self_checkout_counter.n.01_3)
+                (ontop (left) paper_bag.n.01_1 self_checkout_counter.n.01_3)
+                (toward shopping_basket.n.01_1 west)
+                (nextto (left) agent.n.01_1 shopping_basket.n.01_1)
+            )
+            (and
+                (ontop (right) shopping_basket.n.01_1 self_checkout_counter.n.01_4)
+                (ontop (left) paper_bag.n.01_1 self_checkout_counter.n.01_4)
+                (toward shopping_basket.n.01_1 east)
+                (nextto (left) agent.n.01_1 shopping_basket.n.01_1)
+            )
+            (and
+                (ontop (right) shopping_basket.n.01_1 self_checkout_counter.n.01_5)
+                (ontop (left) paper_bag.n.01_1 self_checkout_counter.n.01_5)
+                (toward shopping_basket.n.01_1 east)
+                (nextto (left) agent.n.01_1 shopping_basket.n.01_1)
+            )
+            (and
+                (ontop (right) shopping_basket.n.01_1 self_checkout_counter.n.01_6)
+                (ontop (left) paper_bag.n.01_1 self_checkout_counter.n.01_6)
+                (toward shopping_basket.n.01_1 east)
+                (nextto (left) agent.n.01_1 shopping_basket.n.01_1)
+            )
+        )
+        (inside (left) grocery.n.01_1 shopping_basket.n.01_1)
+        (toward agent.n.01_1 shopping_basket.n.01_1)
+        (open shopping_basket.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (pickupfrom grocery.n.01_1 shopping_basket.n.01_1)
+
+            (or
+                (and (sampled self_checkout_counter.n.01_1) (scanned grocery.n.01_1 self_checkout_counter.n.01_1))
+                (and (sampled self_checkout_counter.n.01_2) (scanned grocery.n.01_1 self_checkout_counter.n.01_2))
+                (and (sampled self_checkout_counter.n.01_3) (scanned grocery.n.01_1 self_checkout_counter.n.01_3))
+                (and (sampled self_checkout_counter.n.01_4) (scanned grocery.n.01_1 self_checkout_counter.n.01_4))
+                (and (sampled self_checkout_counter.n.01_5) (scanned grocery.n.01_1 self_checkout_counter.n.01_5))
+                (and (sampled self_checkout_counter.n.01_6) (scanned grocery.n.01_1 self_checkout_counter.n.01_6))
+            )
+
+            (nextto agent.n.01_1 paper_bag.n.01_1)
+
+            (inside grocery.n.01_1 paper_bag.n.01_1)
+        )
+    )
+)

@@ -1,0 +1,27 @@
+# Parameters of the `attach` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "attach").
+
+water_jug.n.01:
+  role: male
+coffee_machine.n.01:
+  role: female
+  class: axial
+  span: 0.2
+  gate_m: 0.04
+  lock_heading: true
+water_dispenser.n.01:
+  role: female
+  class: axial
+  span: 0.2
+  gate_m: 0.04
+cocktail_shaker.n.01:
+  role: female
+  class: axial
+  span: 0.2
+  gate_m: 0.03
+  break_force_n: 15.0
+  lock_heading: true
+cocktail_shaker_lid.n.01:
+  role: male
+portafilter.n.01:
+  role: male

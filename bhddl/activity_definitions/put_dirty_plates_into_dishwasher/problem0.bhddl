@@ -1,0 +1,72 @@
+(define
+    (problem put_dirty_plates_into_dishwasher_0)
+    (:domain mujoco)
+
+    (:objects
+        kitchen_dishwasher.n.01_1 - kitchen_dishwasher.n.01
+        white_kitchen_island.n.01_1 - white_kitchen_island.n.01
+        plate.n.01_1 plate.n.01_2 - plate.n.01
+        plate_dust.n.01_1 plate_dust.n.01_2 - plate_dust.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (closed kitchen_dishwasher.n.01_1)
+
+        (ontop (left front) plate.n.01_1 white_kitchen_island.n.01_1)
+        (toward plate.n.01_1 random)
+        (ontop plate_dust.n.01_1 plate.n.01_1)
+
+        (ontop (left rear) plate.n.01_2 white_kitchen_island.n.01_1)
+        (toward plate.n.01_2 random)
+        (ontop plate_dust.n.01_2 plate.n.01_2)
+
+        (nextto (front) agent.n.01_1 kitchen_dishwasher.n.01_1)
+        (toward agent.n.01_1 kitchen_dishwasher.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (open kitchen_dishwasher.n.01_1)
+
+            (or
+                (pickupfrom plate.n.01_1 white_kitchen_island.n.01_1)
+                (pickupfrom plate.n.01_2 white_kitchen_island.n.01_1)
+            )
+
+            (or
+                (and
+                    (inside plate.n.01_1 kitchen_dishwasher.n.01_1)
+                    (release agent.n.01_1 plate.n.01_1)
+                )
+                (and
+                    (inside plate.n.01_2 kitchen_dishwasher.n.01_1)
+                    (release agent.n.01_1 plate.n.01_2)
+                )
+            )
+
+            (or
+                (and
+                    (inside plate.n.01_1 kitchen_dishwasher.n.01_1)
+                    (pickupfrom plate.n.01_2 white_kitchen_island.n.01_1)
+                )
+                (and
+                    (inside plate.n.01_2 kitchen_dishwasher.n.01_1)
+                    (pickupfrom plate.n.01_1 white_kitchen_island.n.01_1)
+                )
+            )
+
+            (and
+                (inside plate.n.01_1 kitchen_dishwasher.n.01_1)
+                (release agent.n.01_1 plate.n.01_1)
+                (inside plate.n.01_2 kitchen_dishwasher.n.01_1)
+                (release agent.n.01_1 plate.n.01_2)
+            )
+
+            (closed kitchen_dishwasher.n.01_1)
+        )
+    )
+)

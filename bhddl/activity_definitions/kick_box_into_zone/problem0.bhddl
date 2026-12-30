@@ -1,0 +1,55 @@
+(define 
+    (problem kick_box_into_zone_0)
+    (:domain mujoco)
+
+    (:objects
+        zone_marking.n.01_1 - zone_marking.n.01
+        forklift.n.01_1 - forklift.n.01
+        sealed_carton_cube.n.01_1 - sealed_carton_cube.n.01
+        sealed_carton_half.n.01_1 - sealed_carton_half.n.01
+        sealed_carton_wide.n.01_1 - sealed_carton_wide.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init 
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (nextto (right) agent.n.01_1 forklift.n.01_1)
+        (toward agent.n.01_1 east)
+        (or
+            (and
+                (onfloor sealed_carton_cube.n.01_1 floor.n.01_1)
+                (nextto (front) sealed_carton_cube.n.01_1 agent.n.01_1)
+                (toward sealed_carton_cube.n.01_1 east)
+                (absent sealed_carton_half.n.01_1)
+                (absent sealed_carton_wide.n.01_1)
+            )
+            (and
+                (onfloor sealed_carton_half.n.01_1 floor.n.01_1)
+                (nextto (front) sealed_carton_half.n.01_1 agent.n.01_1)
+                (toward sealed_carton_half.n.01_1 east)
+                (absent sealed_carton_cube.n.01_1)
+                (absent sealed_carton_wide.n.01_1)
+            )
+            (and
+                (onfloor sealed_carton_wide.n.01_1 floor.n.01_1)
+                (nextto (front) sealed_carton_wide.n.01_1 agent.n.01_1)
+                (toward sealed_carton_wide.n.01_1 east)
+                (absent sealed_carton_cube.n.01_1)
+                (absent sealed_carton_half.n.01_1)
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal 
+        (seq
+
+            (or
+                (inside sealed_carton_cube.n.01_1 zone_marking.n.01_1)
+                (inside sealed_carton_half.n.01_1 zone_marking.n.01_1)
+                (inside sealed_carton_wide.n.01_1 zone_marking.n.01_1)
+            )
+        )
+    )
+)

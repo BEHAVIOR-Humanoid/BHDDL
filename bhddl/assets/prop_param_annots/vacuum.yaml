@@ -1,0 +1,8 @@
+# Parameters of the `vacuum` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "vacuum").
+
+vacuum.n.01:
+  targets:
+  - cheese_slice.n.01
+  trigger_suffix: _Trigger_joint
+  intake_site: suction_1

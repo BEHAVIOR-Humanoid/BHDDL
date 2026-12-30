@@ -1,0 +1,306 @@
+(define
+    (problem pour_trash_from_trash_bin_into_trash_cart_0)
+    (:domain mujoco)
+
+    (:objects
+        mesh_waste_basket.n.01_1 mesh_waste_basket.n.01_2 mesh_waste_basket.n.01_3 - mesh_waste_basket.n.01
+
+        janitor_cart.n.01_1 - janitor_cart.n.01
+
+        office_trash.n.01_1 office_trash.n.01_2 office_trash.n.01_3
+        office_trash.n.01_4 office_trash.n.01_5 office_trash.n.01_6
+        office_trash.n.01_7 office_trash.n.01_8 office_trash.n.01_9 - office_trash.n.01
+
+        printer.n.01_1 - printer.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (toward janitor_cart.n.01_1 north)
+        (nextto (front left) janitor_cart.n.01_1 printer.n.01_1)
+        (onfloor janitor_cart.n.01_1 floor.n.01_1)
+        (nextto (rear) agent.n.01_1 janitor_cart.n.01_1)
+        (toward agent.n.01_1 janitor_cart.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+
+        (inside office_trash.n.01_1 mesh_waste_basket.n.01_1)
+        (or
+            (and
+                (absent office_trash.n.01_2)
+                (absent office_trash.n.01_3)
+            )
+            (and
+                (inside office_trash.n.01_2 mesh_waste_basket.n.01_1)
+                (absent office_trash.n.01_3)
+            )
+            (and
+                (inside office_trash.n.01_2 mesh_waste_basket.n.01_1)
+                (inside office_trash.n.01_3 mesh_waste_basket.n.01_1)
+            )
+        )
+
+        (inside office_trash.n.01_4 mesh_waste_basket.n.01_2)
+        (or
+            (and
+                (absent office_trash.n.01_5)
+                (absent office_trash.n.01_6)
+            )
+            (and
+                (inside office_trash.n.01_5 mesh_waste_basket.n.01_2)
+                (absent office_trash.n.01_6)
+            )
+            (and
+                (inside office_trash.n.01_5 mesh_waste_basket.n.01_2)
+                (inside office_trash.n.01_6 mesh_waste_basket.n.01_2)
+            )
+        )
+
+        (inside office_trash.n.01_7 mesh_waste_basket.n.01_3)
+        (or
+            (and
+                (absent office_trash.n.01_8)
+                (absent office_trash.n.01_9)
+            )
+            (and
+                (inside office_trash.n.01_8 mesh_waste_basket.n.01_3)
+                (absent office_trash.n.01_9)
+            )
+            (and
+                (inside office_trash.n.01_8 mesh_waste_basket.n.01_3)
+                (inside office_trash.n.01_9 mesh_waste_basket.n.01_3)
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (grasped janitor_cart.n.01_1)
+
+            (or
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_1)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_2)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_3)
+            )
+
+            (or
+                (pickupfrom mesh_waste_basket.n.01_1 floor.n.01_1)
+                (pickupfrom mesh_waste_basket.n.01_2 floor.n.01_1)
+                (pickupfrom mesh_waste_basket.n.01_3 floor.n.01_1)
+            )
+
+            (or
+                (and
+                    (and
+                        (inside office_trash.n.01_1 janitor_cart.n.01_1)
+                        (or
+                            (absent office_trash.n.01_2)
+                            (inside office_trash.n.01_2 janitor_cart.n.01_1)
+                        )
+                        (or
+                            (absent office_trash.n.01_3)
+                            (inside office_trash.n.01_3 janitor_cart.n.01_1)
+                        )
+                    )
+                    (onfloor mesh_waste_basket.n.01_1 floor.n.01_1)
+                )
+                (and
+                    (and
+                        (inside office_trash.n.01_4 janitor_cart.n.01_1)
+                        (or
+                            (absent office_trash.n.01_5)
+                            (inside office_trash.n.01_5 janitor_cart.n.01_1)
+                        )
+                        (or
+                            (absent office_trash.n.01_6)
+                            (inside office_trash.n.01_6 janitor_cart.n.01_1)
+                        )
+                    )
+                    (onfloor mesh_waste_basket.n.01_2 floor.n.01_1)
+                )
+                (and
+                    (and
+                        (inside office_trash.n.01_7 janitor_cart.n.01_1)
+                        (or
+                            (absent office_trash.n.01_8)
+                            (inside office_trash.n.01_8 janitor_cart.n.01_1)
+                        )
+                        (or
+                            (absent office_trash.n.01_9)
+                            (inside office_trash.n.01_9 janitor_cart.n.01_1)
+                        )
+                    )
+                    (onfloor mesh_waste_basket.n.01_3 floor.n.01_1)
+                )
+            )
+
+            (or
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_1)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_2)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_3)
+            )
+
+            (or
+                (pickupfrom mesh_waste_basket.n.01_1 floor.n.01_1)
+                (pickupfrom mesh_waste_basket.n.01_2 floor.n.01_1)
+                (pickupfrom mesh_waste_basket.n.01_3 floor.n.01_1)
+            )
+
+            (or
+                (and
+                    (and
+                        (and
+                            (inside office_trash.n.01_1 janitor_cart.n.01_1)
+                            (or
+                                (absent office_trash.n.01_2)
+                                (inside office_trash.n.01_2 janitor_cart.n.01_1)
+                            )
+                            (or
+                                (absent office_trash.n.01_3)
+                                (inside office_trash.n.01_3 janitor_cart.n.01_1)
+                            )
+                        )
+                        (onfloor mesh_waste_basket.n.01_1 floor.n.01_1)
+                    )
+                    (and
+                        (and
+                            (inside office_trash.n.01_4 janitor_cart.n.01_1)
+                            (or
+                                (absent office_trash.n.01_5)
+                                (inside office_trash.n.01_5 janitor_cart.n.01_1)
+                            )
+                            (or
+                                (absent office_trash.n.01_6)
+                                (inside office_trash.n.01_6 janitor_cart.n.01_1)
+                            )
+                        )
+                        (onfloor mesh_waste_basket.n.01_2 floor.n.01_1)
+                    )
+                )
+                (and
+                    (and
+                        (and
+                            (inside office_trash.n.01_1 janitor_cart.n.01_1)
+                            (or
+                                (absent office_trash.n.01_2)
+                                (inside office_trash.n.01_2 janitor_cart.n.01_1)
+                            )
+                            (or
+                                (absent office_trash.n.01_3)
+                                (inside office_trash.n.01_3 janitor_cart.n.01_1)
+                            )
+                        )
+                        (onfloor mesh_waste_basket.n.01_1 floor.n.01_1)
+                    )
+                    (and
+                        (and
+                            (inside office_trash.n.01_7 janitor_cart.n.01_1)
+                            (or
+                                (absent office_trash.n.01_8)
+                                (inside office_trash.n.01_8 janitor_cart.n.01_1)
+                            )
+                            (or
+                                (absent office_trash.n.01_9)
+                                (inside office_trash.n.01_9 janitor_cart.n.01_1)
+                            )
+                        )
+                        (onfloor mesh_waste_basket.n.01_3 floor.n.01_1)
+                    )
+                )
+                (and
+                    (and
+                        (and
+                            (inside office_trash.n.01_4 janitor_cart.n.01_1)
+                            (or
+                                (absent office_trash.n.01_5)
+                                (inside office_trash.n.01_5 janitor_cart.n.01_1)
+                            )
+                            (or
+                                (absent office_trash.n.01_6)
+                                (inside office_trash.n.01_6 janitor_cart.n.01_1)
+                            )
+                        )
+                        (onfloor mesh_waste_basket.n.01_2 floor.n.01_1)
+                    )
+                    (and
+                        (and
+                            (inside office_trash.n.01_7 janitor_cart.n.01_1)
+                            (or
+                                (absent office_trash.n.01_8)
+                                (inside office_trash.n.01_8 janitor_cart.n.01_1)
+                            )
+                            (or
+                                (absent office_trash.n.01_9)
+                                (inside office_trash.n.01_9 janitor_cart.n.01_1)
+                            )
+                        )
+                        (onfloor mesh_waste_basket.n.01_3 floor.n.01_1)
+                    )
+                )
+            )
+
+            (or
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_1)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_2)
+                (nextto agent.n.01_1 mesh_waste_basket.n.01_3)
+            )
+
+            (or
+                (pickupfrom mesh_waste_basket.n.01_1 floor.n.01_1)
+                (pickupfrom mesh_waste_basket.n.01_2 floor.n.01_1)
+                (pickupfrom mesh_waste_basket.n.01_3 floor.n.01_1)
+            )
+
+            (and
+                (and
+                    (and
+                        (inside office_trash.n.01_1 janitor_cart.n.01_1)
+                        (or
+                            (absent office_trash.n.01_2)
+                            (inside office_trash.n.01_2 janitor_cart.n.01_1)
+                        )
+                        (or
+                            (absent office_trash.n.01_3)
+                            (inside office_trash.n.01_3 janitor_cart.n.01_1)
+                        )
+                    )
+                    (onfloor mesh_waste_basket.n.01_1 floor.n.01_1)
+                    (release agent.n.01_1 mesh_waste_basket.n.01_1)
+                )
+                (and
+                    (and
+                        (inside office_trash.n.01_4 janitor_cart.n.01_1)
+                        (or
+                            (absent office_trash.n.01_5)
+                            (inside office_trash.n.01_5 janitor_cart.n.01_1)
+                        )
+                        (or
+                            (absent office_trash.n.01_6)
+                            (inside office_trash.n.01_6 janitor_cart.n.01_1)
+                        )
+                    )
+                    (onfloor mesh_waste_basket.n.01_2 floor.n.01_1)
+                    (release agent.n.01_1 mesh_waste_basket.n.01_2)
+                )
+                (and
+                    (and
+                        (inside office_trash.n.01_7 janitor_cart.n.01_1)
+                        (or
+                            (absent office_trash.n.01_8)
+                            (inside office_trash.n.01_8 janitor_cart.n.01_1)
+                        )
+                        (or
+                            (absent office_trash.n.01_9)
+                            (inside office_trash.n.01_9 janitor_cart.n.01_1)
+                        )
+                    )
+                    (onfloor mesh_waste_basket.n.01_3 floor.n.01_1)
+                    (release agent.n.01_1 mesh_waste_basket.n.01_3)
+                )
+            )
+
+        )
+    )
+)

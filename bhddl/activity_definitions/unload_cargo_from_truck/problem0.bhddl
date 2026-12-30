@@ -1,0 +1,71 @@
+(define 
+    (problem unload_cargo_from_truck_0)
+    (:domain mujoco)
+
+    (:objects
+        truck.n.01_2 - truck.n.01
+        conveyor.n.01_1 - conveyor.n.01
+        sealed_carton_cube.n.01_1 sealed_carton_cube.n.01_2 sealed_carton_cube.n.01_3 - sealed_carton_cube.n.01
+        hand_truck.n.01_1 - hand_truck.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+    
+    (:init 
+        (inside (rear) sealed_carton_cube.n.01_1 truck.n.01_2)
+        (toward sealed_carton_cube.n.01_1 north)
+        (toward sealed_carton_cube.n.01_2 north)
+        (ontop sealed_carton_cube.n.01_2 sealed_carton_cube.n.01_1)
+        (toward sealed_carton_cube.n.01_3 north)
+        (ontop sealed_carton_cube.n.01_3 sealed_carton_cube.n.01_2)
+        (nextto (rear) hand_truck.n.01_1 truck.n.01_2)
+        (toward hand_truck.n.01_1 truck.n.01_2)
+        (onfloor hand_truck.n.01_1 floor.n.01_1)
+        (nextto (rear) agent.n.01_1 hand_truck.n.01_1)
+        (toward agent.n.01_1 hand_truck.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+    
+    (:goal 
+        (seq
+
+            (grasped hand_truck.n.01_1)
+
+            (or
+                (nextto agent.n.01_1 sealed_carton_cube.n.01_1)
+                (nextto agent.n.01_1 sealed_carton_cube.n.01_2)
+                (nextto agent.n.01_1 sealed_carton_cube.n.01_3)
+            )
+
+            (and
+                (ontop sealed_carton_cube.n.01_1 hand_truck.n.01_1)
+                (ontop sealed_carton_cube.n.01_2 sealed_carton_cube.n.01_1)
+                (ontop sealed_carton_cube.n.01_3 sealed_carton_cube.n.01_2)
+            )
+
+            (nextto agent.n.01_1 conveyor.n.01_1)
+
+            (pickupfrom sealed_carton_cube.n.01_3 sealed_carton_cube.n.01_2)
+
+            (and
+                (ontop sealed_carton_cube.n.01_3 conveyor.n.01_1)
+                (release agent.n.01_1 sealed_carton_cube.n.01_3)
+            )
+
+            (pickupfrom sealed_carton_cube.n.01_2 sealed_carton_cube.n.01_1)
+
+            (and
+                (ontop sealed_carton_cube.n.01_2 conveyor.n.01_1)
+                (release agent.n.01_1 sealed_carton_cube.n.01_2)
+            )
+
+            (pickupfrom sealed_carton_cube.n.01_1 hand_truck.n.01_1)
+
+            (and
+                (ontop sealed_carton_cube.n.01_1 conveyor.n.01_1)
+                (release agent.n.01_1 sealed_carton_cube.n.01_1)
+            )
+        )
+    )
+)

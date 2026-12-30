@@ -1,0 +1,51 @@
+# Parameters of the `sliceable` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "sliceable").
+
+cucumber.n.01:
+  pieces:
+    _:
+    - cucumber_a
+    - cucumber_b
+    a:
+    - cucumber_aa
+    - cucumber_ab
+    b:
+    - cucumber_ba
+    - cucumber_bb
+  max_offcentre_m: 0.1
+eggplant.n.01:
+  pieces:
+    _:
+    - eggplant_a
+    - eggplant_b
+    a:
+    - eggplant_aa
+    - eggplant_ab
+    b:
+    - eggplant_ba
+    - eggplant_bb
+  max_offcentre_m: 0.09
+onion.n.01:
+  pieces:
+    _:
+    - onion_a
+    - onion_b
+    a:
+    - onion_aa
+    - onion_ab
+    b:
+    - onion_ba
+    - onion_bb
+  max_offcentre_m: 0.06
+cuttable_tomato.n.01:
+  pieces:
+    _:
+    - cuttable_tomato_a
+    - cuttable_tomato_b
+    a:
+    - cuttable_tomato_aa
+    - cuttable_tomato_ab
+    b:
+    - cuttable_tomato_ba
+    - cuttable_tomato_bb
+  max_offcentre_m: 0.06

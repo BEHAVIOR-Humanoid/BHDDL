@@ -1,0 +1,89 @@
+(define 
+    (problem catch_falling_box_from_shelf_0)
+    (:domain mujoco)
+
+    (:objects
+        steel_shelving_unit.n.01_1 steel_shelving_unit.n.01_2 steel_shelving_unit.n.01_3 steel_shelving_unit.n.01_4 steel_shelving_unit.n.01_5 steel_shelving_unit.n.01_6 steel_shelving_unit.n.01_7 - steel_shelving_unit.n.01
+        workbench.n.01_1 workbench.n.01_2 workbench.n.01_3 workbench.n.01_4 workbench.n.01_5 workbench.n.01_6 workbench.n.01_7 - workbench.n.01
+        sealed_carton_cube.n.01_1 - sealed_carton_cube.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init 
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (or
+            (and
+                (ontop (rear level_4) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_1)
+                (nextto (rear) agent.n.01_1 steel_shelving_unit.n.01_1)
+                (toward agent.n.01_1 steel_shelving_unit.n.01_1)
+                (toward sealed_carton_cube.n.01_1 east)
+            )
+            (and
+                (ontop (rear level_4) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_2)
+                (nextto (rear) agent.n.01_1 steel_shelving_unit.n.01_2)
+                (toward agent.n.01_1 steel_shelving_unit.n.01_2)
+                (toward sealed_carton_cube.n.01_1 east)
+            )
+            (and
+                (ontop (rear level_4) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_3)
+                (nextto (rear) agent.n.01_1 steel_shelving_unit.n.01_3)
+                (toward agent.n.01_1 steel_shelving_unit.n.01_3)
+                (toward sealed_carton_cube.n.01_1 east)
+            )
+            (and
+                (ontop (rear level_4) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_4)
+                (nextto (rear) agent.n.01_1 steel_shelving_unit.n.01_4)
+                (toward agent.n.01_1 steel_shelving_unit.n.01_4)
+                (toward sealed_carton_cube.n.01_1 east)
+            )
+            (and
+                (ontop (rear level_4) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_5)
+                (nextto (rear) agent.n.01_1 steel_shelving_unit.n.01_5)
+                (toward agent.n.01_1 steel_shelving_unit.n.01_5)
+                (toward sealed_carton_cube.n.01_1 east)
+            )
+            (and
+                (ontop (rear level_4) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_6)
+                (nextto (rear) agent.n.01_1 steel_shelving_unit.n.01_6)
+                (toward agent.n.01_1 steel_shelving_unit.n.01_6)
+                (toward sealed_carton_cube.n.01_1 east)
+            )
+            (and
+                (ontop (rear level_4) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_7)
+                (nextto (rear) agent.n.01_1 steel_shelving_unit.n.01_7)
+                (toward agent.n.01_1 steel_shelving_unit.n.01_7)
+                (toward sealed_carton_cube.n.01_1 east)
+            )
+        )
+        (lighting fix)
+    )
+
+    (:goal 
+        (seq
+
+            (or
+                (and (sampled steel_shelving_unit.n.01_1) (pickupfrom (arm) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_1))
+                (and (sampled steel_shelving_unit.n.01_2) (pickupfrom (arm) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_2))
+                (and (sampled steel_shelving_unit.n.01_3) (pickupfrom (arm) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_3))
+                (and (sampled steel_shelving_unit.n.01_4) (pickupfrom (arm) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_4))
+                (and (sampled steel_shelving_unit.n.01_5) (pickupfrom (arm) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_5))
+                (and (sampled steel_shelving_unit.n.01_6) (pickupfrom (arm) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_6))
+                (and (sampled steel_shelving_unit.n.01_7) (pickupfrom (arm) sealed_carton_cube.n.01_1 steel_shelving_unit.n.01_7))
+            )
+
+            (and
+                (or
+                    (and (sampled steel_shelving_unit.n.01_1) (ontop sealed_carton_cube.n.01_1 workbench.n.01_1))
+                    (and (sampled steel_shelving_unit.n.01_2) (ontop sealed_carton_cube.n.01_1 workbench.n.01_2))
+                    (and (sampled steel_shelving_unit.n.01_3) (ontop sealed_carton_cube.n.01_1 workbench.n.01_3))
+                    (and (sampled steel_shelving_unit.n.01_4) (ontop sealed_carton_cube.n.01_1 workbench.n.01_4))
+                    (and (sampled steel_shelving_unit.n.01_5) (ontop sealed_carton_cube.n.01_1 workbench.n.01_5))
+                    (and (sampled steel_shelving_unit.n.01_6) (ontop sealed_carton_cube.n.01_1 workbench.n.01_6))
+                    (and (sampled steel_shelving_unit.n.01_7) (ontop sealed_carton_cube.n.01_1 workbench.n.01_7))
+                )
+                (release agent.n.01_1 sealed_carton_cube.n.01_1)
+            )
+        )
+    )
+)

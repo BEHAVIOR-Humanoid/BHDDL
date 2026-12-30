@@ -1,0 +1,64 @@
+(define
+    (problem make_coffee_0)
+    (:domain mujoco)
+
+    (:objects
+        portafilter.n.01_1 - portafilter.n.01
+        tamper.n.01_1 - tamper.n.01
+        black_mug.n.01_1 - black_mug.n.01
+        coffee_stream.n.01_1 - coffee_stream.n.01
+        coffee_fill.n.01_1 - coffee_fill.n.01
+        coffee_machine.n.01_1 - coffee_machine.n.01
+        dishwasher.n.01_1 - dishwasher.n.01
+        reception_counter.n.01_1 - reception_counter.n.01
+        kitchen_island.n.01_1 - kitchen_island.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (onfloor agent.n.01_1 floor.n.01_1)
+
+        (ontop (bottom left) portafilter.n.01_1 coffee_machine.n.01_1)
+        (toward portafilter.n.01_1 east)
+
+        (inside (level_2 front) black_mug.n.01_1 dishwasher.n.01_1)
+
+        (ontop (bottom right) tamper.n.01_1 coffee_machine.n.01_1)
+
+        (onfloor coffee_stream.n.01_1 floor.n.01_1)
+        (onfloor coffee_fill.n.01_1 floor.n.01_1)
+
+        (nextto agent.n.01_1 coffee_machine.n.01_1)
+        (toward agent.n.01_1 coffee_machine.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (pickupfrom tamper.n.01_1 coffee_machine.n.01_1)
+
+            (inside tamper.n.01_1 portafilter.n.01_1)
+
+            (not (inside tamper.n.01_1 portafilter.n.01_1))
+
+            (attached portafilter.n.01_1 coffee_machine.n.01_1)
+
+            (nextto agent.n.01_1 dishwasher.n.01_1)
+
+            (open dishwasher.n.01_1)
+
+            (pickupfrom black_mug.n.01_1 dishwasher.n.01_1)
+
+            (closed dishwasher.n.01_1)
+
+            (under black_mug.n.01_1 portafilter.n.01_1)
+
+            (filled black_mug.n.01_1 portafilter.n.01_1)
+
+            (ontop black_mug.n.01_1 kitchen_island.n.01_1)
+
+        )
+    )
+)

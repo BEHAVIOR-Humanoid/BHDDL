@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bhddl"
+version = "0.1.0"
+description = "Behavior-Humanoid Domain Definition Language: task definitions, object taxonomy, scene assembly and predicate evaluation for the Behavior-Humanoid benchmark"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "networkx",
+    "pyyaml",
+    "scipy",
+]
+
+[project.optional-dependencies]
+# bhddl.mujoco needs the simulator; the language half (parser, validation, taxonomy,
+# condition compiler) does not.
+mujoco = ["mujoco>=3.2"]
+
+[project.urls]
+Homepage = "https://github.com/Behavior-Humanoid/BHDDL"
+
+[tool.setuptools.packages.find]
+include = ["bhddl*"]
+exclude = ["bhddl.holdout", "bhddl.holdout.*"]
+
+[tool.setuptools.package-data]
+bhddl = [
+    "*.json",
+    "activity_definitions/*.bhddl",
+    "activity_definitions/*/*.bhddl",
+    "assets/*.yaml",
+    "assets/*.json",
+    "assets/prop_param_annots/*.yaml",
+]

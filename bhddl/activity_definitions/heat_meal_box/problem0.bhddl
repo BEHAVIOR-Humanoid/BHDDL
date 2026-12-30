@@ -1,0 +1,54 @@
+(define
+    (problem heat_meal_box_0)
+    (:domain mujoco)
+
+    (:objects
+        french_door_refrigerator.n.01_1 - french_door_refrigerator.n.01
+        microwave.n.01_1 - microwave.n.01
+        kitchen_island.n.01_1 - kitchen_island.n.01
+        meal_box.n.01_1 - meal_box.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (inside (level_3 front) meal_box.n.01_1 french_door_refrigerator.n.01_1)
+        (toward meal_box.n.01_1 random)
+        (closed french_door_refrigerator.n.01_1)
+        (closed microwave.n.01_1)
+        (nextto (front) agent.n.01_1 french_door_refrigerator.n.01_1)
+        (toward agent.n.01_1 french_door_refrigerator.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (open french_door_refrigerator.n.01_1)
+
+            (pickupfrom meal_box.n.01_1 french_door_refrigerator.n.01_1)
+
+            (closed french_door_refrigerator.n.01_1)
+
+            (nextto agent.n.01_1 microwave.n.01_1)
+
+            (open microwave.n.01_1)
+
+            (inside meal_box.n.01_1 microwave.n.01_1)
+
+            (closed microwave.n.01_1)
+
+            (cooked meal_box.n.01_1)
+
+            (open microwave.n.01_1)
+
+            (pickupfrom meal_box.n.01_1 microwave.n.01_1)
+
+            (closed microwave.n.01_1)
+
+            (ontop meal_box.n.01_1 kitchen_island.n.01_1)
+
+        )
+    )
+)

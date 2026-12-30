@@ -1,0 +1,14 @@
+# Parameters of the `slicer` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "slicer").
+
+knife.n.01:
+  blade_site: blade_1
+  geom_suffixes:
+  - Collider7
+  - Collider8
+  - Collider9
+  - Collider10
+  - Collider11
+  - Collider12
+  min_edge_down: 0.35
+  hold_substeps: 20

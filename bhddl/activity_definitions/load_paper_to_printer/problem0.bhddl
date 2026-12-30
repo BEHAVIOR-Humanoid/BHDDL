@@ -1,0 +1,40 @@
+(define
+    (problem load_paper_to_printer_0)
+    (:domain mujoco)
+
+    (:objects
+        wooden_desk.n.01_6 - wooden_desk.n.01
+        printer.n.01_1 - printer.n.01
+        paper.n.01_1 - paper.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (ontop paper.n.01_1 wooden_desk.n.01_6)
+        (toward paper.n.01_1 random)
+        (closed printer.n.01_1)
+        (nextto (front) agent.n.01_1 wooden_desk.n.01_6)
+        (toward agent.n.01_1 paper.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+
+            (nextto agent.n.01_1 paper.n.01_1)
+
+            (pickupfrom paper.n.01_1 wooden_desk.n.01_6)
+
+            (nextto agent.n.01_1 printer.n.01_1)
+
+            (open printer.n.01_1)
+
+            (inside paper.n.01_1 printer.n.01_1)
+
+            (closed printer.n.01_1)
+
+        )
+    )
+)

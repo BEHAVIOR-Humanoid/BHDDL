@@ -1,0 +1,121 @@
+(define
+    (problem load_grocery_from_storage_to_freezer_shelf_0)
+    (:domain mujoco)
+
+    (:objects
+        wall_shelf.n.01_1 wall_shelf.n.01_2 wall_shelf.n.01_3 wall_shelf.n.01_4 wall_shelf.n.01_5 wall_shelf.n.01_6 wall_shelf.n.01_7 - wall_shelf.n.01
+        freezer_wall.n.01_1 freezer_wall.n.01_2 freezer_wall.n.01_3 - freezer_wall.n.01
+        carton.n.01_1 - carton.n.01
+        swing_door.n.01_1 swing_door.n.01_2 swing_door.n.01_3 - swing_door.n.01
+        platform_cart.n.01_1 - platform_cart.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (or
+            (and
+                (toward platform_cart.n.01_1 east)
+                (nextto (right) platform_cart.n.01_1 wall_shelf.n.01_1)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+                (ontop (level_2) carton.n.01_1 wall_shelf.n.01_1)
+            )
+            (and
+                (toward platform_cart.n.01_1 east)
+                (nextto (right) platform_cart.n.01_1 wall_shelf.n.01_2)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+                (ontop (level_2) carton.n.01_1 wall_shelf.n.01_2)
+            )
+            (and
+                (toward platform_cart.n.01_1 east)
+                (nextto (right) platform_cart.n.01_1 wall_shelf.n.01_3)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+                (ontop (level_2) carton.n.01_1 wall_shelf.n.01_3)
+            )
+            (and
+                (toward platform_cart.n.01_1 east)
+                (nextto (right) platform_cart.n.01_1 wall_shelf.n.01_4)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+                (ontop (level_2) carton.n.01_1 wall_shelf.n.01_4)
+            )
+            (and
+                (toward platform_cart.n.01_1 east)
+                (nextto (right) platform_cart.n.01_1 wall_shelf.n.01_5)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+                (ontop (level_2) carton.n.01_1 wall_shelf.n.01_5)
+            )
+            (and
+                (toward platform_cart.n.01_1 east)
+                (nextto (right) platform_cart.n.01_1 wall_shelf.n.01_6)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+                (ontop (level_2) carton.n.01_1 wall_shelf.n.01_6)
+            )
+            (and
+                (toward platform_cart.n.01_1 east)
+                (nextto (right) platform_cart.n.01_1 wall_shelf.n.01_7)
+                (onfloor platform_cart.n.01_1 floor.n.01_1)
+                (nextto (rear) agent.n.01_1 platform_cart.n.01_1)
+                (toward agent.n.01_1 platform_cart.n.01_1)
+                (ontop (level_2) carton.n.01_1 wall_shelf.n.01_7)
+            )
+        )
+
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (nextto agent.n.01_1 carton.n.01_1)
+
+            (or
+                (pickupfrom carton.n.01_1 wall_shelf.n.01_1)
+                (pickupfrom carton.n.01_1 wall_shelf.n.01_2)
+                (pickupfrom carton.n.01_1 wall_shelf.n.01_3)
+                (pickupfrom carton.n.01_1 wall_shelf.n.01_4)
+                (pickupfrom carton.n.01_1 wall_shelf.n.01_5)
+                (pickupfrom carton.n.01_1 wall_shelf.n.01_6)
+                (pickupfrom carton.n.01_1 wall_shelf.n.01_7)
+            )
+
+            (ontop carton.n.01_1 platform_cart.n.01_1)
+
+            (grasped platform_cart.n.01_1)
+
+            (or
+                (open swing_door.n.01_1)
+                (open swing_door.n.01_2)
+                (open swing_door.n.01_3)
+            )
+
+            (or
+                (nextto agent.n.01_1 freezer_wall.n.01_1)
+                (nextto agent.n.01_1 freezer_wall.n.01_2)
+                (nextto agent.n.01_1 freezer_wall.n.01_3)
+            )
+
+            (pickupfrom carton.n.01_1 platform_cart.n.01_1)
+
+            (and
+                (or
+                    (ontop (level_1) carton.n.01_1 freezer_wall.n.01_1)
+                    (ontop (level_1) carton.n.01_1 freezer_wall.n.01_2)
+                    (ontop (level_1) carton.n.01_1 freezer_wall.n.01_3)
+                )
+                (release agent.n.01_1 carton.n.01_1)
+            )
+        )
+    )
+)

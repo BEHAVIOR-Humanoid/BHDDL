@@ -1,0 +1,94 @@
+(define
+    (problem cut_vegetables_0)
+    (:domain mujoco)
+
+    (:objects
+        long_dining_table.n.01_1 - long_dining_table.n.01
+        wooden_cutting_board.n.01_1 - wooden_cutting_board.n.01
+        knife.n.01_1 - knife.n.01
+        pot.n.01_1 - pot.n.01
+        cuttable_tomato.n.01_1 - cuttable_tomato.n.01
+        cuttable_tomato_a.n.01_1 - cuttable_tomato_a.n.01
+        cuttable_tomato_b.n.01_1 - cuttable_tomato_b.n.01
+        cuttable_tomato_aa.n.01_1 - cuttable_tomato_aa.n.01
+        cuttable_tomato_ab.n.01_1 - cuttable_tomato_ab.n.01
+        cuttable_tomato_ba.n.01_1 - cuttable_tomato_ba.n.01
+        cuttable_tomato_bb.n.01_1 - cuttable_tomato_bb.n.01
+        onion.n.01_1 - onion.n.01
+        onion_a.n.01_1 - onion_a.n.01
+        onion_b.n.01_1 - onion_b.n.01
+        onion_aa.n.01_1 - onion_aa.n.01
+        onion_ab.n.01_1 - onion_ab.n.01
+        onion_ba.n.01_1 - onion_ba.n.01
+        onion_bb.n.01_1 - onion_bb.n.01
+        cucumber.n.01_1 - cucumber.n.01
+        cucumber_a.n.01_1 - cucumber_a.n.01
+        cucumber_b.n.01_1 - cucumber_b.n.01
+        cucumber_aa.n.01_1 - cucumber_aa.n.01
+        cucumber_ab.n.01_1 - cucumber_ab.n.01
+        cucumber_ba.n.01_1 - cucumber_ba.n.01
+        cucumber_bb.n.01_1 - cucumber_bb.n.01
+        eggplant.n.01_1 - eggplant.n.01
+        eggplant_a.n.01_1 - eggplant_a.n.01
+        eggplant_b.n.01_1 - eggplant_b.n.01
+        eggplant_aa.n.01_1 - eggplant_aa.n.01
+        eggplant_ab.n.01_1 - eggplant_ab.n.01
+        eggplant_ba.n.01_1 - eggplant_ba.n.01
+        eggplant_bb.n.01_1 - eggplant_bb.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (ontop wooden_cutting_board.n.01_1 long_dining_table.n.01_1)
+        (ontop knife.n.01_1 long_dining_table.n.01_1)
+        (toward knife.n.01_1 south)
+        (nextto (left) knife.n.01_1 wooden_cutting_board.n.01_1)
+        (ontop pot.n.01_1 long_dining_table.n.01_1)
+        (nextto (right) pot.n.01_1 wooden_cutting_board.n.01_1)
+        (nextto (front) agent.n.01_1 wooden_cutting_board.n.01_1)
+        (toward agent.n.01_1 wooden_cutting_board.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (or
+            (and (ontop (front) cuttable_tomato.n.01_1 wooden_cutting_board.n.01_1) (toward cuttable_tomato.n.01_1 random) (absent cuttable_tomato_a.n.01_1) (absent cuttable_tomato_b.n.01_1) (absent cuttable_tomato_aa.n.01_1) (absent cuttable_tomato_ab.n.01_1) (absent cuttable_tomato_ba.n.01_1) (absent cuttable_tomato_bb.n.01_1) (absent onion.n.01_1) (absent onion_a.n.01_1) (absent onion_b.n.01_1) (absent onion_aa.n.01_1) (absent onion_ab.n.01_1) (absent onion_ba.n.01_1) (absent onion_bb.n.01_1) (absent cucumber.n.01_1) (absent cucumber_a.n.01_1) (absent cucumber_b.n.01_1) (absent cucumber_aa.n.01_1) (absent cucumber_ab.n.01_1) (absent cucumber_ba.n.01_1) (absent cucumber_bb.n.01_1) (absent eggplant.n.01_1) (absent eggplant_a.n.01_1) (absent eggplant_b.n.01_1) (absent eggplant_aa.n.01_1) (absent eggplant_ab.n.01_1) (absent eggplant_ba.n.01_1) (absent eggplant_bb.n.01_1))
+            (and (ontop (front) onion.n.01_1 wooden_cutting_board.n.01_1) (toward onion.n.01_1 random) (absent cuttable_tomato.n.01_1) (absent cuttable_tomato_a.n.01_1) (absent cuttable_tomato_b.n.01_1) (absent cuttable_tomato_aa.n.01_1) (absent cuttable_tomato_ab.n.01_1) (absent cuttable_tomato_ba.n.01_1) (absent cuttable_tomato_bb.n.01_1) (absent onion_a.n.01_1) (absent onion_b.n.01_1) (absent onion_aa.n.01_1) (absent onion_ab.n.01_1) (absent onion_ba.n.01_1) (absent onion_bb.n.01_1) (absent cucumber.n.01_1) (absent cucumber_a.n.01_1) (absent cucumber_b.n.01_1) (absent cucumber_aa.n.01_1) (absent cucumber_ab.n.01_1) (absent cucumber_ba.n.01_1) (absent cucumber_bb.n.01_1) (absent eggplant.n.01_1) (absent eggplant_a.n.01_1) (absent eggplant_b.n.01_1) (absent eggplant_aa.n.01_1) (absent eggplant_ab.n.01_1) (absent eggplant_ba.n.01_1) (absent eggplant_bb.n.01_1))
+            (and (ontop (front) cucumber.n.01_1 wooden_cutting_board.n.01_1) (toward cucumber.n.01_1 random) (absent cuttable_tomato.n.01_1) (absent cuttable_tomato_a.n.01_1) (absent cuttable_tomato_b.n.01_1) (absent cuttable_tomato_aa.n.01_1) (absent cuttable_tomato_ab.n.01_1) (absent cuttable_tomato_ba.n.01_1) (absent cuttable_tomato_bb.n.01_1) (absent onion.n.01_1) (absent onion_a.n.01_1) (absent onion_b.n.01_1) (absent onion_aa.n.01_1) (absent onion_ab.n.01_1) (absent onion_ba.n.01_1) (absent onion_bb.n.01_1) (absent cucumber_a.n.01_1) (absent cucumber_b.n.01_1) (absent cucumber_aa.n.01_1) (absent cucumber_ab.n.01_1) (absent cucumber_ba.n.01_1) (absent cucumber_bb.n.01_1) (absent eggplant.n.01_1) (absent eggplant_a.n.01_1) (absent eggplant_b.n.01_1) (absent eggplant_aa.n.01_1) (absent eggplant_ab.n.01_1) (absent eggplant_ba.n.01_1) (absent eggplant_bb.n.01_1))
+            (and (ontop (front) eggplant.n.01_1 wooden_cutting_board.n.01_1) (toward eggplant.n.01_1 random) (absent cuttable_tomato.n.01_1) (absent cuttable_tomato_a.n.01_1) (absent cuttable_tomato_b.n.01_1) (absent cuttable_tomato_aa.n.01_1) (absent cuttable_tomato_ab.n.01_1) (absent cuttable_tomato_ba.n.01_1) (absent cuttable_tomato_bb.n.01_1) (absent onion.n.01_1) (absent onion_a.n.01_1) (absent onion_b.n.01_1) (absent onion_aa.n.01_1) (absent onion_ab.n.01_1) (absent onion_ba.n.01_1) (absent onion_bb.n.01_1) (absent cucumber.n.01_1) (absent cucumber_a.n.01_1) (absent cucumber_b.n.01_1) (absent cucumber_aa.n.01_1) (absent cucumber_ab.n.01_1) (absent cucumber_ba.n.01_1) (absent cucumber_bb.n.01_1) (absent eggplant_a.n.01_1) (absent eggplant_b.n.01_1) (absent eggplant_aa.n.01_1) (absent eggplant_ab.n.01_1) (absent eggplant_ba.n.01_1) (absent eggplant_bb.n.01_1))
+        )
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (pickupfrom knife.n.01_1 long_dining_table.n.01_1)
+            (or (absent cuttable_tomato.n.01_1) (sliced cuttable_tomato.n.01_1))
+            (or (absent cuttable_tomato.n.01_1) (sliced cuttable_tomato_a.n.01_1))
+            (or (absent cuttable_tomato.n.01_1) (sliced cuttable_tomato_b.n.01_1))
+            (or (absent cuttable_tomato.n.01_1) (and (inside cuttable_tomato_aa.n.01_1 pot.n.01_1) (release agent.n.01_1 cuttable_tomato_aa.n.01_1)))
+            (or (absent cuttable_tomato.n.01_1) (and (inside cuttable_tomato_ab.n.01_1 pot.n.01_1) (release agent.n.01_1 cuttable_tomato_ab.n.01_1)))
+            (or (absent cuttable_tomato.n.01_1) (and (inside cuttable_tomato_ba.n.01_1 pot.n.01_1) (release agent.n.01_1 cuttable_tomato_ba.n.01_1)))
+            (or (absent cuttable_tomato.n.01_1) (and (inside cuttable_tomato_bb.n.01_1 pot.n.01_1) (release agent.n.01_1 cuttable_tomato_bb.n.01_1)))
+            (or (absent onion.n.01_1) (sliced onion.n.01_1))
+            (or (absent onion.n.01_1) (sliced onion_a.n.01_1))
+            (or (absent onion.n.01_1) (sliced onion_b.n.01_1))
+            (or (absent onion.n.01_1) (and (inside onion_aa.n.01_1 pot.n.01_1) (release agent.n.01_1 onion_aa.n.01_1)))
+            (or (absent onion.n.01_1) (and (inside onion_ab.n.01_1 pot.n.01_1) (release agent.n.01_1 onion_ab.n.01_1)))
+            (or (absent onion.n.01_1) (and (inside onion_ba.n.01_1 pot.n.01_1) (release agent.n.01_1 onion_ba.n.01_1)))
+            (or (absent onion.n.01_1) (and (inside onion_bb.n.01_1 pot.n.01_1) (release agent.n.01_1 onion_bb.n.01_1)))
+            (or (absent cucumber.n.01_1) (sliced cucumber.n.01_1))
+            (or (absent cucumber.n.01_1) (sliced cucumber_a.n.01_1))
+            (or (absent cucumber.n.01_1) (sliced cucumber_b.n.01_1))
+            (or (absent cucumber.n.01_1) (and (inside cucumber_aa.n.01_1 pot.n.01_1) (release agent.n.01_1 cucumber_aa.n.01_1)))
+            (or (absent cucumber.n.01_1) (and (inside cucumber_ab.n.01_1 pot.n.01_1) (release agent.n.01_1 cucumber_ab.n.01_1)))
+            (or (absent cucumber.n.01_1) (and (inside cucumber_ba.n.01_1 pot.n.01_1) (release agent.n.01_1 cucumber_ba.n.01_1)))
+            (or (absent cucumber.n.01_1) (and (inside cucumber_bb.n.01_1 pot.n.01_1) (release agent.n.01_1 cucumber_bb.n.01_1)))
+            (or (absent eggplant.n.01_1) (sliced eggplant.n.01_1))
+            (or (absent eggplant.n.01_1) (sliced eggplant_a.n.01_1))
+            (or (absent eggplant.n.01_1) (sliced eggplant_b.n.01_1))
+            (or (absent eggplant.n.01_1) (and (inside eggplant_aa.n.01_1 pot.n.01_1) (release agent.n.01_1 eggplant_aa.n.01_1)))
+            (or (absent eggplant.n.01_1) (and (inside eggplant_ab.n.01_1 pot.n.01_1) (release agent.n.01_1 eggplant_ab.n.01_1)))
+            (or (absent eggplant.n.01_1) (and (inside eggplant_ba.n.01_1 pot.n.01_1) (release agent.n.01_1 eggplant_ba.n.01_1)))
+            (or (absent eggplant.n.01_1) (and (inside eggplant_bb.n.01_1 pot.n.01_1) (release agent.n.01_1 eggplant_bb.n.01_1)))
+        )
+    )
+)

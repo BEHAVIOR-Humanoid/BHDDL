@@ -1,0 +1,67 @@
+(define
+    (problem make_soup_0)
+    (:domain mujoco)
+
+    (:objects
+        long_dining_table.n.01_1 - long_dining_table.n.01
+        wooden_cutting_board.n.01_1 - wooden_cutting_board.n.01
+        gas_cooking_range.n.01_1 - gas_cooking_range.n.01
+        pot.n.01_1 - pot.n.01
+        broth.n.01_1 - broth.n.01
+        vegetable_piece_aa.n.01_1 - vegetable_piece_aa.n.01
+        vegetable_piece_ab.n.01_1 - vegetable_piece_ab.n.01
+        vegetable_piece_ba.n.01_1 - vegetable_piece_ba.n.01
+        vegetable_piece_bb.n.01_1 - vegetable_piece_bb.n.01
+        chicken_broth_stream.n.01_1 - chicken_broth_stream.n.01
+        chicken_broth_fill.n.01_1 - chicken_broth_fill.n.01
+        beef_broth_stream.n.01_1 - beef_broth_stream.n.01
+        beef_broth_fill.n.01_1 - beef_broth_fill.n.01
+        agent.n.01_1 - agent.n.01
+        floor.n.01_1 - floor.n.01
+    )
+
+    (:init
+        (ontop wooden_cutting_board.n.01_1 long_dining_table.n.01_1)
+
+
+        (ontop pot.n.01_1 long_dining_table.n.01_1)
+        (nextto (right) pot.n.01_1 wooden_cutting_board.n.01_1)
+
+        (inside vegetable_piece_aa.n.01_1 pot.n.01_1)
+        (inside vegetable_piece_ab.n.01_1 pot.n.01_1)
+        (inside vegetable_piece_ba.n.01_1 pot.n.01_1)
+        (inside vegetable_piece_bb.n.01_1 pot.n.01_1)
+        (toward vegetable_piece_aa.n.01_1 random)
+        (toward vegetable_piece_ab.n.01_1 random)
+        (toward vegetable_piece_ba.n.01_1 random)
+        (toward vegetable_piece_bb.n.01_1 random)
+        (ontop broth.n.01_1 long_dining_table.n.01_1)
+        (nextto (left) broth.n.01_1 wooden_cutting_board.n.01_1)
+
+        (absent chicken_broth_stream.n.01_1)
+        (absent chicken_broth_fill.n.01_1)
+        (absent beef_broth_stream.n.01_1)
+        (absent beef_broth_fill.n.01_1)
+
+        (nextto (front) agent.n.01_1 wooden_cutting_board.n.01_1)
+        (toward agent.n.01_1 wooden_cutting_board.n.01_1)
+        (onfloor agent.n.01_1 floor.n.01_1)
+        (lighting fix)
+    )
+
+    (:goal
+        (seq
+            (pickupfrom broth.n.01_1 long_dining_table.n.01_1)
+            (filled pot.n.01_1 broth.n.01_1)
+            (pickupfrom pot.n.01_1 long_dining_table.n.01_1)
+            (ontop (top) pot.n.01_1 gas_cooking_range.n.01_1)
+            (open gas_cooking_range.n.01_1)
+            (and
+                (cooked vegetable_piece_aa.n.01_1)
+                (cooked vegetable_piece_ab.n.01_1)
+                (cooked vegetable_piece_ba.n.01_1)
+                (cooked vegetable_piece_bb.n.01_1)
+            )
+        )
+    )
+)

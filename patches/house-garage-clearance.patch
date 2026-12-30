@@ -1,0 +1,12 @@
+--- a/assets/scenes/house/architecture/lawn/lawn.xml
++++ b/assets/scenes/house/architecture/lawn/lawn.xml
+@@ -228,3 +228,3 @@
+       <geom name="lawn_Wall001_Collider107" class="collision" type="box" group="3" friction="1.6" solref="0.004" solimp="0.998 0.998" density="32.9106" rgba="1 1 1 0.5" size="1.23415 0.1 0.51375" pos="-13.0442 5.7884 1.63455" quat="-0.707107 0 0.707107 0" priority="1" />
+-      <geom name="lawn_Wall001_Collider108" class="collision" type="box" group="3" friction="1.6" solref="0.004" solimp="0.998 0.998" density="32.9106" rgba="1 1 1 0.5" size="1.23415 0.1 0.6765" pos="-8.7707 5.7884 1.63455" quat="-0.707107 0 0.707107 0" priority="1" />
++      <geom name="lawn_Wall001_Collider108" class="collision" type="box" group="3" friction="1.6" solref="0.004" solimp="0.998 0.998" density="32.9106" rgba="1 1 1 0.5" size="1.23415 0.1 0.67295" pos="-8.77425 5.7884 1.63455" quat="-0.707107 0 0.707107 0" priority="1" />
+       <geom name="lawn_Wall001_Collider109" class="collision" type="box" group="3" friction="1.6" solref="0.004" solimp="0.998 0.998" density="32.9106" rgba="1 1 1 0.5" size="0.74915 0.1 0.4226" pos="-4.7416 5.7884 2.14895" quat="-0.707107 0 0.707107 0" priority="1" />
+@@ -399,3 +399,3 @@
+       <geom name="lawn_Wall001_Collider91" class="collision" type="box" group="3" friction="1.6" solref="0.004" solimp="0.998 0.998" density="32.9106" rgba="1 1 1 0.5" size="0.2002 0.0795 0.05325" pos="-6.94625 -1.7505 0.2002" quat="-0.707107 0 0.707107 0" priority="1" />
+-      <geom name="lawn_Wall001_Collider92" class="collision" type="box" group="3" friction="1.6" solref="0.004" solimp="0.998 0.998" density="32.9106" rgba="1 1 1 0.5" size="0.04105 0.1 2.8396" pos="-5.2423 5.7884 0.44145" quat="-0.707107 0 0.707107 0" priority="1" />
++      <geom name="lawn_Wall001_Collider92" class="collision" type="box" group="3" friction="1.6" solref="0.004" solimp="0.998 0.998" density="32.9106" rgba="1 1 1 0.5" size="0.04105 0.1 1.38075" pos="-3.78345 5.7884 0.44145" quat="-0.707107 0 0.707107 0" priority="1" />
+       <geom name="lawn_Wall001_Collider93" class="collision" type="box" group="3" friction="1.6" solref="0.004" solimp="0.998 0.998" density="32.9106" rgba="1 1 1 0.5" size="0.45865 0.1 1.38075" pos="-3.78345 5.7884 0.94115" quat="-0.707107 0 0.707107 0" priority="1" />

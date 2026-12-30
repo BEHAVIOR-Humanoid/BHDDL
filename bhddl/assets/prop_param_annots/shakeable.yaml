@@ -1,0 +1,8 @@
+# Parameters of the `shakeable` state, per synset. Read by bhddl.mujoco.states
+# through ObjectTaxonomy.get_state_config(synset, "shakeable").
+
+cocktail_shaker.n.01:
+  min_speed_mps: 0.3
+  min_amplitude_m: 0.08
+  strokes: 6
+  window_s: 3.0
